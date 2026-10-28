@@ -1,0 +1,422 @@
+\documentclass[a4paper]{article}
+
+\usepackage{amsmath}
+\usepackage{parskip}
+\usepackage{stellar}
+\usepackage{fullpage}
+\usepackage{hyperref}
+\usepackage{amssymb}
+\usepackage{bussproofs}
+\usepackage{pgfplots}
+
+\usepackage{stackengine}
+
+\newcommand\vdashsub[1]{\mathrel{\stackengine{.4ex}{\vdash}{\;\;\scriptscriptstyle#1}{U}{c}{F}{T}{L}}}
+
+\pgfplotsset{compat=1.18}
+
+\title{Miscellaneous}
+\author{Paolo Bettelini}
+\date{}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\pagebreak
+
+\part{RSA}
+
+\section{Definition and usage}
+
+RSA (Rivest-Shamir-Adleman, 1977) is a public/private key cryptosystem used for secure data transmission.
+
+There are a few key ideas about asymmetric cryptography algorithms.
+\\
+Consider a scenario where a \textit{sender} wants to send a message to a \textit{receiver}.
+\begin{itemize}
+    \item The public key is publicly distributed by the receiver
+    \item The private key is kept secret by the receiver
+    \item The sender encrypts the message with the public key
+    \item The encrypted message can only be decrypted using the private key
+\end{itemize}
+
+The private key is hard to obtain by an attacker because it means factoring a large numbers, which is a notoriously hard problem.
+
+\section{Secure data transmission}
+
+\subsection{HTTPS Connection}
+
+This algorithm is used in the first steps of a HTTPS connection.
+
+Scenario: a \textit{client} establishes a connection with a \textit{server}.
+\begin{enumerate}
+    \item The server sends its SSL certificate to the client, which contains the public key
+    \item The client generates a one-use session key
+    \item The client encrypts the session key with the public key and sends it to the server
+    \item The server decrypts the session key with its private key
+    \item The session key will be used to encrypt and decrypt each following packet
+\end{enumerate}
+
+Since the RSA algorithm is a rather slow process, it is used only in the first few steps of the connection to safely communicate a random session key.
+This key is used to encrypt and decrypt each following transmission using a symmetric algorithm, such as AES
+
+\subsection{Signature}
+% rewrite
+When the server sends a packet to the client, the packet could be modified by an attacker.
+
+To avoid this risk, the packet comes with a hash of its data.\\
+This hash is encrypted with the private key, and can only be decrypt with the public key.\\
+By doing so, the server is the only one able to create the correct encrypted hash for the packet, meaning that if an attacker was to change the transmitted data, he wouldn't be able to encrypt the hash of the data with the private key.
+
+\pagebreak
+
+\section{Algorithm}
+
+\subsection{Finding the keys}
+
+To receive secure data the receiver must generate a public key and a private key.
+
+The algorithm uses 3 numbers \((n,e,d)\), which compose the public and private key.
+\begin{align*}
+    k_{public}\equiv(n,e)\\
+    k_{private}\equiv(n,d)
+\end{align*}
+
+Pick two prime numbers \(p\) and \(q\) such that their product is approximately \(N\) bits long.\\
+The length of the product is proportional to the security of the key.\\
+Common values are \(\{512;1024;2048;4096;\cdots\}\) bits.
+
+The number n is given by
+\[
+    n=p\cdot q
+\]
+Calculate \(\varphi(n)\)
+\[
+    \varphi(n)=(p-1)(q-1)
+\]
+Where \(\varphi(x)\) is the Euler's totient function.
+
+\(e\) is the first result of the equation
+\[
+    \gcd(e, \varphi(n))=1,
+    \quad    1<e<\varphi(n)
+\]
+\(d\) is the first result of the equation
+\[
+    de\equiv 1\quad (\mod\,\varphi(n)),\quad 1<d<\varphi(n)
+\]
+
+\subsection{Encryption and decryption}
+
+The encryption is the process of transforming some \textit{data} into a \textit{ciphertext} and viceversa.
+\begin{align*}
+    \text{data}&\to\text{ciphertext} \\
+    \text{ciphertext}&\to\text{data}
+\end{align*}
+Considering the \textit{data} and the \textit{ciphertext} as a number
+\begin{align*}
+    \text{ciphertext}&=\text{data}^e \mod n \\
+    \text{data}&=\text{ciphertext}^d \mod n
+\end{align*}
+
+An attacker knows \(n\) and \(e\), which are part of the public key.
+\\
+To find \(d\), the attacker would need to know \(\varphi(n)\), which can be computed using \(p\) and \(q\).
+\\
+It is possible to obtain \(p\) and \(q\) since \(n=p\cdot q\), however it is an incredibly hard task, since it is almost impossible to factor an incredibly large number such as \(n\).
+% asymmetric encryption
+% symmetric encryption
+% hash
+% public-private kry
+% signing
+% PKI, TOFU, WoT, Out of band verification
+% AES, SHA
+
+\pagebreak
+
+\part{Logic}
+
+\section{Boolean Algebra}
+
+% Associativity
+% Commutativity
+% Distribuibity
+
+\begin{align*}
+    x \lor 0 = x \\
+    x \land 0 = 0 \\
+    x \lor 1 = 1 \\
+    x \land 1 = x \\
+    x \lor x = x \\
+    x \land x = x \\
+    x \land (x \lor y) = x \\
+    x \lor (x \land y) = x \\
+    x \land \lnot x = 0 \\
+    x \lor \lnot x = 1 \\
+    \lnot x \land \lnot y = \lnot (x \lor y) \\
+    \lnot x \lor \lnot y = \lnot (x \land y)
+\end{align*}
+
+\pagebreak
+
+\section{Propositional Logic}
+
+\subsection{\(k\)-ary Boolean function}
+
+A \(k\)-ary Boolean function is a mapping from \({\{T, F\}}^k \to \{T,F\}\)
+
+\subsection{\(0\)-ary Boolean function}
+
+The \(0\)-ary Boolean function are the \textit{verum} (\(\top\)) and \textit{falsum} (\(\bot\)) connectives.
+The represent respectively the True value and the False value.
+
+\subsection{Propositional formula}
+
+A \textit{propositional formula} is a formula which has a unique truth value given all variables.
+
+The set of all formulas is countable.
+
+\subsection{Truth assignment}
+
+A \textit{truth assignment} is a function which maps a set of propositional
+variables \(V=\{p_1, p_2, \ldots, p_n\}\) to a boolean value
+\[
+    \tau \colon V \to \{T,F\}
+\]
+
+A formula \(A\) involving the variables \(V=\{p_1, p_2, \ldots, p_n\}\)
+defines a \(k\)-ary boolean function \(f_A(x_1, x_2, \ldots, x_n)\) where \(x_n = \tau(p_n)\).
+
+
+%%%%%%%%%%% https://www.youtube.com/watch?v=b_FLLGTjreM&list=WL&index=1&t=1052s
+
+%\subsection{Language}
+%
+%A \textit{language} \(L\) is a set of connectives which may be used to describe
+%an \(L\)-formula.
+%
+%A language \(L\) is \textit{complete} iff every \(k\)-ary boolean functions can be
+%defined by an \(L\)-formula.
+%
+\subsection{Tautology}
+
+A propositional formula \(A\) is a \textit{tautology} \(\vDash A\) if its \(k\)-ary boolean
+function \(f_A\) is always \(T\). \\
+Otherwise, we say \(\nvDash A\).
+
+\subsection{Satisfiability}
+
+A propositional formula \(A\) is \textit{satisfiable}
+if \(f_A\) is \(T\) for some input.
+
+If \(\Gamma\) is a \underline{set} of propositional formulas, \(\Gamma\)
+is satisfiable if there are some assignments to satisfy all its members.
+
+\(\Gamma \vDash A\) (tautologically implies \(A\))
+if every truth assignment satisfying \(\Gamma\)
+also satisfies \(A\).
+
+\subsection{Substitution}
+
+A \textit{substitution} \(\sigma\)
+is a mapping from a set of propositional variables
+to the set of propositional formulas.
+If \(A\) is a propositional formula, \(A\sigma\)
+is equal to the formula obtained by simultaneously
+replacing each variable appearing in \(A\)
+by its image under \(\sigma\).
+
+\subsection{Propositional Proof System}
+
+A \textit{Propositional Proof System}
+\(\mathcal{F}\) has every substitution into the
+axioms scheme as his axioms and a set of inference rules.
+\\
+If \(A\) has an \(\mathcal{F}\)-proof,
+then \(\vdash A\). %or \(\vdashsub{\mathcal{F}}A\).
+If the proof needs extra hypothesis \(\Gamma\)
+(which may not be tautologies), then \(\Gamma\vdash A\)
+.%or \(\Gamma \vdashsub{\mathcal{F}} A\)
+
+\subsection{Soundness \(\mathcal{F}\)}
+
+\(\mathcal{F}\) is sound iff every \(\mathcal{F}\)-formula is logically valid with respect to the semantics of the system. 
+
+\subsection{Completness \(\mathcal{F}\)}
+
+\(\mathcal{F}\) is complete iff
+it can prove any valid formula, meaning that
+the semantic noion of validity
+and the syntactic notion of provability coincide,
+and a formula is valid iff it is has an
+\(\mathcal{F}\)-proof.
+
+\pagebreak
+
+\part{Elliptic curve cryptography}
+
+\section{Elliptic Curves}
+
+\subsection{Definition}
+
+An elliptic curve \(E\) is a set of points such that
+\[
+    E=\{(x,y)\,|\,y^2=x^3+ax+b\}\cup\{O\},\quad 4a^3+27b^2\neq 0
+\]
+
+\begin{center}
+    \begin{tikzpicture}
+        \begin{axis}[
+            xmin=-6,
+            xmax=6,
+            ymin=-7,
+            ymax=7,
+            xlabel={\(x\)},
+            ylabel={\(y\)},
+            scale only axis,
+            axis lines=middle,
+            domain=-1.912931:3,
+            samples=100,
+            smooth,
+            clip=false,
+            axis equal image=true,
+            scale=0.9
+        ]
+            \addplot [red] {sqrt(x^3+7)}
+                node[right, color=black] {\(y^2=x^3+7\)};
+            \addplot [red] {-sqrt(x^3+7)};
+        \end{axis}
+    \end{tikzpicture}
+\end{center}
+Where \(O\) is a point at infinity.
+
+The elliptic curve is symmetrical about the x-axis.\\
+The opposite of a point \(P\) is its reflection \(-P\).
+
+The coefficients \(a,b\) can be part of
+\begin{itemize}
+    \item \(\realnumbers\) Real numbers
+    \item \(\rationalnumbers\) Rational numbers
+    \item \(\complexnumbers\) Complex numbers
+    \item \(\naturalnumbers/p\naturalnumbers\) Finite field
+\end{itemize}
+
+\subsection{Addition}
+
+Given two points \(P,Q\in E\) we can describe a unique third point.\\
+We take the line that intersects \(P\) and \(Q\), the opposite of the third intersection with the curve is out point.
+\[
+    P+Q=-R
+\]
+
+If \(P=Q\), the intersection line will be given by the tangent at that point.\\
+If \(P=-Q\), \(P+Q=O\).\\
+If \(P=-P\) (inflection point, the concavity of the curve changes) \(R=P\), \(P+P=-P=P\).\\
+We consider \(-O\) to be \(O\).
+
+The intersection line \(mx+q\) is given by
+\[
+    m=\frac{P_y-Q_y}{P_y-Q_x}
+\]
+and
+\[
+    q=P_y-mP_x
+\]
+
+\begin{center}
+    \begin{tikzpicture}
+        \begin{axis}[
+            xmin=-6,
+            xmax=6,
+            ymin=-6,
+            ymax=6,
+            xlabel={\(x\)},
+            ylabel={\(y\)},
+            scale only axis,
+            axis lines=middle,
+            domain=-1.912931:3,
+            samples=200,
+            smooth,
+        ]
+            \addplot [draw=red] {sqrt(x^3+7)};
+            \addplot [draw=red] {-sqrt(x^3+7)};
+            \addplot [draw=blue][domain=-1.75:1.63] {0.617*x+2.361};
+
+            \draw [color=black, fill=black] (-1.75,1.281) circle (0.1) node [above left] {\(P\)};
+            \draw [color=black, fill=black] (0.5,2.669) circle (0.1) node [above] {\(Q\)};
+            \draw [color=black, fill=black] (1.631,3.367) circle (0.1) node [below right] {\(R\)};
+            \draw [dashed] (1.631,3.367) -- (1.631,-3.367);
+            \draw [color=black, fill=black] (1.631,-3.367) circle (0.1) node [right] {\(-R\)};
+        \end{axis}
+    \end{tikzpicture}
+\end{center}
+
+\subsection{Scalar Multiplication}
+
+Given a point \(P\in E\), multiplying \(kP\) where \(k\in\naturalnumbers\) is equivalent to adding \(P\) to itself \(k\) times.\\
+Computing \(2P\) is the equivalent of \(P+P\) which can be calculated as \(P+Q=-R\).
+
+\pagebreak
+
+\section{Discrete logarithm problem}
+
+\subsection{Definition}
+
+Given an elliptic curve \(E\) and a point \(P\in E\), we consider
+\[
+    kP=Q,\quad
+    k\in\naturalnumbers
+\]
+Given the value of \(P\) and \(Q\) it is a hard problem to find the value of \(k\).\\
+We can use many ECC multiplication algorithms to compute \(kP\), but reversing this operation for big values of \(k\) is not an easy task.
+
+Furthermore, given \(k_1\) and \(k_2\), we notice that
+\begin{align*}
+    k_1(k_2P)&=k_2(k_1P)\\
+    &=(k_1+k_2)P
+\end{align*}
+It does not matter if we first multiply \(P\) by \(k_1\) and then \(k_2\) or viceversa, \(P\) will always be multiplied \(k_1+k_2\) times.
+
+\subsection{Diffie-Hellman}
+
+We can use the scalar multiplication function with the Diffie-Hellman method for a key-exchange.
+
+We define an elliptic curve \(E\) over a finite field \(\mathbb{F}_p\).
+
+The \textit{client} and the \textit{server} publicly establish the domain parameters
+\begin{itemize}
+    \item \(p\) The field that the curve is defined over \(\mathbb{F}_p\) (mod \(p\)).
+    \item \(a\) The parameter \(a\) of the elliptic curve equation.
+    \item \(b\) The parameter \(b\) of the elliptic curve equation.
+    \item \(G\) The generator, a fixed point \(G\in E\).
+    \item \(n\) The prime order of \(G\), the smallest prime such that \(kG=O\).\\In order words, the number of points that can be generated multiplying \(G\) with itself.
+    \item \(h\) The cofactor, the ratio between the amount of points in \(E\) and the prime order of \(G\).\\Ideally we would want \(h=1\), which means that the points are well-distribuited.
+\end{itemize}
+
+We then proceed with the Diffie-Hellman key exchange method.
+\begin{enumerate}
+    \item The \textit{client} generates a private key \(k_c\in \naturalnumbers\) such that \(1\leq k_c\leq n-1\).
+    \item The \textit{server} generates a private key \(k_s\in \naturalnumbers\) such that \(1\leq k_s\leq n-1\).
+    \item The \textit{client} computes a public key \(P_c=k_c G\).
+    \item The \textit{server} computes a public key \(P_s=k_s G\).
+    \item The two parts publicly exchange the public keys.
+    \item The \textit{client} computes \(R=k_c P_s\).
+    \item The \textit{server} computes \(R=k_c P_s\).
+\end{enumerate}
+
+Now both parts share the same secret point \(R\in E\).
+
+% key-exhcange
+% signature
+% encryption
+
+    %ECIES (Integrated Encryption Scheme) is a hybrid public-key encryption scheme
+    %Alice generates an ephemeral keypair, derives the shared DEK, and encrypts the data, and sends it with her ephemeral %publickey (edit) and destroys the ephemeral privatekey
+    %Bob uses his privatekey to derive the DEK and decrypts the data
+    %https://cryptobook.nakov.com/asymmetric-key-ciphers/ecies-public-key-encryption
+
+    %Elliptic Curve Digital Signature Algorithm (ECDSA)
+
+
+\end{document}
