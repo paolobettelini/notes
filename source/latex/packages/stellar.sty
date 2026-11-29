@@ -212,24 +212,34 @@
 % Adapted from
 % https://github.com/SeniorMars/dotfiles/blob/master/latex_template/preamble.tex
 
+% A breakable box can move the end marker above its final paragraph in
+% standalone previews. Regular documents still need boxes to span pages.
 \newcommand{\customsentence}[4]{%
-    \newtcbtheorem{#1}{#2}%
+    \@ifclassloaded{standalone}{%
+        \stellar@customsentence{}{#1}{#2}{#3}{#4}%
+    }{%
+        \stellar@customsentence{breakable,}{#1}{#2}{#3}{#4}%
+    }%
+}
+
+\newcommand{\stellar@customsentence}[5]{%
+    \newtcbtheorem{#2}{#3}%
     {%
         theorem name, %this removes the number
         enhanced,
-        breakable,
-        colback = #3,
+        #1%
+        colback = #4,
         frame hidden,
         boxrule = 0sp,
-        borderline west = {2pt}{0pt}{#4},
+        borderline west = {2pt}{0pt}{#5},
         sharp corners,
         detach title,
         before upper = \tcbtitle\par\smallskip,
-        coltitle = #4,
+        coltitle = #5,
         fonttitle = \bfseries\sffamily,
         description font = \mdseries,
         separator sign none,
-        segmentation style={solid, #4},
+        segmentation style={solid, #5},
     }%
     {th}%
 }

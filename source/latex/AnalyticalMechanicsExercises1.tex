@@ -1,0 +1,937 @@
+\documentclass[preview]{standalone}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{stellar}
+\usepackage{definitions}
+\usepackage{bettelini}
+
+\begin{document}
+
+\id{analytical-mechanics-ex1}
+\genpage
+
+\section{Exercises}
+
+\begin{snippetexercise}{analytical-mechanics-lagrangian-ex1}{Particle constrained to a parabola}
+	A particle of mass \(m\) is constrained to move in the vertical \(xy\)-plane along a guide of equation
+	\[
+		y=\frac{x^2}{\ell},\qquad \ell>0,
+	\]
+	where the \(y\)-axis is vertical and directed upwards. The particle is subject to gravity and to an elastic restoring force of spring constant \(k>0\), directed towards the point \((0,\ell)\), produced by a spring of zero natural length.
+
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item Choosing the abscissa \(x\) of the particle as the generalized coordinate, write down the Lagrangian and the corresponding Lagrange equation.
+		\item Find the equilibrium positions and discuss their stability as \(k\) varies.
+		\item For \(k>2mg/\ell\), choose a stable equilibrium position and study the small oscillations around it.
+	\end{enumerate}
+\end{snippetexercise}
+
+\begin{snippetsolution}{analytical-mechanics-lagrangian-ex1-sol}{Particle constrained to a parabola}
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item \textbf{Lagrangian and equation of motion.}
+
+		Since the constraint is holonomic and independent of time, the system has one degree of freedom. Choosing \(x\) as the generalized coordinate, the position and velocity of the particle are
+		\[
+			\mathbf{r}=\begin{pmatrix}x\\x^2/\ell\end{pmatrix},\qquad
+			\dot{\mathbf{r}}=\begin{pmatrix}\dot x\\2x\dot x/\ell\end{pmatrix}.
+		\]
+		The kinetic energy is therefore
+		\begin{align*}
+			T&=\frac{m}{2}(\dot x^2+\dot y^2)\\
+			&=\frac{m}{2}\left(1+\frac{4x^2}{\ell^2}\right)\dot x^2.
+		\end{align*}
+		Since the vertical axis is directed upwards, the gravitational potential energy is \(U_g=mgy=mgx^2/\ell\).
+
+		The spring is attached to \((0,\ell)\) and has zero natural length. Its extension is thus the distance between the particle and this fixed point. Consequently, its elastic potential energy is
+		\[
+			U_e=\frac{k}{2}\left[x^2+\left(\frac{x^2}{\ell}-\ell\right)^2\right].
+		\]
+		Adding the two contributions and expanding the square gives
+		\begin{align*}
+			U(x)&=\frac{mg}{\ell}x^2+\frac{k}{2}\left[x^2+\frac{x^4}{\ell^2}-2x^2+\ell^2\right]\\
+			&=\frac{k\ell^2}{2}+\left(\frac{mg}{\ell}-\frac{k}{2}\right)x^2+\frac{k}{2\ell^2}x^4.
+		\end{align*}
+		We may discard the additive constant \(k\ell^2/2\), since it does not affect the equations of motion. The Lagrangian is therefore
+		\[
+			\boxed{\mathcal{L}=\frac{m}{2}\left(1+\frac{4x^2}{\ell^2}\right)\dot x^2
+			-\left(\frac{mg}{\ell}-\frac{k}{2}\right)x^2-\frac{k}{2\ell^2}x^4.}
+		\]
+		To obtain the equation of motion, compute
+		\begin{align*}
+			\frac{\partial\mathcal{L}}{\partial\dot x}&=m\left(1+\frac{4x^2}{\ell^2}\right)\dot x,\\
+			\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial\mathcal{L}}{\partial\dot x}
+			&=m\left(1+\frac{4x^2}{\ell^2}\right)\ddot x+\frac{8mx}{\ell^2}\dot x^2,\\
+			\frac{\partial\mathcal{L}}{\partial x}
+			&=\frac{4mx}{\ell^2}\dot x^2-\left(\frac{2mg}{\ell}-k\right)x-\frac{2k}{\ell^2}x^3.
+		\end{align*}
+		Substituting into the Lagrange equation yields
+		\[
+			\boxed{m\left(1+\frac{4x^2}{\ell^2}\right)\ddot x
+			+\frac{4mx}{\ell^2}\dot x^2+\left(\frac{2mg}{\ell}-k\right)x+\frac{2k}{\ell^2}x^3=0.}
+		\]
+
+		\item \textbf{Equilibrium positions and stability.}
+
+		An equilibrium corresponds to a constant solution \(x(t)=x_0\), so that \(\dot x=\ddot x=0\). Equivalently, since the kinetic coefficient is strictly positive, the equilibrium positions are the stationary points of the potential. We have
+		\begin{align*}
+			U'(x_0)&=\left(\frac{2mg}{\ell}-k\right)x_0+\frac{2k}{\ell^2}x_0^3=0\\
+			&\iff x_0\left(\frac{2mg}{\ell}-k+\frac{2k}{\ell^2}x_0^2\right)=0.
+		\end{align*}
+		Thus \(x_0=0\) is always an equilibrium. The other possible solutions satisfy
+		\[
+			x_0^2=\frac{\ell^2}{2k}\left(k-\frac{2mg}{\ell}\right).
+		\]
+		Introducing the critical spring constant \(k_c=2mg/\ell\), we see that two additional distinct equilibria exist precisely when \(k>k_c\):
+		\[
+			x_{\pm}=\pm\ell\sqrt{\frac{k-k_c}{2k}}.
+		\]
+		To determine their stability, compute the second derivative of the potential:
+		\[
+			U''(x)=k_c-k+\frac{6k}{\ell^2}x^2.
+		\]
+		Since the system is conservative and its kinetic energy is positive definite in the velocity, a strict local minimum of the potential is a stable equilibrium. A strict maximum with negative second derivative is unstable.
+
+		\begin{itemize}
+			\item If \(0<k<k_c\), the origin is the only equilibrium. Since \(U''(0)=k_c-k>0\), it is a non-degenerate minimum and is stable.
+			\item If \(k=k_c\), the origin is still the only equilibrium, but \(U''(0)=0\). The second derivative test is inconclusive. However, the potential reduces, up to an additive constant, to \(U(x)=kx^4/(2\ell^2)\). Because \(k>0\), the origin is a strict minimum and is stable, although degenerate. The linearized equation has zero restoring coefficient; the stability is due to the higher-order term.
+			\item If \(k>k_c\), the origin becomes unstable, since \(U''(0)=k_c-k<0\). For the two additional equilibria,
+			\begin{align*}
+				U''(x_{\pm})&=k_c-k+\frac{6k}{\ell^2}\frac{\ell^2(k-k_c)}{2k}\\
+				&=2(k-k_c)>0.
+			\end{align*}
+			Both \(x_+\) and \(x_-\) are therefore stable.
+		\end{itemize}
+		The corresponding positions in the plane are \((0,0)\) and, when \(k>k_c\),
+		\[
+			(x_{\pm},y_{\pm})=\left(\pm\ell\sqrt{\frac{k-k_c}{2k}},\frac{\ell(k-k_c)}{2k}\right).
+		\]
+
+		\item \textbf{Small oscillations around a stable equilibrium.}
+
+		Suppose \(k>k_c\) and choose \(x_0=x_+\). By symmetry, the same result holds for \(x_0=x_-\). Write \(x(t)=x_0+\eta(t)\), where \(\eta\) is a small displacement.
+
+		The Lagrangian has the form \(\mathcal{L}=\frac12 G(x)\dot x^2-U(x)\), with \(G(x)=m(1+4x^2/\ell^2)\). In the quadratic approximation around the equilibrium, the kinetic coefficient can be evaluated at \(x_0\), since its variation would multiply \(\dot\eta^2\) and produce terms of at least third order. Moreover, \(U'(x_0)=0\), so the potential has the expansion
+		\[
+			U(x_0+\eta)=U(x_0)+\frac12 U''(x_0)\eta^2+O(\eta^3).
+		\]
+		Discarding the constant term, the quadratic Lagrangian is
+		\[
+			\mathcal{L}_{\mathrm{quad}}=\frac12 G(x_0)\dot\eta^2-\frac12 U''(x_0)\eta^2.
+		\]
+		The coefficients are
+		\begin{align*}
+			G(x_0)&=m\left(1+\frac{4}{\ell^2}\frac{\ell^2(k-k_c)}{2k}\right)\\
+			&=m\left(3-\frac{2k_c}{k}\right),\\
+			U''(x_0)&=2(k-k_c).
+		\end{align*}
+		The corresponding linearized Lagrange equation is
+		\[
+			m\left(3-\frac{2k_c}{k}\right)\ddot\eta+2(k-k_c)\eta=0.
+		\]
+		Dividing by the kinetic coefficient, we obtain the harmonic oscillator equation \(\ddot\eta+\omega^2\eta=0\), with angular frequency
+		\[
+			\boxed{\omega=\sqrt{\frac{2(k-k_c)}{m(3-2k_c/k)}}
+			=\sqrt{\frac{2k(k-2mg/\ell)}{m(3k-4mg/\ell)}}.}
+		\]
+		This is real and strictly positive for \(k>k_c\). The small oscillations are described, to first order in the displacement, by
+		\[
+			x(t)\simeq x_0+C\cos(\omega t+\delta),
+		\]
+		where the amplitude \(C\) and phase \(\delta\) depend on the initial conditions. The period is \(2\pi/\omega\). As \(k\to k_c^+\), the angular frequency tends to zero, consistently with the degeneracy of the equilibrium at the critical value.
+	\end{enumerate}
+\end{snippetsolution}
+
+\begin{snippetexercise}{analytical-mechanics-hamiltonian-ex1}{Canonical transformation and exact integration}
+	Consider the Hamiltonian
+	\[
+		H(q,p)=p^2+\frac{p^2}{q^2},\qquad q>0,\quad p>0.
+	\]
+	Consider also the transformation
+	\[
+		\begin{cases}
+			Q=-\dfrac{p^2}{q^2}(q^2+1)^{3/2},\\[4pt]
+			P=\dfrac{q}{p}(q^2+1)^{-1/2}.
+		\end{cases}
+	\]
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item Write down Hamilton's equations.
+		\item Find the Lagrangian of the system and write down the corresponding Lagrange equation.
+		\item Using Poisson brackets, prove that the given transformation is canonical.
+		\item Find a type-2 generating function \(F_2(q,P)\) for the given transformation.
+		\item Write the Hamiltonian in the new coordinates.
+		\item \textbf{(*)} Using the given transformation, find the solution \(q(t),p(t)\) of Hamilton's equations corresponding to the initial conditions \(q(0)=\sqrt{3}\) and \(p(0)=1\).
+	\end{enumerate}
+\end{snippetexercise}
+
+\begin{snippetsolution}{analytical-mechanics-hamiltonian-ex1-sol}{Canonical transformation and exact integration}
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item \textbf{Hamilton's equations.}
+
+		The canonical equations are \(\dot q=\partial H/\partial p\) and \(\dot p=-\partial H/\partial q\). The partial derivatives are
+		\begin{align*}
+			\frac{\partial H}{\partial p}&=2p\left(1+\frac{1}{q^2}\right),\\
+			\frac{\partial H}{\partial q}&=-\frac{2p^2}{q^3}.
+		\end{align*}
+		Hence
+		\[
+			\boxed{\dot q=2p\left(1+\frac{1}{q^2}\right),\qquad \dot p=\frac{2p^2}{q^3}.}
+		\]
+		In particular, both \(q\) and \(p\) increase along the motion within the given domain. Since the Hamiltonian does not depend explicitly on time, it is conserved.
+
+		\item \textbf{Lagrangian and equation of motion.}
+
+		To recover the Lagrangian, perform the inverse Legendre transformation. The first Hamilton equation can be inverted because \(q>0\):
+		\[
+			\dot q=\frac{2p(q^2+1)}{q^2}
+			\iff p=\frac{q^2\dot q}{2(q^2+1)}.
+		\]
+		In particular, the domain \(p>0\) corresponds to \(\dot q>0\). Using \(\mathcal{L}(q,\dot q)=p\dot q-H(q,p)\), we find
+		\begin{align*}
+			\mathcal{L}&=\frac{q^2\dot q^2}{2(q^2+1)}
+			-\frac{q^4\dot q^2}{4(q^2+1)^2}\frac{q^2+1}{q^2}\\
+			&=\boxed{\frac{q^2\dot q^2}{4(q^2+1)}}.
+		\end{align*}
+		To derive the Lagrange equation, compute
+		\begin{align*}
+			\frac{\partial\mathcal{L}}{\partial\dot q}&=\frac{q^2\dot q}{2(q^2+1)},\\
+			\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial\mathcal{L}}{\partial\dot q}
+			&=\frac{q^2}{2(q^2+1)}\ddot q+\frac{q\dot q^2}{(q^2+1)^2},\\
+			\frac{\partial\mathcal{L}}{\partial q}&=\frac{q\dot q^2}{2(q^2+1)^2}.
+		\end{align*}
+		The Lagrange equation becomes
+		\begin{align*}
+			\frac{q^2}{2(q^2+1)}\ddot q+\frac{q\dot q^2}{2(q^2+1)^2}&=0\\
+			\iff \quad \boxed{\ddot q+\frac{\dot q^2}{q(q^2+1)}=0.}
+		\end{align*}
+
+		\item \textbf{Canonicity of the transformation.}
+
+		For a system with one degree of freedom, the Poisson bracket of two functions \(A(q,p)\) and \(B(q,p)\) is
+		\[
+			\{A,B\}=\frac{\partial A}{\partial q}\frac{\partial B}{\partial p}
+			-\frac{\partial A}{\partial p}\frac{\partial B}{\partial q}.
+		\]
+		To show that the transformation is canonical, we must verify \(\{Q,Q\}=\{P,P\}=0\) and \(\{Q,P\}=1\). The first two identities follow immediately from antisymmetry. For the third, compute the partial derivatives of \(Q\):
+		\begin{align*}
+			\frac{\partial Q}{\partial q}
+			&=-p^2\left[-\frac{2(q^2+1)^{3/2}}{q^3}+\frac{3\sqrt{q^2+1}}{q}\right]\\
+			&=-\frac{p^2\sqrt{q^2+1}(q^2-2)}{q^3},\\
+			\frac{\partial Q}{\partial p}&=-\frac{2p(q^2+1)^{3/2}}{q^2}.
+		\end{align*}
+		Similarly, the partial derivatives of \(P\) are
+		\begin{align*}
+			\frac{\partial P}{\partial q}
+			&=\frac{1}{p}\left[\frac{1}{\sqrt{q^2+1}}-\frac{q^2}{(q^2+1)^{3/2}}\right]\\
+			&=\frac{1}{p(q^2+1)^{3/2}},\\
+			\frac{\partial P}{\partial p}&=-\frac{q}{p^2\sqrt{q^2+1}}.
+		\end{align*}
+		Substituting into the Poisson bracket gives
+		\begin{align*}
+			\{Q,P\}&=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}
+			-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}\\
+			&=\frac{q^2-2}{q^2}+\frac{2}{q^2}=1.
+		\end{align*}
+		This also shows that the Jacobian determinant of the transformation is one. The transformation is locally invertible and preserves the fundamental Poisson brackets; it is therefore canonical.
+
+		\item \textbf{Type-2 generating function.}
+
+		The generating function \(F_2(q,P)\) must satisfy
+		\[
+			p=\frac{\partial F_2}{\partial q},\qquad Q=\frac{\partial F_2}{\partial P}.
+		\]
+		From the given expression for \(P\), we can express the old momentum in terms of \(q,P\):
+		\[
+			P=\frac{q}{p\sqrt{q^2+1}}\iff p=\frac{q}{P\sqrt{q^2+1}}.
+		\]
+		Integrating with respect to \(q\), keeping \(P\) fixed, gives
+		\begin{align*}
+			F_2(q,P)&=\frac{1}{P}\integral[\frac{q}{\sqrt{q^2+1}}][q]\\
+			&=\frac{\sqrt{q^2+1}}{P}+f(P).
+		\end{align*}
+		It remains to impose the second condition. Substituting the expression for \(p\) into the given formula for \(Q\), we find
+		\begin{align*}
+			Q&=-\frac{p^2}{q^2}(q^2+1)^{3/2}\\
+			&=-\frac{1}{P^2(q^2+1)}(q^2+1)^{3/2}\\
+			&=-\frac{\sqrt{q^2+1}}{P^2}.
+		\end{align*}
+		On the other hand, differentiation of the candidate generating function yields
+		\[
+			\frac{\partial F_2}{\partial P}=-\frac{\sqrt{q^2+1}}{P^2}+f'(P).
+		\]
+		Comparison gives \(f'(P)=0\). Up to an irrelevant additive constant, the generating function is therefore
+		\[
+			\boxed{F_2(q,P)=\frac{\sqrt{q^2+1}}{P}.}
+		\]
+
+		\item \textbf{Hamiltonian in the new coordinates.}
+
+		Since the generating function is independent of time, the transformed Hamiltonian is the original Hamiltonian expressed in the new variables, with no additional term \(\partial F_2/\partial t\). From the definition of \(P\),
+		\[
+			\frac{1}{P^2}=\frac{p^2(q^2+1)}{q^2}=p^2+\frac{p^2}{q^2}.
+		\]
+		Hence
+		\[
+			\boxed{H^*(Q,P)=\frac{1}{P^2}.}
+		\]
+		The coordinate \(Q\) is cyclic, so its conjugate momentum \(P\) is conserved. Hamilton's equations in the new coordinates are simply
+		\[
+			\dot Q=-\frac{2}{P^3},\qquad \dot P=0.
+		\]
+
+		\item \textbf{(*) Exact solution of Hamilton's equations.}
+
+		The initial conditions in the old coordinates are \(q(0)=\sqrt{3}\) and \(p(0)=1\). Substituting them into the canonical transformation, we obtain
+		\begin{align*}
+			P(0)&=\frac{\sqrt{3}}{\sqrt{3+1}}=\frac{\sqrt{3}}{2},\\
+			Q(0)&=-\frac{1}{3}(3+1)^{3/2}=-\frac{8}{3}.
+		\end{align*}
+		The transformed Hamilton equations can be integrated directly. Since \(P\) is constant,
+		\begin{align*}
+			P(t)&=\frac{\sqrt{3}}{2},\\
+			Q(t)&=Q(0)-\frac{2}{P(0)^3}t
+			=-\frac{8}{3}-\frac{16}{3\sqrt{3}}t.
+		\end{align*}
+		To recover the original variables, invert the canonical transformation. Combining the expressions obtained in part (d), we have
+		\[
+			\sqrt{q^2+1}=-QP^2,\qquad p=\frac{q}{P\sqrt{q^2+1}}.
+		\]
+		Since \(q>0\) and \(P>0\), the range of the transformation is given by \(P>0\) and \(-QP^2>1\). On this domain the inverse transformation is uniquely determined:
+		\[
+			q=\sqrt{Q^2P^4-1},\qquad p=\frac{\sqrt{Q^2P^4-1}}{-QP^3}.
+		\]
+		Substituting the time-dependent expressions for \(Q\) and \(P\), we obtain
+		\begin{align*}
+			-Q(t)P(t)^2&=\left(\frac{8}{3}+\frac{16}{3\sqrt{3}}t\right)\frac{3}{4}\\
+			&=2+\frac{4t}{\sqrt{3}}.
+		\end{align*}
+		The exact solution is therefore
+		\begin{align*}
+			\boxed{q(t)=\sqrt{\left(2+\frac{4t}{\sqrt{3}}\right)^2-1}},\\[4pt]
+			\boxed{p(t)=\frac{2}{\sqrt{3}}\frac{\sqrt{\left(2+\frac{4t}{\sqrt{3}}\right)^2-1}}{2+\frac{4t}{\sqrt{3}}}}.
+		\end{align*}
+		The maximal time interval containing \(t=0\) on which \(q>0\) and \(p>0\) is determined by \(2+4t/\sqrt{3}>1\), namely \(t\in(-\sqrt{3}/4,+\infty)\). At the lower endpoint the solution approaches the boundary \((q,p)=(0,0)\), where the original Hamiltonian is not defined.
+
+		As a check, setting \(t=0\) gives \(q(0)=\sqrt{3}\) and \(p(0)=1\). Moreover, the energy remains constant:
+		\[
+			H(q(t),p(t))=\frac{1}{P(t)^2}=\frac{4}{3}=H(\sqrt{3},1).
+		\]
+	\end{enumerate}
+\end{snippetsolution}
+
+\begin{snippetexercise}{analytical-mechanics-lagrangian-ex2}{Rigid rod suspended from a vertical spring}
+	Consider a vertical plane \(XZ\), where the \(Z\)-axis is directed downwards, in the direction of gravity. A massless spring of elastic constant \(K\) and zero natural length is attached at one end to the origin. Its other end is constrained to move along the \(Z\)-axis and supports a rod of mass \(M\) and length \(L\), whose other end is free.
+
+	Choose as generalized coordinates the position \(z\) of the free end of the spring along the \(Z\)-axis and the angle \(\theta\) formed by the rod with the \(Z\)-axis.
+
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item Write down the Lagrangian of the system.
+		\item Find the equilibrium configurations and discuss their stability.
+		\item Find the frequencies of small oscillations around the stable equilibrium configuration.
+		\item \textbf{(*)} Explain why the previous question is considerably simpler than in the general case of a system with two degrees of freedom.
+	\end{enumerate}
+\end{snippetexercise}
+
+\begin{snippetsolution}{analytical-mechanics-lagrangian-ex2-sol}{Rigid rod suspended from a vertical spring}
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item \textbf{Lagrangian of the system.}
+
+		Assume that the rod is thin, rigid and homogeneous, as is usual in this model. The original statement does not explicitly specify its mass distribution. Denote the end attached to the spring by \(A\) and measure \(\theta\) from the downward vertical to the direction from \(A\) towards the free end of the rod.
+
+		The position of a point on the rod at a distance \(s\in[0,L]\) from \(A\) is
+		\[
+			X(s)=s\sin\theta,\qquad Z(s)=z+s\cos\theta.
+		\]
+		Differentiating with respect to time yields
+		\begin{align*}
+			\dot X(s)&=s\cos\theta\,\dot\theta,\\
+			\dot Z(s)&=\dot z-s\sin\theta\,\dot\theta.
+		\end{align*}
+		The square of the velocity is therefore
+		\begin{align*}
+			v(s)^2&=s^2\cos^2\theta\,\dot\theta^2
+			+(\dot z-s\sin\theta\,\dot\theta)^2\\
+			&=\dot z^2-2s\sin\theta\,\dot z\dot\theta+s^2\dot\theta^2.
+		\end{align*}
+		Since the rod is homogeneous, its linear mass density is \(M/L\). Integrating over the rod gives
+		\begin{align*}
+			T&=\frac{M}{2L}\integral[0][L][v(s)^2][s]\\
+			&=\frac{M}{2L}\left[L\dot z^2-L^2\sin\theta\,\dot z\dot\theta
+			+\frac{L^3}{3}\dot\theta^2\right]\\
+			&=\frac{M}{2}\dot z^2-\frac{ML}{2}\sin\theta\,\dot z\dot\theta
+			+\frac{ML^2}{6}\dot\theta^2.
+		\end{align*}
+		In particular, the kinetic energy contains a mixed term because the point about which the rod rotates is itself moving. The spring is massless and therefore contributes no kinetic energy.
+
+		Since its natural length is zero, the elastic potential energy is \(U_e=Kz^2/2\). The centre of mass of the rod is located at
+		\[
+			X_G=\frac{L}{2}\sin\theta,\qquad Z_G=z+\frac{L}{2}\cos\theta.
+		\]
+		The vertical axis is directed downwards, so the gravitational potential energy is \(U_g=-MgZ_G\). Thus
+		\[
+			U(z,\theta)=\frac{K}{2}z^2-Mgz-\frac{MgL}{2}\cos\theta.
+		\]
+		The Lagrangian \(\mathcal L=T-U\) is
+		\[
+			\boxed{\begin{aligned}
+				\mathcal L={}&\frac{M}{2}\dot z^2-\frac{ML}{2}\sin\theta\,\dot z\dot\theta
+				+\frac{ML^2}{6}\dot\theta^2\\
+				&-\frac{K}{2}z^2+Mgz+\frac{MgL}{2}\cos\theta.
+			\end{aligned}}
+		\]
+
+		\item \textbf{Equilibrium configurations and stability.}
+
+		The kinetic energy has the form \(T=\frac12\dot q^TG(q)\dot q\), where \(q=(z,\theta)^T\) and
+		\[
+			G(q)=\begin{pmatrix}
+				M&-\frac{ML}{2}\sin\theta\\[2pt]
+				-\frac{ML}{2}\sin\theta&\frac{ML^2}{3}
+			\end{pmatrix}.
+		\]
+		Its first leading principal minor is positive, and
+		\[
+			\det G=M^2L^2\left(\frac13-\frac14\sin^2\theta\right)
+			\geq\frac{M^2L^2}{12}>0.
+		\]
+		Thus the kinetic matrix is positive definite for every configuration.
+		A static equilibrium is characterized by \(\dot z=\dot\theta=0\) and by the vanishing of the gradient of the potential:
+		\begin{align*}
+			\frac{\partial U}{\partial z}&=Kz-Mg=0,\\
+			\frac{\partial U}{\partial\theta}&=\frac{MgL}{2}\sin\theta=0.
+		\end{align*}
+		Consequently, the equilibrium configurations are
+		\[
+			\boxed{z_0=\frac{Mg}{K},\qquad \theta_0=n\pi,\quad n\in\mathbb Z.}
+		\]
+		Up to the periodicity of \(\theta\), there are two configurations: the rod points either downwards or upwards. To classify them, compute the Hessian of the potential:
+		\[
+			D^2U(z,\theta)=\begin{pmatrix}
+				K&0\\
+				0&\frac{MgL}{2}\cos\theta
+			\end{pmatrix}.
+		\]
+		\begin{itemize}
+			\item For \(\theta_0=0\pmod{2\pi}\), the Hessian is positive definite. The potential has a strict local minimum, and the equilibrium is stable.
+			\item For \(\theta_0=\pi\pmod{2\pi}\), the Hessian has one positive and one negative eigenvalue. The potential has a saddle point, and the equilibrium is unstable.
+		\end{itemize}
+		The stable configuration is therefore \((z_0,\theta_0)=(Mg/K,0)\), modulo the periodicity of the angle. The spring supports the weight of the rod and the rod hangs vertically below its attachment point.
+
+		\item \textbf{Small oscillations about the stable equilibrium.}
+
+		Introduce the small displacements \(\xi=z-z_0\) and \(\eta=\theta\). Then \(\dot z=\dot\xi\) and \(\dot\theta=\dot\eta\). We expand the Lagrangian to second order in the displacements and their velocities.
+
+		The mixed kinetic term is proportional to \(\sin\eta\,\dot\xi\dot\eta\). Since \(\sin\eta=\eta+O(\eta^3)\), this term is of at least third order in the small quantities and does not contribute to the quadratic approximation. Hence
+		\[
+			T_{\mathrm{quad}}=\frac{M}{2}\dot\xi^2+\frac{ML^2}{6}\dot\eta^2.
+		\]
+		For the potential, using \(Kz_0=Mg\) and expanding the cosine gives
+		\begin{align*}
+			U(z_0+\xi,\eta)
+			&=\frac{K}{2}(z_0+\xi)^2-Mg(z_0+\xi)
+			-\frac{MgL}{2}\cos\eta\\
+			&=U(z_0,0)+\frac{K}{2}\xi^2+\frac{MgL}{4}\eta^2+O(\eta^4).
+		\end{align*}
+		Discarding the constant, we obtain the quadratic Lagrangian
+		\[
+			\mathcal L_{\mathrm{quad}}=\frac{M}{2}\dot\xi^2+\frac{ML^2}{6}\dot\eta^2
+			-\frac{K}{2}\xi^2-\frac{MgL}{4}\eta^2.
+		\]
+		The corresponding linearized Lagrange equations are
+		\begin{align*}
+			M\ddot\xi+K\xi&=0,\\
+			\frac{ML^2}{3}\ddot\eta+\frac{MgL}{2}\eta&=0.
+		\end{align*}
+		These are two independent harmonic oscillators. Dividing each equation by its inertial coefficient yields
+		\[
+			\ddot\xi+\frac{K}{M}\xi=0,\qquad
+			\ddot\eta+\frac{3g}{2L}\eta=0.
+		\]
+		The natural angular frequencies are therefore
+		\[
+			\boxed{\omega_z=\sqrt{\frac{K}{M}},\qquad
+			\omega_\theta=\sqrt{\frac{3g}{2L}}.}
+		\]
+		The corresponding frequencies in cycles per unit time are \(\omega_z/(2\pi)\) and \(\omega_\theta/(2\pi)\).
+		The general solution in the linear approximation is
+		\begin{align*}
+			z(t)&=\frac{Mg}{K}+A_z\cos(\omega_z t+\delta_z),\\
+			\theta(t)&=A_\theta\cos(\omega_\theta t+\delta_\theta),
+		\end{align*}
+		where the amplitudes and phases are determined by the initial conditions.
+
+		\item \textbf{(*) Why the small-oscillation problem is simpler here.}
+
+		In a general two-degree-of-freedom system, the linearized equations around a static equilibrium are
+		\[
+			G_0\ddot u+Vu=0,
+		\]
+		where \(G_0=G(q_0)\) is the kinetic matrix evaluated at the equilibrium, \(V=D^2U(q_0)\) is the stiffness matrix and \(u\) is the vector of small displacements. Looking for a normal mode \(u(t)=v\cos(\omega t+\delta)\) gives the generalized eigenvalue problem
+		\[
+			(V-\omega^2G_0)v=0.
+		\]
+		The frequencies must generally be found by solving \(\det(V-\omega^2G_0)=0\), and the mode shapes are then determined from the associated eigenvectors.
+
+		In the present problem, the potential is the sum of a function of \(z\) and a function of \(\theta\), so the stiffness matrix is diagonal. Moreover, the mixed kinetic coefficient is proportional to \(\sin\theta\) and vanishes at the vertical equilibrium. Therefore both matrices are already diagonal:
+		\[
+			G_0=\begin{pmatrix}M&0\\0&ML^2/3\end{pmatrix},\qquad
+			V=\begin{pmatrix}K&0\\0&MgL/2\end{pmatrix}.
+		\]
+		The characteristic equation consequently factorizes immediately:
+		\[
+			(K-M\omega^2)\left(\frac{MgL}{2}-\frac{ML^2}{3}\omega^2\right)=0.
+		\]
+		The original displacement coordinates are already normal coordinates up to a constant normalization. The two independent mode shapes may be chosen as \((1,0)^T\) and \((0,1)^T\), corresponding respectively to a pure vertical oscillation and a pure angular oscillation. No further diagonalization is needed, even if the two frequencies happen to coincide.
+
+		This decoupling holds in the linearized system, not necessarily in the full nonlinear dynamics: the mixed kinetic term in the original Lagrangian is generally nonzero away from the vertical configuration.
+	\end{enumerate}
+
+	If the rod is not homogeneous, let \(a\) be the distance of its centre of mass from the attachment point and \(I_A\) its moment of inertia about that point. The same derivation gives the mixed kinetic term \(-Ma\sin\theta\,\dot z\dot\theta\), the angular kinetic term \(I_A\dot\theta^2/2\) and the angular potential term \(-Mga\cos\theta\). For a nondegenerate rod with \(a>0\), the equilibria and their stability are unchanged, while the angular frequency becomes \(\omega_\theta=\sqrt{Mga/I_A}\).
+	For a homogeneous rod, \(a=L/2\) and \(I_A=ML^2/3\), recovering the result above.
+\end{snippetsolution}
+
+\begin{snippetexercise}{analytical-mechanics-hamiltonian-ex2}{Canonical transformation of a two-degree-of-freedom system}
+	A system with two degrees of freedom is described by the Lagrangian
+	\[
+		\mathcal L(q_1,q_2,\dot q_1,\dot q_2)
+		=\frac12(q_1\dot q_1^2+q_2\dot q_2^2)-V(q_1,q_2).
+	\]
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item Write down the generalized momenta and the Hamiltonian of the system.
+		\item Find a generating function for a canonical transformation to the new coordinates
+		\[
+			Q_1=\frac12(q_1-q_2)^2,\qquad Q_2=\frac12(q_1+q_2)^2.
+		\]
+		\item Derive the expressions of the new momenta \(P_1\) and \(P_2\).
+		\item Verify explicitly that the Poisson bracket \(\{Q_1,P_1\}\) has the expected value.
+	\end{enumerate}
+\end{snippetexercise}
+
+\begin{snippetsolution}{analytical-mechanics-hamiltonian-ex2-sol}{Canonical transformation of a two-degree-of-freedom system}
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item \textbf{Generalized momenta and Hamiltonian.}
+
+		By definition, the momenta conjugate to the generalized coordinates are
+		\begin{align*}
+			p_1&=\frac{\partial\mathcal L}{\partial\dot q_1}=q_1\dot q_1,\\
+			p_2&=\frac{\partial\mathcal L}{\partial\dot q_2}=q_2\dot q_2.
+		\end{align*}
+		The Hessian of the Lagrangian with respect to the generalized velocities is \(\operatorname{diag}(q_1,q_2)\). The Legendre transformation is therefore regular wherever \(q_1q_2\neq0\). If the quadratic term is required to represent a positive definite kinetic energy, the physical domain is \(q_1>0\), \(q_2>0\).
+
+		On the regular domain we can express the velocities in terms of the momenta:
+		\[
+			\dot q_1=\frac{p_1}{q_1},\qquad \dot q_2=\frac{p_2}{q_2}.
+		\]
+		The Hamiltonian is obtained by the Legendre transformation of the Lagrangian with respect to the velocities:
+		\begin{align*}
+			H&=p_1\dot q_1+p_2\dot q_2-\mathcal L\\
+			&=\frac{p_1^2}{q_1}+\frac{p_2^2}{q_2}
+			-\frac12\left(q_1\frac{p_1^2}{q_1^2}+q_2\frac{p_2^2}{q_2^2}\right)
+			+V(q_1,q_2)\\
+			&=\frac{p_1^2}{2q_1}+\frac{p_2^2}{2q_2}+V(q_1,q_2).
+		\end{align*}
+		Thus
+		\[
+			\boxed{H(q_1,q_2,p_1,p_2)=\frac{p_1^2}{2q_1}+\frac{p_2^2}{2q_2}+V(q_1,q_2).}
+		\]
+
+		\item \textbf{Generating function.}
+
+		The prescribed new coordinates depend only on the old coordinates. It is therefore convenient to choose a generating function of type 2, \(F_2(q_1,q_2,P_1,P_2)\), for which
+		\[
+			p_i=\frac{\partial F_2}{\partial q_i},\qquad
+			Q_i=\frac{\partial F_2}{\partial P_i}.
+		\]
+		For a point transformation \(Q_i=Q_i(q)\), a natural choice is \(F_2=\sum_i P_iQ_i(q)\). In this case we take
+		\[
+			\boxed{F_2(q_1,q_2,P_1,P_2)=\frac{P_1}{2}(q_1-q_2)^2+\frac{P_2}{2}(q_1+q_2)^2.}
+		\]
+		Indeed, differentiation with respect to the new momenta gives
+		\begin{align*}
+			\frac{\partial F_2}{\partial P_1}&=\frac12(q_1-q_2)^2=Q_1,\\
+			\frac{\partial F_2}{\partial P_2}&=\frac12(q_1+q_2)^2=Q_2.
+		\end{align*}
+		The prescribed relations are recovered exactly. One could also add a function of \(q_1,q_2\) alone to \(F_2\), which would leave the new coordinates unchanged but would modify the transformation of the momenta. We use the simplest choice, with no such additional term.
+
+		The generating function defines a regular canonical transformation only where the change of coordinates is locally invertible. Its Jacobian is
+		\[
+			\frac{\partial(Q_1,Q_2)}{\partial(q_1,q_2)}
+			=\begin{pmatrix}
+				q_1-q_2&-(q_1-q_2)\\
+				q_1+q_2&q_1+q_2
+			\end{pmatrix},
+		\]
+		whose determinant equals \(2(q_1-q_2)(q_1+q_2)\). Hence we require
+		\[
+			q_1-q_2\neq0,\qquad q_1+q_2\neq0.
+		\]
+		The transformation is only locally invertible without further restrictions, because the squared coordinates do not retain the signs of \(q_1-q_2\) and \(q_1+q_2\). On a fixed sign branch these signs are specified and the transformation is invertible.
+
+		\item \textbf{New momenta.}
+
+		Differentiating the generating function with respect to the old coordinates gives
+		\begin{align*}
+			p_1&=P_1(q_1-q_2)+P_2(q_1+q_2),\\
+			p_2&=-P_1(q_1-q_2)+P_2(q_1+q_2).
+		\end{align*}
+		Subtracting and adding these two equations, respectively, yields
+		\begin{align*}
+			p_1-p_2&=2P_1(q_1-q_2),\\
+			p_1+p_2&=2P_2(q_1+q_2).
+		\end{align*}
+		Solving for the new momenta, we obtain
+		\[
+			\boxed{P_1=\frac{p_1-p_2}{2(q_1-q_2)},\qquad
+			P_2=\frac{p_1+p_2}{2(q_1+q_2)}.}
+		\]
+		The denominators confirm the regularity conditions found in the previous part.
+
+		\item \textbf{Verification of the Poisson bracket.}
+
+		For two functions \(A\) and \(B\) of the old phase-space variables, the Poisson bracket is defined by
+		\[
+			\{A,B\}=\sum_{i=1}^2\left(\frac{\partial A}{\partial q_i}\frac{\partial B}{\partial p_i}
+			-\frac{\partial A}{\partial p_i}\frac{\partial B}{\partial q_i}\right).
+		\]
+		Since \(Q_1=\frac12(q_1-q_2)^2\) is independent of both old momenta, we have \(\partial Q_1/\partial p_i=0\). Thus
+		\[
+			\{Q_1,P_1\}=\frac{\partial Q_1}{\partial q_1}\frac{\partial P_1}{\partial p_1}
+			+\frac{\partial Q_1}{\partial q_2}\frac{\partial P_1}{\partial p_2}.
+		\]
+		The required derivatives are
+		\begin{align*}
+			\frac{\partial Q_1}{\partial q_1}&=q_1-q_2,&
+			\frac{\partial P_1}{\partial p_1}&=\frac{1}{2(q_1-q_2)},\\
+			\frac{\partial Q_1}{\partial q_2}&=-(q_1-q_2),&
+			\frac{\partial P_1}{\partial p_2}&=-\frac{1}{2(q_1-q_2)}.
+		\end{align*}
+		Consequently,
+		\begin{align*}
+			\{Q_1,P_1\}
+			&=(q_1-q_2)\frac{1}{2(q_1-q_2)}
+			+[-(q_1-q_2)]\left[-\frac{1}{2(q_1-q_2)}\right]\\
+			&=\frac12+\frac12=1.
+		\end{align*}
+		Hence \(\boxed{\{Q_1,P_1\}=1}\), as expected for a conjugate coordinate-momentum pair. The transformation is canonical on each regular branch by construction from the generating function; this explicit calculation verifies the particular fundamental bracket requested in the exercise.
+	\end{enumerate}
+\end{snippetsolution}
+
+\begin{snippetexercise}{analytical-mechanics-lagrangian-ex3}{Central force and effective potential}
+	A point particle of mass \(m\) moves in three-dimensional space under the action of a central force associated with the potential \(U(\mathbf{x})=V(\lVert\mathbf{x}\rVert)\), where
+	\[
+		V(\rho)=A_0\frac{\rho^2}{\rho^2+r_0^2},
+	\]
+	with \(A_0\) and \(r_0\) positive parameters.
+
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item Assuming that the angular momentum \(\mathbf{L}\) is nonzero, write down the Lagrangian of the system using polar coordinates \((\rho,\theta)\) in the plane perpendicular to \(\mathbf{L}\).
+		\item Verify the existence of two conserved quantities and explain their physical meaning.
+		\item Discuss how the problem can be reduced to a one-dimensional problem and identify the corresponding effective potential \(V_{\mathrm{eff}}(\rho)\).
+		\item Sketch the graph of \(V_{\mathrm{eff}}(\rho)\) for values of the magnitude of the angular momentum in the interval
+		\[
+			0<L<\sqrt{2A_0mr_0^2}.
+		\]
+		For this same interval, discuss qualitatively the radial motion as the mechanical energy \(E\) varies.
+		\item \textbf{(*)} Discuss under which conditions the particle can undergo uniform circular motion.
+	\end{enumerate}
+\end{snippetexercise}
+
+\begin{snippetsolution}{analytical-mechanics-lagrangian-ex3-sol}{Central force and effective potential}
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item \textbf{Lagrangian of the system.}
+
+		The force associated with the potential is radial:
+		\[
+			\mathbf{F}=-\nabla U=-V'(\rho)\mathbf{e}_\rho
+			=-\frac{2A_0r_0^2\rho}{(\rho^2+r_0^2)^2}\mathbf{e}_\rho,
+		\]
+		where \(\rho=\lVert\mathbf{x}\rVert>0\) and \(\mathbf{e}_\rho=\mathbf{x}/\rho\). Since \(\mathbf{F}\) is parallel to \(\mathbf{x}\), the torque about the origin vanishes. Consequently,
+		\[
+			\frac{\mathrm{d}\mathbf{L}}{\mathrm{d}t}
+			=\mathbf{x}\times\mathbf{F}=\mathbf{0},
+			\qquad \mathbf{L}=m\mathbf{x}\times\dot{\mathbf{x}}.
+		\]
+		The angular momentum is a constant vector. Furthermore, \(\mathbf{x}\cdot\mathbf{L}=0\) at every instant. Since \(\mathbf{L}\neq\mathbf{0}\), the motion is confined to a fixed plane through the origin, perpendicular to \(\mathbf{L}\).
+
+		Choose the orientation of the plane so that its positive normal is parallel to \(\mathbf{L}\). In polar coordinates the position and the square of the velocity are
+		\[
+			\mathbf{x}=\rho\mathbf{e}_\rho,\qquad
+			\lVert\dot{\mathbf{x}}\rVert^2=\dot\rho^2+\rho^2\dot\theta^2.
+		\]
+		The Lagrangian \(\mathcal{L}=T-V\) is therefore
+		\[
+			\boxed{\mathcal{L}=\frac{m}{2}(\dot\rho^2+\rho^2\dot\theta^2)
+			-A_0\frac{\rho^2}{\rho^2+r_0^2}.}
+		\]
+
+		\item \textbf{Conserved quantities.}
+
+		The coordinate \(\theta\) is cyclic because the Lagrangian does not depend explicitly on it. Its Euler--Lagrange equation yields
+		\[
+			\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial\mathcal{L}}{\partial\dot\theta}
+			=\frac{\partial\mathcal{L}}{\partial\theta}=0.
+		\]
+		The corresponding conserved momentum is
+		\[
+			\boxed{p_\theta=m\rho^2\dot\theta=L,}
+		\]
+		where \(L=\lVert\mathbf{L}\rVert>0\) with the chosen orientation. It represents the angular momentum about the origin.
+
+		The Lagrangian is also autonomous. Hence the energy function
+		\begin{align*}
+			E&=\dot\rho\frac{\partial\mathcal{L}}{\partial\dot\rho}
+			+\dot\theta\frac{\partial\mathcal{L}}{\partial\dot\theta}-\mathcal{L}\\
+			&=m\dot\rho^2+m\rho^2\dot\theta^2-\mathcal{L}\\
+			&=\frac{m}{2}(\dot\rho^2+\rho^2\dot\theta^2)
+			+A_0\frac{\rho^2}{\rho^2+r_0^2}
+		\end{align*}
+		is conserved. Indeed, the Euler--Lagrange equations imply \(\mathrm{d}E/\mathrm{d}t=-\partial\mathcal{L}/\partial t=0\). Since the kinetic energy is homogeneous of degree two in the generalized velocities, \(E\) coincides with the total mechanical energy.
+
+		\item \textbf{Reduction to one dimension.}
+
+		Using the conservation of angular momentum, we can eliminate the angular velocity from the energy integral:
+		\begin{align*}
+			\dot\theta&=\frac{L}{m\rho^2},\\
+			E&=\frac{m}{2}\dot\rho^2+\frac{L^2}{2m\rho^2}
+			+A_0\frac{\rho^2}{\rho^2+r_0^2}.
+		\end{align*}
+		The resulting one-dimensional problem has the effective potential
+		\[
+			\boxed{V_{\mathrm{eff}}(\rho)=\frac{L^2}{2m\rho^2}
+			+A_0\frac{\rho^2}{\rho^2+r_0^2}.}
+		\]
+		In particular, \(E=\frac{m}{2}\dot\rho^2+V_{\mathrm{eff}}(\rho)\). To verify that this reduction also gives the correct radial equation, we apply the Euler--Lagrange equation to \(\rho\):
+		\begin{align*}
+			m\ddot\rho&=m\rho\dot\theta^2-V'(\rho)\\
+			&=\frac{L^2}{m\rho^3}-\frac{2A_0r_0^2\rho}{(\rho^2+r_0^2)^2}\\
+			&=-V_{\mathrm{eff}}'(\rho).
+		\end{align*}
+		Thus the radial motion obeys Newton's equation for a particle moving in the effective potential. Equivalently, the reduced Lagrangian is the Routhian \(\mathcal{L}_R=\frac{m}{2}\dot\rho^2-V_{\mathrm{eff}}(\rho)\). Once \(\rho(t)\) is known, the angular motion is reconstructed from
+		\[
+			\theta(t)=\theta(t_0)+\integral[t_0][t][\frac{L}{m\rho(s)^2}][s].
+		\]
+
+		\item \textbf{Effective potential and classification of radial motion.}
+
+		Introduce the dimensionless quantities
+		\[
+			x=\frac{\rho}{r_0},\qquad
+			\lambda=\frac{L}{\sqrt{2A_0mr_0^2}},\qquad
+			W(x)=\frac{V_{\mathrm{eff}}(r_0x)}{A_0}
+			=\frac{\lambda^2}{x^2}+\frac{x^2}{1+x^2}.
+		\]
+		The interval specified in the question is equivalent to \(0<\lambda<1\). As \(x\to0^+\), the centrifugal term diverges and \(W(x)\to+\infty\). For large \(x\),
+		\[
+			W(x)=1+\frac{\lambda^2-1}{x^2}+O(x^{-4}).
+		\]
+		Thus the effective potential approaches \(A_0\) from below as \(\rho\to+\infty\).
+
+		To find its stationary points, differentiate with respect to \(x\):
+		\begin{align*}
+			W'(x)&=-\frac{2\lambda^2}{x^3}+\frac{2x}{(1+x^2)^2},\\
+			W'(x)=0&\iff \frac{x^4}{(1+x^2)^2}=\lambda^2\\
+			&\iff \frac{x^2}{1+x^2}=\lambda,
+		\end{align*}
+		where the positive square root is taken since \(x,\lambda>0\). The function \(x^2/(1+x^2)\) is strictly increasing from zero to one. Hence there is exactly one stationary point, and the derivative is negative before it and positive after it. This point is the global minimum of the effective potential, located at
+		\[
+			\boxed{\rho_c=r_0\sqrt{\frac{\lambda}{1-\lambda}}.}
+		\]
+		Evaluating the effective potential at \(x_c=\rho_c/r_0\),
+		\begin{align*}
+			W(x_c)&=\frac{\lambda^2}{\lambda/(1-\lambda)}+\lambda\\
+			&=\lambda(1-\lambda)+\lambda=2\lambda-\lambda^2.
+		\end{align*}
+		The minimum energy is therefore
+		\[
+			\boxed{E_c=A_0(2\lambda-\lambda^2)<A_0.}
+		\]
+		The following graph uses the representative value \(\lambda=1/3\). All values in \((0,1)\) give the same qualitative shape. The axes are scaled by \(r_0\) and \(A_0\), respectively.
+
+		\begin{center}
+		\begin{tikzpicture}[x=1.55cm,y=2.7cm,>=stealth]
+			\draw[->] (0,0)--(4.65,0) node[right] {$\rho/r_0$};
+			\draw[->] (0,0)--(0,1.57) node[above] {$V_{\mathrm{eff}}/A_0$};
+			\draw[dashed,gray] (0,1)--(4.45,1);
+			\node[left] at (0,1) {$1$};
+			\draw[densely dashed] (0,0.5555556)--(0.7071068,0.5555556)--(0.7071068,0);
+			\node[left] at (0,0.5555556) {$E_c/A_0$};
+			\node[below] at (0.7071068,0) {$\rho_c/r_0$};
+			\begin{scope}
+				\clip (0,0) rectangle (4.45,1.48);
+				\draw[blue!70!black,thick,samples=180,domain=0.22:4.45] plot (\x,{1/(9*\x*\x)+\x*\x/(1+\x*\x)});
+				\draw[red!70!black,dashed] (0,0.78)--(4.45,0.78);
+			\end{scope}
+			\fill (0.7071068,0.5555556) circle (1.4pt);
+			\node[red!70!black,below right] at (3.3,0.78) {$E/A_0$};
+			\node[blue!70!black,above] at (2.4,0.88) {$V_{\mathrm{eff}}/A_0$};
+		\end{tikzpicture}
+		\end{center}
+
+		The radial motion is allowed only where
+		\[
+			\dot\rho^2=\frac{2}{m}(E-V_{\mathrm{eff}}(\rho))\geq0
+			\iff E\geq V_{\mathrm{eff}}(\rho).
+		\]
+		We distinguish the following cases:
+		\begin{itemize}
+			\item \(E<E_c\): there is no physically admissible radial motion.
+			\item \(E=E_c\): the only possible radius is \(\rho_c\), with \(\dot\rho=0\). The particle follows a circular orbit.
+			\item \(E_c<E<A_0\): there are two finite turning points \(\rho_-<\rho_c<\rho_+\). The radius oscillates periodically between them. The full planar orbit is bounded, but need not be closed because the radial and angular periods need not be commensurate.
+			\item \(E=A_0\): there is one finite inner turning point and no finite outer turning point. The radius may grow without bound, but the radial velocity tends to zero at infinity. This is the threshold between bounded and unbounded motion.
+			\item \(E>A_0\): there is again only one inner turning point. The particle can come from infinity and escape again, with limiting radial speed \(\sqrt{2(E-A_0)/m}\).
+		\end{itemize}
+		At the threshold energy, solving \(W(x)=1\) gives
+		\begin{align*}
+			\frac{\lambda^2}{x^2}+\frac{x^2}{1+x^2}&=1,\\
+			\lambda^2(1+x^2)&=x^2,\\
+			\rho_-&=\frac{r_0\lambda}{\sqrt{1-\lambda^2}}.
+		\end{align*}
+		The motion cannot reach infinity in finite time. In particular, at \(E=A_0\), \(\dot\rho^2\sim 2A_0(1-\lambda^2)r_0^2/(m\rho^2)\), so the outward radial speed decays proportionally to \(1/\rho\).
+
+		\item \textbf{Conditions for uniform circular motion.}
+
+		A circular orbit of positive radius requires \(\rho=\rho_c>0\), \(\dot\rho=0\) and \(\ddot\rho=0\). From the radial equation, the necessary and sufficient condition on the radius is
+		\begin{align*}
+			V_{\mathrm{eff}}'(\rho_c)=0
+			&\iff \frac{L^2}{m\rho_c^3}=\frac{2A_0r_0^2\rho_c}{(\rho_c^2+r_0^2)^2}\\
+			&\iff L=\sqrt{2A_0mr_0^2}\frac{\rho_c^2}{\rho_c^2+r_0^2}.
+		\end{align*}
+		For a finite positive radius, the fraction on the right is strictly between zero and one. Conversely, every value of \(L\) in the corresponding open interval gives a unique radius. Thus uniform circular motion is possible precisely when
+		\[
+			\boxed{0<L<\sqrt{2A_0mr_0^2},\qquad E=E_c,}
+		\]
+		with the radius and energy given in part (d). The angular velocity is constant by conservation of angular momentum:
+		\begin{align*}
+			\dot\theta=\omega_c&=\frac{L}{m\rho_c^2}\\
+			&=\sqrt{\frac{2A_0}{mr_0^2}}(1-\lambda).
+		\end{align*}
+		The force is exactly the centripetal force required for this motion. For \(\lambda\geq1\), \(W'(x)<0\) for every finite \(x>0\), so no circular orbit of finite positive radius exists. For \(L=0\), the only stationary configuration is the particle at the origin, not a nontrivial circular orbit.
+
+		The circular orbit is radially stable at fixed angular momentum, since it is located at a strict minimum of \(V_{\mathrm{eff}}\). More explicitly,
+		\[
+			V_{\mathrm{eff}}''(\rho_c)=\frac{A_0}{r_0^2}W''(x_c)
+			=\frac{8A_0}{r_0^2}(1-\lambda)^3>0.
+		\]
+		The stability statement concerns the radius, not the orbital phase, which is free to advance along the circle.
+	\end{enumerate}
+\end{snippetsolution}
+
+\begin{snippetexercise}{analytical-mechanics-hamiltonian-ex3}{Canonical transformation to a harmonic oscillator}
+	Consider the Lagrangian
+	\[
+		\mathcal{L}(q,\dot q)=\frac{1}{2}(\dot q\sin q)^2-\cos^2 q.
+	\]
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item Write down the Hamiltonian and the corresponding Hamilton equations.
+		\item Determine the canonical transformation \(Q=Q(q,p)\), \(P=P(q,p)\) associated with the generating function of type 2
+		\[
+			F(q,P)=P\cos q.
+		\]
+		Also determine the inverse transformation on a domain where it is invertible.
+		\item Write down the new Hamiltonian in the variables \(Q,P\) and solve the corresponding Hamilton equations.
+	\end{enumerate}
+\end{snippetexercise}
+
+\begin{snippetsolution}{analytical-mechanics-hamiltonian-ex3-sol}{Canonical transformation to a harmonic oscillator}
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item \textbf{Hamiltonian and Hamilton equations.}
+
+		The momentum conjugate to \(q\) is
+		\[
+			p=\frac{\partial\mathcal{L}}{\partial\dot q}=\dot q\sin^2 q.
+		\]
+		The Legendre transformation is regular wherever
+		\[
+			\frac{\partial^2\mathcal{L}}{\partial\dot q^2}=\sin^2 q\neq0.
+		\]
+		We therefore restrict to a domain with \(q\notin\pi\mathbb{Z}\). On this domain \(\dot q=p/\sin^2 q\), and the Hamiltonian is
+		\begin{align*}
+			H(q,p)&=p\dot q-\mathcal{L}(q,\dot q)\\
+			&=\frac{p^2}{\sin^2 q}-\frac12\frac{p^2}{\sin^4 q}\sin^2 q+\cos^2 q\\
+			&=\frac{p^2}{2\sin^2 q}+\cos^2 q.
+		\end{align*}
+		Hence \(\boxed{H(q,p)=\frac{p^2}{2\sin^2 q}+\cos^2 q}\). This autonomous Hamiltonian coincides with the mechanical energy and is conserved.
+
+		Hamilton's equations are
+		\begin{align*}
+			\dot q&=\frac{\partial H}{\partial p}=\frac{p}{\sin^2 q},\\
+			\dot p&=-\frac{\partial H}{\partial q}
+			=\frac{p^2\cos q}{\sin^3 q}+2\sin q\cos q.
+		\end{align*}
+
+		\item \textbf{Canonical transformation and its inverse.}
+
+		For the type-2 generating function \(F(q,P)=P\cos q\), the transformation rules give
+		\begin{align*}
+			p&=\frac{\partial F}{\partial q}=-P\sin q,\\
+			Q&=\frac{\partial F}{\partial P}=\cos q.
+		\end{align*}
+		Solving for the new variables, we obtain
+		\[
+			\boxed{Q=\cos q,\qquad P=-\frac{p}{\sin q}.}
+		\]
+		The mixed derivative \(\partial^2 F/(\partial q\partial P)=-\sin q\) is nonzero on the regular domain found in part (a). The transformation is canonical there by construction. We can also verify this directly:
+		\begin{align*}
+			\{Q,P\}&=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}
+			-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}\\
+			&=(-\sin q)\left(-\frac{1}{\sin q}\right)-0=1.
+		\end{align*}
+		The cosine is not globally invertible, so we must choose a branch. For example, on \(0<q<\pi\), the new coordinate satisfies \(-1<Q<1\) and \(\sin q=\sqrt{1-Q^2}\). The inverse is then
+		\[
+			\boxed{q=\arccos Q,\qquad p=-P\sqrt{1-Q^2}.}
+		\]
+		More generally, on any branch \(k\pi<q<(k+1)\pi\), with \(k\in\mathbb{Z}\), the inverse is
+		\[
+			q=k\pi+\arccos((-1)^kQ),\qquad
+			p=-(-1)^kP\sqrt{1-Q^2}.
+		\]
+		The endpoints \(Q=\pm1\) are excluded because the Legendre transformation and the canonical change of variables are singular there.
+
+		\item \textbf{New Hamiltonian and solution of the equations of motion.}
+
+		The generating function is independent of time, so the transformed Hamiltonian is obtained by expressing the original Hamiltonian in the new variables. Since \(p=-P\sin q\) and \(Q=\cos q\),
+		\begin{align*}
+			H^*(Q,P)&=H(q,p)+\frac{\partial F}{\partial t}\\
+			&=\frac{P^2\sin^2 q}{2\sin^2 q}+\cos^2 q\\
+			&=\frac{P^2}{2}+Q^2.
+		\end{align*}
+		Thus
+		\[
+			\boxed{H^*(Q,P)=\frac{P^2}{2}+Q^2.}
+		\]
+		The new Hamilton equations are particularly simple:
+		\[
+			\dot Q=P,\qquad \dot P=-2Q.
+		\]
+		Differentiating the first equation yields \(\ddot Q+2Q=0\), which is the equation of a harmonic oscillator of unit mass and angular frequency \(\sqrt{2}\).
+
+		Let \(Q(0)=Q_0\) and \(P(0)=P_0\). The general solution satisfying these initial conditions is
+		\begin{align*}
+			Q(t)&=Q_0\cos(\sqrt{2}t)+\frac{P_0}{\sqrt{2}}\sin(\sqrt{2}t),\\
+			P(t)&=-\sqrt{2}Q_0\sin(\sqrt{2}t)+P_0\cos(\sqrt{2}t).
+		\end{align*}
+		These equations solve the requested problem in the new variables. To reconstruct the original motion on the branch \(0<q<\pi\), use
+		\[
+			q(t)=\arccos Q(t),\qquad p(t)=-P(t)\sqrt{1-Q(t)^2},
+		\]
+		where \(Q_0=\cos q(0)\) and \(P_0=-p(0)/\sin q(0)\).
+
+		The transformed oscillator has amplitude \(R=\sqrt{Q_0^2+P_0^2/2}=\sqrt{E}\). Although the oscillator equations themselves are defined on the entire \((Q,P)\)-plane, their equivalence to the original regular Hamiltonian requires \(-1<Q(t)<1\). If \(E<1\), this holds for all times. If \(E\geq1\), the solution must be restricted to the connected time interval containing the initial instant on which \(|Q(t)|<1\). At its endpoints the original regular canonical description breaks down; the transformed oscillator may continue, but the inverse canonical transformation is no longer regular there.
+	\end{enumerate}
+\end{snippetsolution}
+
+
+
+\end{document}

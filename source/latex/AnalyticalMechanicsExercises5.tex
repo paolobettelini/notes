@@ -1,0 +1,428 @@
+\documentclass[preview]{standalone}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{stellar}
+\usepackage{definitions}
+\usepackage{bettelini}
+
+\begin{document}
+
+\id{analytical-mechanics-ex5}
+\genpage
+
+\section{Exercises}
+
+\begin{snippetexercise}{analytical-mechanics-lagrangian-ex16}{One-dimensional motion in a singular potential}
+	A particle of mass \(m=1\) moves along the positive half-line \((0,+\infty)\) under the action of the force
+	\[
+		F(x)=-x^7+\frac{3}{2}x^2-\frac{1}{8x^3}.
+	\]
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item Find the corresponding potential.
+		\item Sketch the graph of the potential, find the equilibrium positions and discuss their stability. If stable equilibria exist, calculate the corresponding frequency of small oscillations.
+	\end{enumerate}
+\end{snippetexercise}
+
+\begin{snippetsolution}{analytical-mechanics-lagrangian-ex16-sol}{One-dimensional motion in a singular potential}
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item \textbf{Potential energy.}
+
+		The force is conservative on \((0,+\infty)\), with \(F(x)=-V'(x)\). Integrating, we obtain
+		\begin{align*}
+			V(x)&=-\integral[F(x)][x]\\
+			&=\integral[x^7-\frac{3}{2}x^2+\frac{1}{8x^3}][x]\\
+			&=\frac{x^8}{8}-\frac{x^3}{2}-\frac{1}{16x^2}+C.
+		\end{align*}
+		Choosing the irrelevant additive constant \(C=0\), we have
+		\[
+			\boxed{V(x)=\frac{x^8}{8}-\frac{x^3}{2}-\frac{1}{16x^2}.}
+		\]
+
+		\item \textbf{Equilibria, stability and small oscillations.}
+
+		First, the limiting behaviour of the potential is
+		\[
+			\lim_{x\to0^+}V(x)=-\infty,\qquad
+			\lim_{x\to+\infty}V(x)=+\infty.
+		\]
+		At an equilibrium, \(F(x)=0\). Since \(x>0\), multiplying by \(-x^3\) is legitimate:
+		\begin{align*}
+			-x^7+\frac32x^2-\frac{1}{8x^3}&=0,\\
+			x^{10}-\frac32x^5+\frac18&=0.
+		\end{align*}
+		Introducing \(u=x^5>0\), the equation becomes \(u^2-\frac32u+\frac18=0\). Its roots are
+		\[
+			u_\pm=\frac{3\pm\sqrt7}{4}.
+		\]
+		Both roots are positive, since \(3>\sqrt7\). Hence there are exactly two equilibrium positions,
+		\[
+			\boxed{x_\pm=\left(\frac{3\pm\sqrt7}{4}\right)^{1/5}.}
+		\]
+		To determine their stability, write the force and the derivative of the potential as
+		\[
+			F(x)=-\frac{(x^5-u_-)(x^5-u_+)}{x^3},\qquad
+			V'(x)=\frac{(x^5-u_-)(x^5-u_+)}{x^3}.
+		\]
+		The potential is strictly increasing on \((0,x_-)\), strictly decreasing on \((x_-,x_+)\), and strictly increasing on \((x_+,+\infty)\). Thus \(x_-\) is a local maximum (unstable equilibrium), while \(x_+\) is a strict local minimum (stable equilibrium).
+
+		\begin{center}
+		\begin{tikzpicture}[x=4.6cm,y=2.7cm]
+			\draw[->] (0,0)--(1.53,0) node[right] {$x$};
+			\draw[->] (0,-1.18)--(0,1.15) node[above] {$V(x)$};
+			\begin{scope}
+				\clip (0,-1.12) rectangle (1.48,1.08);
+				\draw[thick,blue!65!black] plot[domain=0.23:1.48,samples=180]
+					(\x,{\x^8/8-\x^3/2-1/(16*\x^2)});
+			\end{scope}
+			\draw[densely dashed] (0.615814,0)--(0.615814,-0.278990);
+			\draw[densely dashed] (1.071352,0)--(1.071352,-0.452345);
+			\fill (0.615814,-0.278990) circle (1.4pt);
+			\fill (1.071352,-0.452345) circle (1.4pt);
+			\node[above] at (0.615814,0) {$x_-$};
+			\node[above] at (1.071352,0) {$x_+$};
+			\node[below left] at (0.615814,-0.28) {\small unstable};
+			\node[below] at (1.071352,-0.50) {\small stable};
+		\end{tikzpicture}
+		\end{center}
+
+		For the small oscillations, differentiate the force:
+		\[
+			F'(x)=-7x^6+3x+\frac{3}{8x^4}.
+		\]
+		It is convenient to use the equilibrium condition to simplify this derivative. Set \(h(u)=u^2-\frac32u+\frac18\), so that \(V'(x)=x^{-3}h(x^5)\). Then
+		\begin{align*}
+			V''(x)&=-3x^{-4}h(x^5)+5x\left(2x^5-\frac32\right),\\
+			V''(x_\pm)&=5x_\pm\left(2u_\pm-\frac32\right)
+			=\pm\frac{5\sqrt7}{2}x_\pm.
+		\end{align*}
+		This also confirms the stability classification obtained from the graph. Near \(x_+\), let \(\eta=x-x_+\). Newton's equation, with \(m=1\), becomes
+		\[
+			\ddot\eta=-V''(x_+)\eta+O(\eta^2).
+		\]
+		Neglecting the higher-order terms, we obtain \(\ddot\eta+\omega^2\eta=0\), where
+		\[
+			\boxed{\omega=\sqrt{\frac{5\sqrt7}{2}
+			\left(\frac{3+\sqrt7}{4}\right)^{1/5}}.}
+		\]
+		The small-oscillation solution is \(x(t)\simeq x_++a\cos(\omega t+\delta)\), with amplitude \(a\) and phase \(\delta\) determined by the initial conditions. The ordinary frequency and period are \(\nu=\omega/(2\pi)\) and \(T=2\pi/\omega\), respectively.
+	\end{enumerate}
+\end{snippetsolution}
+
+\begin{snippetexercise}{analytical-mechanics-hamiltonian-ex16}{Logarithmic Hamiltonian and canonical transformation}
+	Consider the Hamiltonian
+	\[
+		H(q,p)=\log\left(\frac{2q}{p}\right),
+	\]
+	with \(q>0\) and \(p>0\).
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item Write the corresponding Hamilton equations.
+		\item Find the Lagrangian of the system.
+	\end{enumerate}
+	Consider the transformation
+	\[
+		\begin{cases}
+			Q=-\dfrac12qp,\\[4pt]
+			P=\log\left(\dfrac{2q}{p}\right).
+		\end{cases}
+	\]
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\setcounter{enumi}{2}
+		\item Prove that the transformation is canonical.
+		\item Find a type-2 generating function \(F_2(q,P)\) that generates this transformation.
+		\item Write the Hamiltonian in the new coordinates.
+	\end{enumerate}
+\end{snippetexercise}
+
+\begin{snippetsolution}{analytical-mechanics-hamiltonian-ex16-sol}{Logarithmic Hamiltonian and canonical transformation}
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item \textbf{Hamilton equations.}
+
+		On the given domain, \(H(q,p)=\log 2+\log q-\log p\). Hence the canonical equations are
+		\[
+			\boxed{\dot q=\frac{\partial H}{\partial p}=-\frac1p,
+			\qquad \dot p=-\frac{\partial H}{\partial q}=-\frac1q.}
+		\]
+
+		\item \textbf{Lagrangian.}
+
+		To perform the inverse Legendre transformation, solve \(\dot q=\partial H/\partial p=-1/p\) for the momentum. This gives \(p=-1/\dot q\), where necessarily \(\dot q<0\) because \(p>0\). The transformation is regular since \(\partial^2H/\partial p^2=1/p^2>0\).
+		Substituting into \(\mathcal L=p\dot q-H(q,p)\), we obtain
+		\begin{align*}
+			\mathcal L(q,\dot q)&=-\frac{1}{\dot q}\dot q
+			-\log\left(\frac{2q}{-1/\dot q}\right)\\
+			&=-1-\log(-2q\dot q).
+		\end{align*}
+		Thus the Lagrangian corresponding exactly to the given Hamiltonian is
+		\[
+			\boxed{\mathcal L(q,\dot q)=-1-\log(-2q\dot q),\qquad q>0,\ \dot q<0.}
+		\]
+		The constant \(-1\) can be dropped without changing the equations of motion. As a check, \(\partial\mathcal L/\partial\dot q=-1/\dot q=p\), and the Euler--Lagrange equation is \(\ddot q/\dot q^2+1/q=0\), in agreement with the Hamilton equations.
+
+		\item \textbf{Canonicity of the transformation.}
+
+		For a system with one degree of freedom, a regular transformation is canonical if \(\{Q,P\}=1\). We calculate
+		\begin{align*}
+			\frac{\partial Q}{\partial q}&=-\frac p2,
+			&\frac{\partial Q}{\partial p}&=-\frac q2,\\
+			\frac{\partial P}{\partial q}&=\frac1q,
+			&\frac{\partial P}{\partial p}&=-\frac1p.
+		\end{align*}
+		Consequently,
+		\begin{align*}
+			\{Q,P\}&=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}
+			-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}\\
+			&=\left(-\frac p2\right)\left(-\frac1p\right)
+			-\left(-\frac q2\right)\frac1q\\
+			&=\frac12+\frac12=1.
+		\end{align*}
+		The other fundamental brackets \(\{Q,Q\}=\{P,P\}=0\) follow from antisymmetry. The Jacobian determinant equals \(\{Q,P\}=1\), so the transformation is locally invertible and canonical.
+
+		In fact, the inverse exists globally on the prescribed domain. From \(P=\log(2q/p)\) we obtain \(p=2qe^{-P}\), hence \(Q=-q^2e^{-P}\). Since \(q,p>0\), the new domain is \(Q<0\), \(P\in\realnumbers\), and
+		\[
+			q=\sqrt{-Qe^P},\qquad p=2\sqrt{-Qe^{-P}}.
+		\]
+
+		\item \textbf{Type-2 generating function.}
+
+		The defining relations of a type-2 generating function are
+		\[
+			p=\frac{\partial F_2}{\partial q},\qquad
+			Q=\frac{\partial F_2}{\partial P}.
+		\]
+		We have already found \(p=2qe^{-P}\). Integrating the first relation with respect to \(q\) at fixed \(P\),
+		\[
+			F_2(q,P)=q^2e^{-P}+g(P).
+		\]
+		The second relation then gives \(Q=-q^2e^{-P}+g'(P)\). But the required transformation has \(Q=-q^2e^{-P}\), so \(g'(P)=0\). Choosing the additive constant to be zero yields
+		\[
+			\boxed{F_2(q,P)=q^2e^{-P}.}
+		\]
+
+		\item \textbf{Transformed Hamiltonian.}
+
+		The generating function is time independent, so we can substitute the inverse transformation directly into the Hamiltonian. Using \(p=2qe^{-P}\),
+		\begin{align*}
+			K(Q,P)&=\log\left(\frac{2q}{2qe^{-P}}\right)\\
+			&=\log(e^P)=P.
+		\end{align*}
+		Therefore the new Hamiltonian is \(K(Q,P)=P\). Its equations of motion are \(\dot Q=1\) and \(\dot P=0\). The coordinate \(Q\) is cyclic and its conjugate momentum \(P\) is precisely the conserved value of the original Hamiltonian. The transformed motion is valid in the domain \(Q<0\).
+	\end{enumerate}
+\end{snippetsolution}
+
+\begin{snippetexercise}{analytical-mechanics-lagrangian-ex17}{Bead on a rotating circular hoop}
+	A bead of mass \(m\) slides without friction along a circular hoop of radius \(R\), which rotates with constant angular velocity \(\omega_0\) about a vertical axis containing one of its diameters.
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item Write the Lagrangian of the system and find any conserved quantities.
+		\item Find the equilibrium positions of the bead for \(\omega_0<\omega_c\) and \(\omega_0>\omega_c\), where \(\omega_c=\sqrt{g/R}\), and discuss their stability.
+		\item Calculate the frequencies of small oscillations about the stable equilibrium positions.
+	\end{enumerate}
+\end{snippetexercise}
+
+\begin{snippetsolution}{analytical-mechanics-lagrangian-ex17-sol}{Bead on a rotating circular hoop}
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item \textbf{Lagrangian and conserved quantities.}
+
+		Choose the origin at the centre of the hoop, with the vertical axis \(z\) directed upwards. Let \(\theta\) be the angle measured from the downward vertical in the rotating plane of the hoop. We take \(\omega_0\geq 0\), since reversing the direction of rotation does not affect the reduced dynamics.
+		The position of the bead in the inertial frame is
+		\[
+			\mathbf r=\begin{pmatrix}
+				R\sin\theta\cos(\omega_0t)\\
+				R\sin\theta\sin(\omega_0t)\\
+				-R\cos\theta
+			\end{pmatrix}.
+		\]
+		Differentiating with respect to time gives
+		\[
+			\dot{\mathbf r}=R\begin{pmatrix}
+				\dot\theta\cos\theta\cos(\omega_0t)-\omega_0\sin\theta\sin(\omega_0t)\\
+				\dot\theta\cos\theta\sin(\omega_0t)+\omega_0\sin\theta\cos(\omega_0t)\\
+				\dot\theta\sin\theta
+			\end{pmatrix}.
+		\]
+		The mixed terms cancel when computing the squared speed, so that
+		\begin{align*}
+			T&=\frac{mR^2}{2}(\dot\theta^2+\omega_0^2\sin^2\theta),\\
+			U&=mgz=-mgR\cos\theta.
+		\end{align*}
+		Therefore the Lagrangian is
+		\[
+			\boxed{\mathcal L=\frac{mR^2}{2}\dot\theta^2
+			+\frac{mR^2\omega_0^2}{2}\sin^2\theta+mgR\cos\theta.}
+		\]
+		The relevant derivatives are
+		\begin{align*}
+			\frac{\partial\mathcal L}{\partial\dot\theta}&=mR^2\dot\theta,\\
+			\frac{\partial\mathcal L}{\partial\theta}
+			&=mR^2\omega_0^2\sin\theta\cos\theta-mgR\sin\theta.
+		\end{align*}
+		The Euler--Lagrange equation becomes
+		\[
+			\boxed{\ddot\theta=\sin\theta\left(\omega_0^2\cos\theta-\frac{g}{R}\right).}
+		\]
+		Although the constraint depends explicitly on time in the inertial frame, the reduced Lagrangian is autonomous. Consequently, its Jacobi integral is conserved:
+		\begin{align*}
+			\mathcal E&=\dot\theta\frac{\partial\mathcal L}{\partial\dot\theta}-\mathcal L\\
+			&=\frac{mR^2}{2}\dot\theta^2-\frac{mR^2\omega_0^2}{2}\sin^2\theta-mgR\cos\theta.
+		\end{align*}
+		In particular, we can treat the system as a one-dimensional conservative problem with effective potential
+		\[
+			V_{\mathrm{eff}}(\theta)=-mgR\cos\theta-\frac{mR^2\omega_0^2}{2}\sin^2\theta.
+		\]
+		The conserved quantity \(\mathcal E\) is not generally the mechanical energy \(T+U\). Indeed, the mechanism maintaining the rotation can do work on the bead, even though there is no friction. The difference between the two energies is \(mR^2\omega_0^2\sin^2\theta\).
+
+		\item \textbf{Equilibria and stability.}
+
+		An equilibrium in the rotating frame is a solution with constant \(\theta\). It must satisfy
+		\begin{align*}
+			V_{\mathrm{eff}}'(\theta)&=mR^2\sin\theta(\omega_c^2-\omega_0^2\cos\theta)=0,\\
+			\omega_c^2&=\frac{g}{R}.
+		\end{align*}
+		The vertical positions \(\theta=0\) and \(\theta=\pi\) always exist, modulo \(2\pi\). Further equilibria require \(\cos\theta=\omega_c^2/\omega_0^2\). For the stability analysis, compute
+		\[
+			V_{\mathrm{eff}}''(\theta)=mR^2\left(\omega_c^2\cos\theta-\omega_0^2\cos(2\theta)\right).
+		\]
+		\begin{itemize}
+			\item At the bottom, \(\theta=0\), we have \(V_{\mathrm{eff}}''(0)=mR^2(\omega_c^2-\omega_0^2)\). This equilibrium is stable for \(\omega_0<\omega_c\) and unstable for \(\omega_0>\omega_c\).
+			\item At the top, \(\theta=\pi\), we have \(V_{\mathrm{eff}}''(\pi)=-mR^2(\omega_c^2+\omega_0^2)<0\). This equilibrium is always unstable.
+			\item For \(\omega_0>\omega_c\), there are two additional equilibria
+			\[
+				\boxed{\theta_\pm=\pm\arccos\left(\frac{\omega_c^2}{\omega_0^2}\right)}
+			\]
+			modulo \(2\pi\). Using \(\cos(2\theta)=\cos^2\theta-\sin^2\theta\) and the equilibrium condition, we find
+			\begin{align*}
+				V_{\mathrm{eff}}''(\theta_\pm)
+				&=mR^2\omega_0^2\sin^2\theta_\pm\\
+				&=mR^2\omega_0^2\left(1-\frac{\omega_c^4}{\omega_0^4}\right)>0.
+			\end{align*}
+			Both inclined equilibria are stable. They correspond to a bead moving in a horizontal circle in the inertial frame, but at rest relative to the hoop.
+		\end{itemize}
+		Thus below the critical rotation speed there is one stable equilibrium; above it, the bottom becomes unstable and two stable equilibria appear symmetrically on either side.
+
+		For completeness, at the threshold \(\omega_0=\omega_c\) the bottom is a degenerate minimum. Indeed,
+		\[
+			V_{\mathrm{eff}}(\theta)-V_{\mathrm{eff}}(0)
+			=\frac{mgR}{2}(1-\cos\theta)^2
+			=\frac{mgR}{8}\theta^4+O(\theta^6).
+		\]
+		It remains stable, but the quadratic restoring term vanishes.
+
+		\item \textbf{Small oscillations.}
+
+		Let \(\theta_e\) be a nondegenerate stable equilibrium and write \(\theta(t)=\theta_e+\eta(t)\), with \(|\eta|\) small. The equation \(mR^2\ddot\theta=-V_{\mathrm{eff}}'(\theta)\) becomes, to first order,
+		\[
+			mR^2\ddot\eta=-V_{\mathrm{eff}}''(\theta_e)\eta.
+		\]
+		Thus the angular frequency of the harmonic oscillations is
+		\[
+			\omega_{\mathrm{osc}}=\sqrt{\frac{V_{\mathrm{eff}}''(\theta_e)}{mR^2}}.
+		\]
+		For \(\omega_0<\omega_c\), the stable equilibrium is \(\theta_e=0\), giving
+		\[
+			\boxed{\omega_{\mathrm{osc}}=\sqrt{\omega_c^2-\omega_0^2}=\sqrt{\frac{g}{R}-\omega_0^2}.}
+		\]
+		For \(\omega_0>\omega_c\), both stable inclined equilibria have the same angular frequency,
+		\[
+			\boxed{\omega_{\mathrm{osc}}=\omega_0\sqrt{1-\frac{\omega_c^4}{\omega_0^4}}.}
+		\]
+		The ordinary frequency is \(\nu=\omega_{\mathrm{osc}}/(2\pi)\). At the threshold the linearized frequency is zero, and the nonlinear restoring force must be retained to describe oscillations.
+	\end{enumerate}
+\end{snippetsolution}
+
+\begin{snippetexercise}{analytical-mechanics-hamiltonian-ex17}{Canonical transformation of an exponential Hamiltonian}
+	Consider the Hamiltonian
+	\[
+		H(q,p)=\frac12 e^{qp^2}.
+	\]
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item Write Hamilton's equations.
+		\item Consider the canonical transformation associated with the type-2 generating function
+		\[
+			F_2(q,P)=2\sqrt{2q\log P}.
+		\]
+		Determine \(q\) and \(p\) as functions of \(Q\) and \(P\), and write the new Hamiltonian \(K(Q,P)\).
+		\item Verify again that the transformation is canonical by calculating the appropriate Poisson brackets.
+	\end{enumerate}
+\end{snippetexercise}
+
+\begin{snippetsolution}{analytical-mechanics-hamiltonian-ex17-sol}{Canonical transformation of an exponential Hamiltonian}
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{(\alph{enumi})}
+		\item \textbf{Hamilton's equations.}
+
+		Differentiating the Hamiltonian gives
+		\begin{align*}
+			\dot q&=\frac{\partial H}{\partial p}=qp\,e^{qp^2},\\
+			\dot p&=-\frac{\partial H}{\partial q}=-\frac{p^2}{2}e^{qp^2}.
+		\end{align*}
+
+		\item \textbf{Generating function and transformed Hamiltonian.}
+
+		For a type-2 generating function, the transformation is defined by \(p=\partial F_2/\partial q\) and \(Q=\partial F_2/\partial P\). Since the generating function is independent of time, the new Hamiltonian is obtained by expressing \(H\) in the new variables.
+		We use the real, positive square root and work on the regular domain \(P>0\), \(q\log P>0\). Differentiating,
+		\begin{align*}
+			p&=\frac{2\log P}{\sqrt{2q\log P}},\\
+			Q&=\frac{2q}{P\sqrt{2q\log P}}.
+		\end{align*}
+		The first relation implies
+		\begin{align*}
+			p^2&=\frac{2\log P}{q},\\
+			qp^2&=2\log P,\\
+			P&=e^{qp^2/2}.
+		\end{align*}
+		Squaring alone would lose a sign condition. In fact, multiplying the original relation for \(p\) by \(q\) yields \(qp=\sqrt{2q\log P}>0\). Thus the transformation is defined on the two components \(q>0,p>0\) and \(q<0,p<0\).
+		Using this equality in the expression for \(Q\), we obtain
+		\[
+			\boxed{Q=\frac{2}{p}e^{-qp^2/2},\qquad P=e^{qp^2/2}.}
+		\]
+		Since \(QP=2/p\), the inverse transformation follows immediately:
+		\begin{align*}
+			p&=\frac{2}{QP},\\
+			q&=\frac{2\log P}{p^2}=\frac{Q^2P^2}{2}\log P.
+		\end{align*}
+		Equivalently,
+		\[
+			\boxed{q=\frac{Q^2P^2}{2}\log P,\qquad p=\frac{2}{QP}.}
+		\]
+		The domain in the new variables is \(P>0\) and \(Q\log P>0\), namely \(Q>0,P>1\) or \(Q<0,0<P<1\). On this domain the displayed inverse satisfies the unsquared equations of the generating function. The excluded boundaries are not regular points of this transformation.
+
+		Substituting \(qp^2=2\log P\) in the original Hamiltonian gives
+		\begin{align*}
+			K(Q,P)&=\frac12 e^{2\log P}\\
+			&=\boxed{\frac{P^2}{2}}.
+		\end{align*}
+		The coordinate \(Q\) is cyclic, so the transformed momentum \(P\) is conserved.
+
+		\item \textbf{Verification using Poisson brackets.}
+
+		For a system with one degree of freedom, the fundamental condition is \(\{Q,P\}=1\); the brackets of each variable with itself vanish by antisymmetry.
+		Using \(P=e^{qp^2/2}\) and \(Q=2/(pP)\), calculate
+		\begin{align*}
+			\frac{\partial P}{\partial q}&=\frac{p^2}{2}P,&
+			\frac{\partial P}{\partial p}&=qpP,\\
+			\frac{\partial Q}{\partial q}&=-\frac{p}{P},&
+			\frac{\partial Q}{\partial p}&=-\frac{2}{p^2P}-\frac{2q}{P}.
+		\end{align*}
+		The Poisson bracket is therefore
+		\begin{align*}
+			\{Q,P\}&=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}
+			-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}\\
+			&=\left(-\frac{p}{P}\right)(qpP)
+			-\left(-\frac{2}{p^2P}-\frac{2q}{P}\right)\frac{p^2P}{2}\\
+			&=-qp^2+1+qp^2\\
+			&=\boxed{1}.
+		\end{align*}
+		Thus \(\{Q,Q\}=\{P,P\}=0\) and \(\{Q,P\}=1\). This also shows that the Jacobian determinant of the transformation is one, confirming its local invertibility and canonicity on the stated domain.
+	\end{enumerate}
+\end{snippetsolution}
+
+
+\end{document}
