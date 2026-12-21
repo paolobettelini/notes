@@ -19,42 +19,146 @@
 \id{force-electromagnetic-fields}
 \genpage
 
-\section{Introduction}
+\section{From force to field}
 
 \begin{plainhtml}
-    The electromagnetic force is one of the four fundamental forces of nature.
-    It is responsible for the interactions between charged particles and is mediated by photons.
-\end{plainhtml}
-\begin{plainhtml}
-    The electromagnetic force can be described using electric and magnetic fields,
-    which are vector fields that exert forces on charged particles.
-    The electromagnetic force has a long range (in fact, it is infinite in range, just like gravity).
+    The electromagnetic interaction is mediated by photons. In classical
+    physics we describe it by electric and magnetic fields. A gravitational
+    field tells us the force per unit mass at a point. In electrostatics the
+    analogous quantity is the electric force per unit charge.
 \end{plainhtml}
 
-\begin{snippetdefinition}{electric-field-definition}{Electric field }
-    The \emph{electric field} \(\vec{E}(\vec{r})\) at a point \(\vec{r}\)
-    in a space is defined as the electric force experienced by
-    a unit positive charge placed at that point:
+\begin{snippet}{em-vector-map}
+    A vector field assigns a vector to each point in its domain.
+    In a plane we write \(\vec A(x,y)\), and in space \(\vec A(x,y,z)\).
+    Each arrow below starts at the point where the field is evaluated.
+    Its length and orientation represent the local magnitude and direction.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (-2.2,0) -- (2.2,0) node[right] {\(x\)};
+        \draw[->] (0,-1.7) -- (0,1.7) node[above] {\(y\)};
+        \foreach \x in {-1.5,-0.75,0,0.75,1.5}{
+            \foreach \y in {-1.0,-0.5,0,0.5,1.0}{
+                \draw[->,blue] (\x,\y) -- ++({0.25-0.12*\y},{0.18+0.08*\x});
+            }
+        }
+        \node at (0,-2.05) {A planar vector field};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetdefinition}{electric-field-definition}{Electric field}
+    The electric field at \(P\) is the electric force per unit positive
+    test charge in the limit of negligible disturbance,
     \[
-        \vec{E}(\vec{r}) = \frac{1}{4 \pi \epsilon_0} \frac{Q}{r^2} \hat{r}
+        \vec E(P)=\lim_{q_0\to0^+}\frac{\vec F_e(P)}{q_0},
+        \qquad [E]=\mathrm{N/C}.
     \]
+    In a prescribed field a charge \(q_0\) experiences
+    \(\vec F_e(P)=q_0\vec E(P)\).
 \end{snippetdefinition}
+
+\begin{snippetnote}{em-test-charge}{Why use a small test charge?}
+    A large probe could redistribute the mobile electrons in a nearby
+    conductor. Reducing the probe charge lets us measure the original field.
+    With the sources held fixed, doubling the probe charge doubles the
+    force and leaves the ratio unchanged. A negative probe experiences
+    a force opposite to the field.
+\end{snippetnote}
+
+\begin{snippetproposition}{em-point-field}{Field of a point charge}
+    At distance \(r>0\) from a stationary charge \(q\) in vacuum,
+    \[
+        \vec E(P)=\frac{q}{4\pi\epsilon_0r^2}\hat u,
+    \]
+    where \(\hat u\) points from the source to \(P\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-point-field-proof}{em-point-field}{Field of a point charge}
+    Coulomb's law gives
+    \[
+        \frac{\vec F_e(P)}{q_0}
+        =\frac{1}{q_0}\frac{qq_0}{4\pi\epsilon_0r^2}\hat u
+        =\frac{q}{4\pi\epsilon_0r^2}\hat u.
+    \]
+    The test charge cancels. For the positive source shown below the
+    field points away from the source. Reversing its sign reverses the arrow.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \fill[red] (0,0) circle (1.6pt) node[below] {\(q\)};
+        \fill (3,0.8) circle (1.4pt) node[right] {\(P\)};
+        \draw[->,blue,thick] (0,0) -- (3,0.8) node[midway,above] {\(r\)};
+        \draw[->,red,thick] (3,0.8) -- (3.75,1.0) node[right] {\(\vec{E}\)};
+        \node[blue] at (1.35,0.15) {\(\hat{u}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippetproof}
+
+\begin{snippetproposition}{em-field-superposition}{Superposition of electric fields}
+    For stationary point charges \(q_i\) in vacuum, let \(r_i\) be the
+    distance from source \(i\) to \(P\) and \(\hat u_i\) the corresponding
+    unit vector towards \(P\). Away from the sources,
+    \[
+        \vec E(P)=\sum_{i=1}^N\vec E_i(P)
+        =\frac{1}{4\pi\epsilon_0}\sum_{i=1}^N\frac{q_i}{r_i^2}\hat u_i.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-field-superposition-proof}{em-field-superposition}{Superposition of electric fields}
+    Divide the total force on a nonzero test charge by its charge,
+    \[
+        \frac{\vec F_{\rm tot}}{q_0}
+        =\frac{1}{q_0}\sum_i q_0\vec E_i(P)
+        =\sum_i\vec E_i(P).
+    \]
+    Each term is independent of \(q_0\), so the limit gives the same sum.
+\end{snippetproof}
+
+\begin{snippetexample}{em-three-fields}{Resolving the field at a point}
+    Here \(q_1,q_3>0\) and \(q_2<0\). The contribution from \(q_2\)
+    points back towards its source. The other two point away from theirs.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \fill[red] (-1.2,1.8) circle (1.5pt) node[left] {\(q_1\)};
+        \fill[blue] (-0.7,0.25) circle (1.5pt) node[left] {\(q_2\)};
+        \fill[red] (0.5,-1.6) circle (1.5pt) node[below] {\(q_3\)};
+        \fill (2.7,0.25) circle (1.4pt) node[above] {\(P\)};
+        \draw[->,gray] (-1.2,1.8) -- (2.7,0.25) node[midway,above] {\(r_1\)};
+        \draw[->,gray] (-0.7,0.25) -- (2.7,0.25) node[pos=0.25,above] {\(r_2\)};
+        \draw[->,gray] (0.5,-1.6) -- (2.7,0.25) node[midway,above] {\(r_3\)};
+        \draw[->,green!60!black,thick] (2.7,0.25) -- (4.26,-0.37) node[right] {\(\vec{E}_1\)};
+        \draw[->,green!60!black,thick] (2.7,0.25) -- (1.6,0.25) node[below] {\(\vec{E}_2\)};
+        \draw[->,green!60!black,thick] (2.7,0.25) -- (3.8,1.175) node[right] {\(\vec{E}_3\)};
+    \end{tikzpicture}
+\end{center}
+    Let \(\alpha,\beta\) be the angles that \(\vec E_1,\vec E_3\)
+    make below and above the positive horizontal axis, respectively.
+    Writing \(E_i=\|\vec E_i\|\), we obtain
+    \[
+        E_x=E_1\cos\alpha-E_2+E_3\cos\beta,\qquad
+        E_y=-E_1\sin\alpha+E_3\sin\beta.
+    \]
+    In space we also sum the vertical components along the third axis,
+    giving \(\vec E=E_x\hat x+E_y\hat y+E_z\hat z\).
+\end{snippetexample}
+
+\section{Field lines and symmetry}
 
 \begin{snippetdefinition}{field-lines-definition}{Field lines}
     A \emph{field line} of a vector field \(\vec{F} \colon \realnumbers^n \to \realnumbers^n\) is a curve
-    \(\vec{\gamma} \colon I \to \realnumbers^n\) such that its vector vector at each point
+    \(\vec{\gamma} \colon I \to \realnumbers^n\) such that its tangent vector at each point
     is aligned with the vector field at that point:
     \[
         \frac{d\vec{\gamma}(t)}{dt} = \lambda(t) \vec{F}(\vec{\gamma}(t))
     \]
-    for some scalar function \(\lambda(t) \neq 0\).
+    for some scalar \function \(\lambda(t)>0\).
 \end{snippetdefinition}
 
 \begin{snippet}{field-liens-properties}
     The field lines: 
     \begin{itemize}
         \item are tangent to the vector field at each point;
-        \item never intersect (if they did, the vector field would be undefined at that point);
+        \item cannot cross where the field is locally Lipschitz and nonzero, by uniqueness of integral curves;
         \item are denser where the field is stronger;
         \item for a single positive charge, they radiate outwards;
         \item for a single negative charge, they converge inwards;
@@ -62,23 +166,56 @@
     \end{itemize}
 \end{snippet}
 
-\begin{plainhtml}
-    Here are the field lines for a dipole:
-\end{plainhtml}
+\begin{snippet}{em-radial-lines}
+    The two sketches show separate experiments with isolated charges.
+    Lines extend to infinity for the positive source and arrive from
+    infinity for the negative one. The same number of radial lines crosses
+    each concentric sphere. As the area grows like \(r^2\), the number
+    per unit area decreases like the field magnitude \(1/r^2\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \fill[red] (0,0) circle (1.8pt) node[below=36pt] {\(+q\)};
+        \foreach \a in {0,30,...,330}{
+            \draw[->,orange!80!black] ({0.25*cos(\a)},{0.25*sin(\a)}) -- ({1.2*cos(\a)},{1.2*sin(\a)});
+        }
+        \fill[blue] (3.2,0) circle (1.8pt) node[below=36pt] {\(-q\)};
+        \foreach \a in {0,30,...,330}{
+            \draw[->,orange!80!black] ({3.2+1.2*cos(\a)},{1.2*sin(\a)}) -- ({3.2+0.25*cos(\a)},{0.25*sin(\a)});
+        }
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-two-sources}
+    Place equal positive charges symmetrically about a midpoint. Their
+    fields cancel at the midpoint. On the perpendicular bisector the
+    components along the joining line cancel. Reversing one charge forms
+    a dipole and reverses one contribution, so the fields now reinforce
+    each other at the midpoint. The following drawing shows the dipole.
+\end{snippet}
 
 \includesnpt{dipole-field-lines-illustration}
 
-\begin{snippetproposition}{field-lines-perpendicular-plane}{Field lines and equipotential surfaces}
+\begin{snippetproposition}{field-lines-perpendicular-plane}{Symmetry of a uniformly charged plane}
     The field lines are perpendicular to a uniformly charged infinite plane.
 \end{snippetproposition}
 
-\begin{snippetproof}{field-lines-perpendicular-plane-proof}{field-lines-perpendicular-plane}{Field lines and equipotential surfaces}
-    Consider a charge \(q\).
-    Every particle on the plane exerts a force on \(q\).
-    By symmetry, there is another particle 
-    such that its force added to the first one
-    has no component parallel to the plane.
-    Thus, the total force on \(q\) has no component parallel to the plane.
+\begin{snippetproof}{field-lines-perpendicular-plane-proof}{field-lines-perpendicular-plane}{Symmetry of a uniformly charged plane}
+    Drop a perpendicular from a positive test charge \(q\) to the sheet.
+    Pair each surface element with its reflection through the foot of
+    this perpendicular. The highlighted elements carry equal charges
+    and lie at equal distances \(r_1=r_2\) from the test charge.
+    For the positive sheet shown, the two forces have equal magnitude
+    \(F_0\) and opposite tangential components,
+    \[
+        \vec F_1+\vec F_2
+        =F_0(\cos\theta\,\hat n+\sin\theta\,\hat t)
+        +F_0(\cos\theta\,\hat n-\sin\theta\,\hat t)
+        =2F_0\cos\theta\,\hat n.
+    \]
+    Here \(\hat n\) points from the plane towards the test charge and
+    \(\hat t\) is tangent to the sheet. Summing over all pairs leaves
+    only the normal component. Dividing by \(q\) gives the field direction.
     \begin{center}
     \begin{tikzpicture}[scale=1.2, 
         charge/.style={circle,draw,fill=white,minimum size=5mm,inner sep=0pt},
@@ -101,77 +238,21 @@
     \draw[vec] (p2) -- (q) node[midway,below right] {$r_1$};
 
     % forze su q (allineate alle linee, verso destra)
-    \draw[force,blue] (q) -- ++(15:1.5) node[above right=2pt] {$\vec{F}_2$};
-    \draw[force,blue] (q) -- ++(-15:1.5) node[below right=2pt] {$\vec{F}_1$};
+    \draw[force,blue] (q) -- ++(11.31:1.5) node[above right=2pt] {$\vec{F}_1$};
+    \draw[force,blue] (q) -- ++(-11.31:1.5) node[below right=2pt] {$\vec{F}_2$};
 
     % risultante orizzontale
-    \draw[force,green!70!black,thick] (q) -- ++(2,0) node[above] {$\vec{F}$};
+    \draw[force,green!70!black,thick] (q) -- ++(2.94,0) node[right] {$\vec{F}$};
     \end{tikzpicture}
     \end{center}
 \end{snippetproof}
 
-\begin{snippetproposition}{velocity-of-particle-in-uniform-field}{Velocity of a particle in a uniform electric field}
-    Consider a particle of mass \(m\) with initial velocity \(\vec{v}_0\) in a uniform electric field \(\vec{E}\).
-    After having traveled a distance \(s\) along the field lines,
-    its velocity will be
-    \[
-        \vec{v} = \sqrt{v_0^2 + \frac{2Fs}{m}}
-    \]
-\end{snippetproposition}
-
-\begin{snippetproof}{velocity-of-particle-in-uniform-field-proof}{velocity-of-particle-in-uniform-field}{Velocity of a particle in a uniform electric field}
-    By the work-energy theorem,
-    \[
-        W = \Delta K = \frac{1}{2} m v^2 - \frac{1}{2} m v_0^2
-    \]
-    but this is equal to \(Fs\). By plugging this in we get
-    \begin{align*}
-        v^2 = v_0^2 + \frac{2Fs}{m}
-    \end{align*}
-\end{snippetproof}
-
-\section{Quantization of charge (Millikan)}
-
-\begin{snippet}{millikan-experiment-expl}
-    \setlength{\intextsep}{0pt}%
-    \begin{wrapfigure}{r}{8cm}
-        \includegraphics[width=7.5cm]{./resources/millikan.png}
-        \vspace{-0.5cm}
-    \end{wrapfigure}
-    In 1909, Robert Millikan conducted his famous oil drop experiment to measure the charge of the electron \(e\).
-    The setup consisted of:
-    \begin{itemize}
-        \item A fine mist of tiny oil droplets sprayed into a chamber.
-        \item A vertical electric field applied between two parallel metal plates (made using two charged surfaces and a voltage source).
-        \item A microscope to observe the droplets illuminated by a light beam.
-    \end{itemize}
-    The oil drops could become electrically charged by friction during spraying or by ionization from an external radiation source (like X-rays). Once charged, they were influenced by both gravity and the electric field.
-    \wrapfill
-    The forces acting on a droplet were:
-    \begin{itemize}
-        \item Gravitational force \(F_g = mg\) acting downward. Since the drop is spherical
-        of radius \(r\) and density \(\rho\), its mass is \(m = \frac{4}{3} \pi r^3 \rho\).
-        \item The viscous drag force \(F_d = 6 \pi \eta r v\) acting opposite to the direction of motion,
-        where \(\eta\) is the viscosity of air and \(v\) is the velocity of the droplet (from Stokes' law).
-        \item The electric force \(F_e = qE\) acting upward or downward depending on the charge \(q\) of the droplet and the direction of the electric field \(E\).
-        \item The buoyant force \(F_b = \frac{4}{3} \pi r^3 \rho_{air} g\) acting upward, where \(\rho_{air}\) is the density of air.
-    \end{itemize}
-    When the electric field is off, the droplet eventually falls at its terminal velocity \(v_f\),
-    where the drag balances gravity:
-    \begin{align*}
-        6\pi \eta r v_f &= \frac{4}{3} \pi r^3 (\rho- \rho_{air}) g \\
-        r &= \sqrt{\frac{9\eta v_f}{2g(\rho - \rho_{air})}}
-    \end{align*}
-    When the electric field is applied and adjusted so the droplet is suspended (at rest), the electric force balances the effective weight:
-    \begin{align*}
-        qE &= \frac{4}{3} \pi r^3 (\rho - \rho_{air}) g \\
-        q &= \frac{\frac{4}{3} \pi r^3 (\rho - \rho_{air}) g}{E}
-    \end{align*}
-    Repeating the experiment with many drops gave values of \(q\)
-    that were always integer multiples of a smallest unit
-    \[
-        e \approx 1.602 \times 10^{-19} \text{ C}
-    \]
-\end{snippet}
+\begin{snippetnote}{em-plane-distance}{Distance from the sheet}
+    Translating the observation point parallel to the infinite plane
+    leaves the arrangement unchanged. The field can therefore depend
+    only on the perpendicular coordinate. Pairwise cancellation alone
+    leaves this dependence undetermined. Gauss's law will show that the
+    magnitude is constant on either side.
+\end{snippetnote}
 
 \end{document}

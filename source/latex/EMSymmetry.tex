@@ -1,0 +1,291 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-symmetry}
+\genpage
+
+\section{Spherical and Cylindrical Symmetry}
+
+\begin{snippetproposition}{em-spherical-symmetry}{Gauss's law for spherical distributions}
+    For a spherically symmetric charge distribution in vacuum, at radius
+    \(r>0\) away from charged surfaces,
+    \[
+        \vec E(r)=E_r(r)\hat r,\qquad
+        E_r(r)=k\frac{Q_{\rm enc}(r)}{r^2},\qquad
+        k=\frac1{4\pi\epsilon_0}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-spherical-symmetry-proof}{em-spherical-symmetry}{Concentric Gaussian spheres}
+    Rotations about the radial line through an observation point fix
+    that point and leave the sources unchanged. The field must be
+    invariant under these rotations, so it has no transverse component.
+    Rotations about the centre carry any point of the sphere to any
+    other, preserving \(E_r\). Hence
+    \[
+        \oint_{\Sigma_r}\vec E\cdot\hat n\,d\Sigma
+        =E_r(r)\oint_{\Sigma_r}d\Sigma
+        =4\pi r^2 E_r(r)=\frac{Q_{\rm enc}(r)}{\epsilon_0}.
+    \]
+    Outside a bounded distribution the enclosed charge is the full charge.
+    The point-charge formula is then exact at every exterior radius.
+\end{snippetproof}
+
+\section{A thin spherical shell}
+
+\begin{snippetproposition}{em-shell}{Field of a uniform spherical shell}
+    A thin shell of radius \(R\) and total charge \(q\) produces
+    \[
+        E_r(r)=\begin{cases}
+            0 & 0<r<R,\\
+            kq/r^2 & r>R.
+        \end{cases}
+    \]
+    At the centre the field is zero.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-shell-proof}{em-shell}{Enclosed charge inside and outside}
+    A concentric sphere of radius \(r<R\) encloses no charge. Since
+    \(4\pi r^2 E_r=0\), the field vanishes at every point of that sphere.
+    At the centre every rotation leaves the field unchanged, forcing
+    it to vanish there too. For \(r>R\) the entire surface charge
+    \(4\pi R^2\sigma=q\) lies inside, giving \(4\pi r^2 E_r=q/\epsilon_0\).
+\end{snippetproof}
+
+\begin{snippet}{em-shell-figure-3315}
+    For \(q>0\) the graph jumps upwards at \(R\). The one-sided values give \(E_r(R^+)-E_r(R^-)=kq/R^2=\sigma/\epsilon_0\). The dashed segment indicates a discontinuity of the ideal sheet.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (0,0) -- (5.0,0) node[right] {\(r\)};
+        \draw[->] (0,0) -- (0,2.4) node[above] {\(E(r)\)};
+        \draw[red,thick] (0,0) -- (2,0);
+        \draw[red,thick,domain=2:4.7,samples=100] plot (\x,{8/(\x*\x)});
+        \draw[dashed] (2,0) -- (2,2);
+        \draw[dashed] (0,2) -- (2,2);
+        \node[below] at (2,0) {\(R\)};
+        \node[left] at (0,2) {\(\frac{q}{4\pi\varepsilon_0R^2}\)};
+        \node at (3.7,1.45) {\(\sim r^{-2}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-shell-potential}{Potential of the shell}
+    With \(V(\infty)=0\), a uniform spherical shell has potential
+    \[
+        V(r)=\begin{cases}
+            kq/R & 0\le r\le R,\\
+            kq/r & r>R.
+        \end{cases}
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-shell-potential-proof}{em-shell-potential}{Integrating across the shell}
+    Outside, \(V(r)=-\int_\infty^r kq\,ds/s^2=kq/r\).
+    To reach an interior point, split the radial path at the surface,
+    \[
+        V(r)=\int_r^R 0\,ds+\int_R^\infty\frac{kq}{s^2}\,ds
+        =\frac{kq}{R}.
+    \]
+    Crossing the finite jump in the field over a vanishing distance
+    produces no finite potential difference.
+\end{snippetproof}
+
+\begin{snippet}{em-shell-figure-3364}
+    The horizontal part of the graph has zero slope. The whole interior is at the surface potential, which need not be zero. The corner at \(R\) records the jump in \(-dV/dr\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (0,0) -- (5.0,0) node[right] {\(r\)};
+        \draw[->] (0,0) -- (0,2.4) node[above] {\(V(r)\)};
+        \draw[red,thick] (0,1.8) -- (2,1.8);
+        \draw[red,thick,domain=2:4.7,samples=100] plot (\x,{3.6/\x});
+        \draw[dashed] (2,0) -- (2,1.8);
+        \node[below] at (2,0) {\(R\)};
+        \node[left] at (0,1.8) {\(\frac{q}{4\pi\varepsilon_0R}\)};
+        \node at (3.6,1.45) {\(\sim r^{-1}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\section{A uniformly charged solid sphere}
+
+\begin{snippet}{em-ball-density}
+    Spread the same charge \(q\) throughout the ball of radius \(R\).
+    The volume density is now \(\rho=q/(\tfrac43\pi R^3)\).
+    The plus signs represent charge throughout the volume. An interior
+    Gaussian sphere therefore encloses only part of the total charge.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=gray!15,draw=black] (0,0) circle (1.2);
+        \foreach \x/\y in {-0.5/0.6,0.2/0.4,0.55/-0.25,-0.35/-0.35,0.0/0.85,0.65/0.65}{
+            \node at (\x,\y) {\(+\)};
+        }
+        \draw[->,green!60!black,thick] (0,0) -- (1.2,0) node[midway,below] {\(R\)};
+        \draw[->,red,thick] (1.35,0.25) -- (2.0,0.37) node[right] {\(\vec{E}\)};
+        \node at (0,-1.55) {Uniform volume charge};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-ball}{Field of a uniformly charged solid sphere}
+    For a ball of radius \(R\) with uniform volume charge and no surface
+    layer, the radial field is continuous,
+    \[
+        E_r(r)=\begin{cases}
+            kqr/R^3 & 0<r\le R,\\
+            kq/r^2 & r>R.
+        \end{cases}
+    \]
+    The field vanishes at the centre.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-ball-proof}{em-ball}{Volume enclosed by a concentric sphere}
+    For \(r<R\) the enclosed charge is
+    \[
+        Q_{\rm enc}(r)=\rho\frac43\pi r^3
+        =\frac{q}{\tfrac43\pi R^3}\frac43\pi r^3
+        =q\frac{r^3}{R^3}.
+    \]
+    Dividing by \(\epsilon_0\) and by the Gaussian area \(4\pi r^2\)
+    gives \(E_r=\rho r/(3\epsilon_0)=kqr/R^3\), tending to zero at
+    the centre. Outside, \(Q_{\rm enc}=q\). At \(R\) both expressions
+    give \(kq/R^2\).
+\end{snippetproof}
+
+\begin{snippet}{em-ball-figure-3481}
+    The interior field grows linearly because the enclosed charge grows as \(r^3\) while the area grows as \(r^2\). Once the enclosed charge stops increasing, the field decays as \(r^{-2}\). Its magnitude is greatest at the surface.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (0,0) -- (5.2,0) node[right] {\(r\)};
+        \draw[->] (0,0) -- (0,2.6) node[above] {\(E(r)\)};
+        \draw[red,thick] (0,0) -- (2,2);
+        \draw[red,thick,domain=2:4.8,samples=100] plot (\x,{8/(\x*\x)});
+        \draw[dashed] (2,0) -- (2,2);
+        \draw[dashed] (0,2) -- (2,2);
+        \node[below] at (2,0) {\(R\)};
+        \node[left] at (0,2) {\(\frac{q}{4\pi\varepsilon_0R^2}\)};
+        \node at (1.05,1.45) {\(\sim r\)};
+        \node at (3.7,1.45) {\(\sim r^{-2}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-ball-potential}{Potential of a uniformly charged solid sphere}
+    For a ball of radius \(R\) and total charge \(q\), taking zero
+    potential at infinity gives
+    \[
+        V(r)=\begin{cases}
+            \dfrac{kq}{2R}\left(3-\dfrac{r^2}{R^2}\right)&0\le r\le R,\\
+            kq/r&r>R.
+        \end{cases}
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-ball-potential-proof}{em-ball-potential}{Matching the potential at the boundary}
+    Integrating the exterior field gives \(V(R)=kq/R\).
+    Inside, \(dV/dr=-kqr/R^3\). Integrate from the known boundary value,
+    \[
+        \begin{aligned}
+            V(r)-V(R)&=-\frac{kq}{R^3}\int_R^r s\,ds
+            =\frac{kq}{2R^3}(R^2-r^2),\\
+            V(r)&=\frac{kq}{R}+\frac{kq}{2R}
+            -\frac{kqr^2}{2R^3}.
+        \end{aligned}
+    \]
+    The two derivatives at the surface also agree, since both equal
+    \(-kq/R^2\).
+\end{snippetproof}
+
+\begin{snippet}{em-ball-figure-3564}
+    The interior parabola starts with a horizontal tangent at \(V(0)=3kq/(2R)\) and meets the exterior curve smoothly at \(V(R)=kq/R\). The shell and solid sphere have identical exterior potentials but different central values.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (0,0) -- (5.2,0) node[right] {\(r\)};
+        \draw[->] (0,0) -- (0,3.6) node[above] {\(V(r)\)};
+        \draw[red,thick,domain=0:2,samples=100] plot (\x,{3-0.25*\x*\x});
+        \draw[red,thick,domain=2:4.8,samples=100] plot (\x,{4/\x});
+        \draw[dashed] (2,0) -- (2,2);
+        \draw[dashed] (0,3) -- (2,3);
+        \draw[dashed] (0,2.0) -- (2,2.0);
+        \node[below] at (2,0) {\(R\)};
+        \node[left] at (0,3) {\(\frac{3}{2}\frac{q}{4\pi\varepsilon_0R}\)};
+        \node[left] at (0,2.0) {\(\frac{q}{4\pi\varepsilon_0R}\)};
+        \node at (1.0,1.55) {\(\sim -r^2\)};
+        \node at (3.7,1.45) {\(\sim r^{-1}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\section{An infinite straight wire}
+
+\begin{snippet}{em-wire-figure-3621}
+    A uniform wire runs along the dashed axis. Translation along the wire and rotation about it leave the charge distribution unchanged. Reflection in a transverse plane excludes an axial field, and reflection in a plane through the wire excludes an azimuthal field. Only a radial component depending on \(r\) remains.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,0) ellipse (0.55 and 0.18);
+        \draw (-0.55,0) -- (-0.55,2.0);
+        \draw (0.55,0) -- (0.55,2.0);
+        \draw (0,2.0) ellipse (0.55 and 0.18);
+        \draw[dashed] (0,-0.2) -- (0,2.25);
+        \draw[->,red,thick] (0.55,1.0) -- (1.35,1.0) node[right] {\(\vec{E}\)};
+        \draw[<->] (0,-0.45) -- (0.55,-0.45) node[midway,below] {\(r\)};
+        \draw[<->] (-0.85,0) -- (-0.85,2.0) node[midway,left] {\(h\)};
+        \node at (0,-1.2) {cylindrical Gaussian surface};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-wire}{Field and potential of a uniformly charged wire}
+    For an infinite straight wire of linear charge density \(\lambda\),
+    at perpendicular distance \(r>0\),
+    \[
+        \vec E=\frac{\lambda}{2\pi\epsilon_0 r}\hat r,\qquad
+        V(r)-V(r_0)=\frac{\lambda}{2\pi\epsilon_0}
+        \ln\left(\frac{r_0}{r}\right).
+    \]
+    The reference radius \(r_0\) must be finite and positive for a charged wire.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-wire-proof}{em-wire}{Flux through the curved side}
+    On a coaxial cylinder of height \(h\), the radial field is tangent
+    to the end caps and normal to the curved side. The side has area
+    \(2\pi rh\) and the enclosed segment carries charge \(\lambda h\).
+    Thus
+    \[
+        0+0+2\pi rhE_r=\frac{\lambda h}{\epsilon_0},
+        \qquad E_r=\frac{\lambda}{2\pi\epsilon_0r}.
+    \]
+    The arbitrary height cancels. Along a radial segment,
+    \[
+        V(r)-V(r_0)=-\frac{\lambda}{2\pi\epsilon_0}
+        \int_{r_0}^r\frac{ds}{s}
+        =-\frac{\lambda}{2\pi\epsilon_0}\ln\frac{r}{r_0}.
+    \]
+    Although the field tends to zero, the integral diverges logarithmically
+    as \(r_0\to\infty\). Choosing \(V(r_0)=0\) avoids that divergence.
+\end{snippetproof}
+
+\begin{snippet}{em-gaussian-comparison}
+    For fixed enclosed charge, the field magnitude varies inversely with
+    the area carrying the flux. A sphere gives \(4\pi r^2\), a cylinder
+    of fixed height gives \(2\pi rh\), and the two faces of a pillbox
+    give \(2A\) independently of their distance from the sheet.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (0,0) -- (2.1,0) node[right] {\(r\)};
+        \draw[->] (0,0) -- (0,1.7) node[above] {\(E\)};
+        \draw[red,thick,domain=0.7:2,samples=80] plot (\x,{0.7/(\x*\x)});
+        \node at (1.0,-0.45) {spherical};
+        \draw[->] (3,0) -- (5.1,0) node[right] {\(r\)};
+        \draw[->] (3,0) -- (3,1.7) node[above] {\(E\)};
+        \draw[red,thick,domain=3.5:5,samples=80] plot (\x,{0.75/(\x-3)});
+        \node at (4.0,-0.45) {cylindrical};
+        \draw[->] (6,0) -- (8.1,0) node[right] {\(r\)};
+        \draw[->] (6,0) -- (6,1.7) node[above] {\(E\)};
+        \draw[red,thick] (6.25,1.05) -- (8.0,1.05);
+        \node at (7.0,-0.45) {planar};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\end{document}

@@ -1,0 +1,316 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-induction}
+\genpage
+
+\section{Electromagnetic Induction}
+
+\begin{snippetexample}{em-induction-observations}{Changing magnetic flux}
+    Connect a loop to a galvanometer. Bringing the north pole towards the loop deflects
+    the needle. Holding it still lets the needle return to zero. Withdrawing the magnet
+    reverses the deflection, as does exchanging the poles while repeating the same motion.
+    A current-carrying coil can replace the magnet.
+\end{snippetexample}
+
+\begin{snippet}{em-induction-observations-figure-9188}
+    In the magnet's frame a moving wire carries its electrons through the field.
+    The magnetic force on an electron moving with velocity \(\vec v\) is
+    \(-e\vec v\times\vec B\). A rigid loop translating in a uniform static field
+    has zero net emf because contributions from opposite sides cancel.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw (-2.4,-0.5) rectangle (-1.2,0.5);
+    \draw (-1.2,-0.15) -- (-0.4,-0.15);
+    \draw (-1.2,0.15) -- (-0.4,0.15);
+    \draw (-0.05,0) circle (0.55);
+    \draw[blue,<-] (0.35,0.35) .. controls (1.0,0.7) and (1.7,0.55) .. (2.2,0.25);
+    \draw[blue,<-] (0.35,-0.35) .. controls (1.0,-0.7) and (1.7,-0.55) .. (2.2,-0.25);
+    \draw[rounded corners=2pt,fill=gray!10] (2.2,-0.25) rectangle (3.0,0.25);
+    \node at (2.4,0) {N};
+    \node at (2.8,0) {S};
+    \draw[->,red,thick] (3.2,0.6) -- (2.45,0.6) node[midway,above] {\(\vec{v}\)};
+    \draw[->,red,thick] (-2.4,-0.7) -- (-2.0,-0.7) node[midway,below] {\(i\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-induction-observations-figure-9230}
+    Now keep both circuits fixed. With the solenoid disconnected there is no signal.
+    Closing its switch produces a pulse as its field builds up. The signal disappears
+    once the current settles, even though the field persists. Opening the switch
+    produces a pulse of opposite sign. Here the wire is at rest, so an electric
+    field must drive the charges around the loop.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw (-2.8,-0.5) rectangle (-1.6,0.5);
+    \draw (-1.6,-0.15) -- (-0.9,-0.15);
+    \draw (-1.6,0.15) -- (-0.9,0.15);
+    \draw (-0.55,0) circle (0.45);
+    \draw (1.2,-0.45) -- (1.2,0.45);
+    \draw[decorate,decoration={coil,aspect=0.55,segment length=5pt,amplitude=5pt}] (1.2,0.45) -- (2.4,0.45);
+    \draw (2.4,0.45) -- (2.4,-0.45) -- (1.2,-0.45);
+    \draw[blue,->] (0.0,0.2) -- (1.0,0.2);
+    \draw[blue,->] (0.0,-0.2) -- (1.0,-0.2);
+    \node at (-0.55,-0.7) {loop};
+    \node at (1.8,0.9) {solenoid};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\includesnpt{surface-flux-definition}
+
+\begin{snippetproposition}{em-faraday}{Faraday–Neumann–Lenz law}
+    For a moving material loop of local velocity \(\vec u\),
+    \[\mathcal E=\oint(\vec E+\vec u\times\vec B)\cdot d\vec s=-\frac d{dt}\int_{S(t)}\vec B\cdot\hat n\,dA.\]
+    The induced current opposes the change of linked flux. For \(N\) identical turns the flux linkage is \(N\Phi_B\).
+\end{snippetproposition}
+
+\begin{snippet}{em-lenz-orientation}
+    Orient the loop by the right-hand rule about \(\hat n\). Increasing positive
+    flux induces a negative emf. When the same positive flux decreases, the induced
+    current reinforces the original field. For a purely resistive loop
+    \(I=-\dot\Phi_B/R\). An open loop can develop a voltage without a sustained current.
+\end{snippet}
+
+\includesnpt{classical-stokes-theorem-statement}
+
+\begin{snippetproposition}{em-curl-electric}{Induced electric field}
+    The local induction law is \(\nabla\times\vec E=-\partial_t\vec B\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-curl-electric-proof}{em-curl-electric}{Induced electric field}
+    On a fixed surface \(S\) with boundary \(C\), the motional term vanishes.
+    Stokes' theorem and Faraday's law give
+    \[
+        \int_S(\nabla\times\vec E)\cdot\hat n\,dA
+        =\oint_C\vec E\cdot d\vec s
+        =-\frac{d}{dt}\int_S\vec B\cdot\hat n\,dA
+        =-\int_S\partial_t\vec B\cdot\hat n\,dA.
+    \]
+    The normal component of \(\nabla\times\vec E+\partial_t\vec B\) integrates
+    to zero on every small oriented patch. For smooth fields the vector therefore
+    vanishes pointwise. Wherever \(\partial_t\vec B\ne0\), the electric field
+    cannot be the gradient of a scalar potential alone.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-rod}{Magnetic braking}
+    A rod of length \(\ell\) sliding across rails at speed \(v\) in a perpendicular field generates emf of magnitude \(B\ell v\). With resistance \(R\) and negligible inductance, \(F_x=-B^2\ell^2v/R\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-rod-proof}{em-rod}{Magnetic braking}
+    Take the outward normal towards the reader and positive circulation
+    counterclockwise. For the rod at \(x(t)\) the linked area is \(\ell x(t)\), so
+    \[
+        \Phi_B=B\ell x(t),\qquad
+        \mathcal E=-B\ell\dot x,\qquad I=-\frac{B\ell v}{R}.
+    \]
+    For \(v>0\) the current runs clockwise, down the moving rod.
+    Equivalently \(\vec v\times\vec B=-vB\hat y\) pushes positive charges down.
+    With signed current measured upwards along the rod,
+    \[
+        \vec F=I\ell\hat y\times B\hat z
+        =-\frac{B^2\ell^2}{R}v\hat x.
+    \]
+\end{snippetproof}
+
+\begin{snippet}{em-rod-figure-9323}
+    Only the rectangle to the left of the rod forms a closed path.
+    The dots indicate a field emerging from the page.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[thick] (0,0) -- (4.2,0);
+    \draw[thick] (0,1.8) -- (4.2,1.8);
+    \draw[thick] (0,0) -- (0,1.8);
+    \draw[thick] (2.2,0) -- (2.2,1.8);
+    \draw[->,red,thick] (2.2,0.9) -- (3.0,0.9) node[midway,above] {\(\vec{v}\)};
+    \draw[<->] (-0.25,0) -- (-0.25,1.8) node[midway,left] {\(\ell\)};
+    \draw[->] (0,-0.35) -- (2.2,-0.35) node[midway,below] {\(x(t)\)};
+    \foreach \x in {0.4,1.0,1.6,2.8,3.4,4.0}{
+        \foreach \y in {0.45,1.0,1.45}{
+            \node[blue] at (\x,\y) {\(\odot\)};
+        }
+    }
+    \node[blue] at (3.5,2.2) {\(\vec{B}\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-rod-energy}{Free motion and uniform towing}
+    For a frictionless sliding rod of mass \(m\) in a perpendicular uniform field,
+    with rail separation \(\ell\), resistance \(R\) and negligible inductance,
+    \[
+        v(t)=v_0e^{-t/\tau},\qquad \tau=\frac{mR}{B^2\ell^2}
+    \]
+    in the absence of driving forces. Towing it at constant speed \(v_0\)
+    requires mechanical power \(B^2\ell^2v_0^2/R\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-rod-energy-proof}{em-rod-energy}{Free motion and uniform towing}
+    Newton's equation is \(m\dot v=-B^2\ell^2v/R\). For \(v_0>0\),
+    \[
+        \int_{v_0}^{v(t)}\frac{du}{u}=-\int_0^t\frac{ds}{\tau},
+        \qquad \log\frac{v(t)}{v_0}=-\frac{t}{\tau}.
+    \]
+    Multiplying the equation of motion by \(v\) gives
+    \[
+        \frac{d}{dt}\left(\frac12 mv^2\right)
+        =-\frac{B^2\ell^2v^2}{R}=-RI^2.
+    \]
+    At constant speed the applied force cancels the braking force.
+    The external drive then supplies all the Joule heat, since
+    \(F_{\mathrm{ext}}v_0=R(B\ell v_0/R)^2\).
+\end{snippetproof}
+
+\begin{snippet}{em-rod-decay}
+    The free rod loses the same fraction of its speed in each interval \(\tau\). Its kinetic energy decays twice as fast in the exponent, as \(e^{-2t/\tau}\).
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (4,0) node[right] {\(t\)};
+    \draw[->] (0,0) -- (0,2.3) node[above] {\(v(t)\)};
+    \draw[thick,domain=0:3.6,samples=80] plot (\x,{2*exp(-0.9*\x)});
+    \node[left] at (0,2) {\(v_0\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\subsection{Alternating current}
+
+\begin{snippetproposition}{em-ac}{Alternating generator}
+    Let a coil of \(N\) turns of area \(A=ab\) rotate uniformly about an axis
+    perpendicular to a uniform field, with its normal initially parallel to the field.
+    For a purely resistive circuit of resistance \(R\),
+    \[
+        \mathcal E(t)=\mathcal E_0\sin(\omega t),\quad
+        \mathcal E_0=NAB\omega,\qquad
+        I(t)=\frac{\mathcal E_0}{R}\sin(\omega t).
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-ac-proof}{em-ac}{Alternating generator}
+    The projected area of one turn is \(A\cos\theta\), where \(\theta=\omega t\).
+    Thus the linkage is \(\Lambda=NAB\cos(\omega t)\). Differentiating gives
+    \(\mathcal E=-\dot\Lambda=NAB\omega\sin(\omega t)\), and Ohm's law gives \(I\).
+    The emf vanishes at maximum flux and peaks in magnitude at zero flux.
+\end{snippetproof}
+
+\begin{snippet}{em-ac-figure-9577}
+    The two sides of length \(a\) run parallel to the rotation axis.
+    Each travels on a circle of radius \(b/2\). The angle \(\theta\) is measured
+    from the field to the normal.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->,blue,thick] (-0.2,0) -- (4.2,0) node[right] {\(\vec{B}\)};
+    \draw[->,blue,thick] (-0.2,0.8) -- (4.2,0.8);
+    \draw[->,blue,thick] (-0.2,-0.8) -- (4.2,-0.8);
+    \draw[thick] (1.7,-0.9) -- (2.3,-0.65) -- (2.3,0.65) -- (1.7,0.9) -- cycle;
+    \draw[dashed] (2,0) -- (2,1.15);
+    \draw[->,green!60!black,thick] (2,0) -- (2.65,1.0) node[above] {\(\hat{n}\)};
+    \draw (2.35,0) arc (0:56:0.35);
+    \node at (2.45,0.22) {\(\theta\)};
+    \draw[<->] (1.55,-0.9) -- (1.55,0.9) node[midway,left] {\(a\)};
+    \draw[<->] (1.7,-1.1) -- (2.3,-0.85) node[midway,below] {\(b\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-ac-cycle}
+    The first positive peak occurs at \(T/4\). At \(T/2\) the flux reaches its minimum and the emf changes sign. The dashed lines mark the two extreme voltages.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (5.2,0) node[right] {\(t\)};
+    \draw[->] (0,-1.6) -- (0,1.8) node[above] {\(\mathcal{E}_i\)};
+    \draw[red,thick,domain=0:4.8,samples=160] plot (\x,{1.25*sin(180*\x)});
+    \draw[dashed] (0,1.25) -- (4.8,1.25);
+    \draw[dashed] (0,-1.25) -- (4.8,-1.25);
+    \node[left] at (0,1.25) {\(\mathcal{E}_0\)};
+    \node[left] at (0,-1.25) {\(-\mathcal{E}_0\)};
+    \draw[<->] (0,-1.45) -- (2,-1.45) node[midway,below] {\(T\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-ac-couple}
+    The two applied forces form a couple. Their resultant vanishes, but their moments about the shaft add. The sketch shows the half-cycle with positive current.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->,blue,thick] (-0.5,0) -- (3.7,0) node[right] {\(\vec{B}\)};
+    \draw[thick] (1.2,-1.0) -- (1.8,-0.65) -- (1.8,0.65) -- (1.2,1.0) -- cycle;
+    \draw[->,green!60!black,thick] (1.5,0) -- (2.1,0.95) node[above] {\(\vec{m}\)};
+    \draw (1.85,0) arc (0:58:0.35);
+    \node at (2.05,0.23) {\(\theta\)};
+    \draw[->,red,thick] (1.2,0.9) -- (0.75,1.25) node[left] {\(\vec{F}_{\mathrm{ext}}\)};
+    \draw[->,red,thick] (1.8,-0.65) -- (2.25,-1.0) node[right] {\(\vec{F}_{\mathrm{ext}}\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-generator-work}{Work against the magnetic torque}
+    For an ideal rotating coil driving a resistance \(R\) at constant angular
+    speed, the input power is \(P(t)=\mathcal E_0^2\sin^2(\omega t)/R\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-generator-work-proof}{em-generator-work}{Work against the magnetic torque}
+    The moment \(\vec m=NIA\hat n\) gives a torque \(\vec m\times\vec B\)
+    with axial component \(-NIAB\sin\theta\). To see how the two sides
+    contribute, each moves through \(ds=(b/2)d\theta\). On each side the
+    tangential component of the balancing force is \(NIaB\sin\theta\).
+    Hence
+    \[
+        dW=2NIaB\sin\theta\,\frac b2\,d\theta
+        =NIAB\sin\theta\,d\theta.
+    \]
+    Since \(d\theta=\omega\,dt\), the drive supplies
+    \(dW/dt=I\mathcal E=RI^2\). Both \(I\) and \(\sin\theta\) change sign
+    after half a turn, so the torque continues to oppose rotation.
+\end{snippetproof}
+
+\begin{snippet}{em-ac-figure-9797}
+    One electrical period \(T=2\pi/\omega\) contains two power peaks.
+    The dashed line marks the mean power.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (5.4,0) node[right] {\(t\)};
+    \draw[->] (0,0) -- (0,2.2) node[above] {\(P(t)\)};
+    \draw[red,thick,domain=0:5,samples=180] plot (\x,{1.6*(sin(180*\x))^2});
+    \draw[dashed] (0,0.8) -- (5,0.8);
+    \draw[<->] (0,-0.25) -- (2,-0.25) node[midway,below] {\(T\)};
+    \node[left] at (0,1.6) {\(\frac{\mathcal{E}_0^2}{R}\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetdefinition}{em-rms-definition}{Root mean square voltage}
+    The \emph{effective voltage} of a periodic source is the constant voltage
+    that produces the same average heating in a resistor over one period,
+    \[
+        V_{\mathrm{rms}}=\sqrt{\frac1T\int_0^T V(t)^2\,dt}.
+    \]
+\end{snippetdefinition}
+
+\begin{snippetproposition}{em-ac-average}{Sinusoidal heating}
+    For \(V(t)=V_0\sin(\omega t)\) across a resistor \(R\),
+    \(V_{\mathrm{rms}}=V_0/\sqrt2\), \(I_{\mathrm{rms}}=I_0/\sqrt2\)
+    and \(\langle P\rangle=V_0^2/(2R)\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-ac-average-proof}{em-ac-average}{Sinusoidal heating}
+    Set \(x=\omega t\). Since \(\omega T=2\pi\),
+    \[
+        \langle P\rangle=\frac{V_0^2}{2\pi R}\int_0^{2\pi}\sin^2x\,dx
+        =\frac{V_0^2}{2\pi R}
+        \left[\frac x2-\frac{\sin(2x)}4\right]_0^{2\pi}
+        =\frac{V_0^2}{2R}.
+    \]
+    Equate this to \(V_{\mathrm{rms}}^2/R=RI_{\mathrm{rms}}^2\).
+\end{snippetproof}
+
+\begin{snippetexample}{em-ac-mains}{Period and peak voltage}
+    At \(50\,\mathrm{Hz}\) a cycle lasts \(1/50\,\mathrm{s}=20\,\mathrm{ms}\).
+    A sinusoidal supply rated at \(220\,\mathrm V\) rms reaches
+    \(220\sqrt2\,\mathrm V\simeq311\,\mathrm V\) in magnitude.
+    At \(110\,\mathrm V\) rms the peak is about \(156\,\mathrm V\).
+\end{snippetexample}
+
+\end{document}

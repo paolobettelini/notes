@@ -1,0 +1,398 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-distributions}
+\genpage
+
+\section{Continuous Charge Distributions}
+
+\begin{snippet}{em-continuum-scale}
+    A macroscopic object can carry an imbalance of \(10^{15}\) to
+    \(10^{18}\) elementary charges or more. At distances large compared
+    with their spacing we can group charges into small cells. Each cell
+    should contain many carriers, yet be small enough that the distance
+    and direction from it to the observation point \(P\) vary very little.
+    For a positive element \(dq\), the arrow at \(P\) points along the
+    displacement from the element to \(P\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=red!20,draw=red!50!black] plot[smooth cycle] coordinates {(0,0) (1.0,0.3) (1.7,-0.1) (2.1,0.8) (1.3,1.4) (0.2,1.2) (-0.4,0.6)};
+        \fill (3.6,0.3) circle (1.4pt) node[above] {\(P\)};
+        \fill[red] (1.4,0.75) circle (1.4pt) node[above] {\(dq\)};
+        \draw[->,blue,thick] (1.4,0.75) -- (3.6,0.3) node[midway,above] {\(r\)};
+        \draw[->,red,thick] (3.6,0.3) -- (4.2,0.18) node[right] {\(d\vec{E}\)};
+        \node at (0.7,-0.45) {Continuous distribution};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetdefinition}{em-densities}{Charge densities}
+    Charge density measures signed charge per unit length, area or volume.
+    For a thin wire along \(L\), a sheet \(\Sigma\) and a solid region
+    \(\Omega\), respectively, the local densities are
+    \[
+        \lambda=\frac{dq}{d\ell},\qquad
+        \sigma=\frac{dq}{d\Sigma},\qquad
+        \rho=\frac{dq}{dV}.
+    \]
+    The appropriate model depends on which dimensions of the body are
+    negligible at the observation scale.
+\end{snippetdefinition}
+
+\begin{snippet}{em-densities-figure-948}
+    The highlighted arc carries \(dq=\lambda\,d\ell\), with \(\lambda\) in \(\mathrm{C/m}\). The total is \(Q=\int_L\lambda\,d\ell\). For a uniform wire of length \(\ell_0\), \(\lambda=Q/\ell_0\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick] (0,0) .. controls (0.8,1.0) and (1.7,-0.6) .. (2.8,0.4);
+        \draw[red,thick] (1.25,0.23) -- (1.55,0.13);
+        \node[red] at (1.45,0.55) {\(dq\)};
+        \node at (1.4,-0.45) {\(d\ell\)};
+        \node at (0.4,0.8) {curve};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-densities-figure-988}
+    For a sheet, integrate the charge on patches like the one highlighted, \(Q=\int_\Sigma\sigma\,d\Sigma\). The units are \(\mathrm{C/m^2}\). A uniform sheet of area \(A\) has \(\sigma=Q/A\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=red!15,draw=red!50!black] plot[smooth cycle] coordinates {(0,0) (1.2,0.2) (2.0,0.0) (2.4,0.8) (1.5,1.4) (0.4,1.2) (-0.25,0.55)};
+        \draw[fill=yellow!35,draw=yellow!60!black] (1.25,0.55) -- (1.55,0.62) -- (1.48,0.9) -- (1.16,0.82) -- cycle;
+        \node at (1.8,0.85) {\(d\Sigma\)};
+        \node at (0.75,-0.35) {surface \(\Sigma\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-densities-figure-1027}
+    In a solid, each small volume contributes \(dq=\rho\,dV\), with \(\rho\) in \(\mathrm{C/m^3}\). Thus \(Q=\int_\Omega\rho\,dV\), and for a uniform solid of volume \(\mathcal V\), \(\rho=Q/\mathcal V\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=red!15,draw=red!50!black] (0,0) -- (1.4,0.25) -- (1.7,1.0) -- (0.3,0.75) -- cycle;
+        \draw[fill=red!10,draw=red!40!black] (0.3,0.75) -- (1.7,1.0) -- (2.0,1.45) -- (0.6,1.2) -- cycle;
+        \draw[fill=red!20,draw=red!50!black] (1.4,0.25) -- (2.0,0.7) -- (2.0,1.45) -- (1.7,1.0) -- cycle;
+        \node at (1.2,0.65) {\(dV\)};
+        \node at (1.0,-0.4) {charged volume};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-continuum}{Field and potential of a continuous distribution}
+    For a bounded stationary distribution in vacuum, write
+    \(\vec r=\vec r_P-\vec r'\), \(r=\|\vec r\|\), \(\hat u=\vec r/r\)
+    for the displacement from a source point to \(P\).
+    Outside the distribution, with zero potential at infinity,
+    \[
+        V(P)=k\int\frac{dq}{r},\qquad
+        \vec E(P)=k\int\frac{\hat u}{r^2}\,dq,\qquad
+        k=\frac1{4\pi\epsilon_0}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-continuum-proof}{em-continuum}{From point charges to integrals}
+    Replace each cell by its net charge \(\Delta q_i\) at a representative
+    point. Superposition gives the approximations
+    \[
+        V(P)\simeq k\sum_i\frac{\Delta q_i}{r_i},\qquad
+        \vec E(P)\simeq k\sum_i\frac{\hat u_i}{r_i^2}\Delta q_i.
+    \]
+    Refining the partition of the continuous model gives the two integrals.
+    Substituting the local charge element in the second one yields
+    \[
+        \vec E(P)=
+        \begin{cases}
+            k\displaystyle\int_L\frac{\lambda\hat u}{r^2}\,d\ell &\text{wire},\\
+            k\displaystyle\int_\Sigma\frac{\sigma\hat u}{r^2}\,d\Sigma &\text{sheet},\\
+            k\displaystyle\int_\Omega\frac{\rho\hat u}{r^2}\,dV &\text{solid}.
+        \end{cases}
+    \]
+    The same substitutions in the first integral give
+    \[
+        V(P)=
+        \begin{cases}
+            k\displaystyle\int_L\frac{\lambda}{r}\,d\ell &\text{wire},\\
+            k\displaystyle\int_\Sigma\frac{\sigma}{r}\,d\Sigma &\text{sheet},\\
+            k\displaystyle\int_\Omega\frac{\rho}{r}\,dV &\text{solid}.
+        \end{cases}
+    \]
+    The direction \(\hat u\) changes with the source point, so the
+    field must be integrated component by component. The potential
+    integral avoids these projections. Its negative gradient gives the field.
+\end{snippetproof}
+
+\section{A uniformly charged ring}
+
+\begin{snippet}{em-ring-figure-1066}
+    A ring of radius \(R\) carries charge \(Q\) with \(\lambda=Q/(2\pi R)\). At the axial coordinate \(x\), every source point is the same distance \(r=\sqrt{R^2+x^2}\) from \(P\). The horizontal arrow shows the axial projection of the contribution from \(dq\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[red,thick] (0,0) ellipse (0.55 and 1.25);
+        \draw[->] (0,0) -- (4.6,0) node[right] {\(x\)};
+        \fill (3.2,0) circle (1.5pt) node[below] {\(P\)};
+        \draw[blue,thick] (0,1.25) -- (3.2,0) node[midway,above] {\(r\)};
+        \draw[<->] (-0.8,0) -- (-0.8,1.25) node[midway,left] {\(R\)};
+        \draw[->,green!60!black,thick] (3.2,0) -- (4.16,0) node[above] {\(dE_x\)};
+        \draw[->,green!60!black] (3.2,0) -- (4.16,-0.375) node[below] {\(d\vec{E}\)};
+        \node[red] at (-0.3,1.45) {\(dq\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-ring}{Field and potential on the axis of a ring}
+    For a uniformly charged ring of radius \(R\) and total charge \(Q\),
+    \[
+        E_x(x)=\frac{kQx}{(R^2+x^2)^{3/2}},\qquad
+        V(x)=\frac{kQ}{\sqrt{R^2+x^2}}.
+    \]
+    The transverse field vanishes and \(V(\infty)=0\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-ring-proof}{em-ring}{Projection and integration}
+    Diametrically opposite elements have opposite transverse projections
+    and equal axial projections. The axial direction cosine of the
+    displacement is \(x/r\), including its sign. Hence
+    \[
+        dE_x=k\frac{dq}{r^2}\frac{x}{r},\qquad
+        E_x=\frac{kx}{(R^2+x^2)^{3/2}}\int_0^{2\pi}\lambda R\,d\phi
+        =\frac{kQx}{(R^2+x^2)^{3/2}}.
+    \]
+    Alternatively, integrate the potential first. The common distance
+    factors out, so \(V=k\int dq/r=kQ/\sqrt{R^2+x^2}\).
+    Differentiating along the axis gives
+    \[
+        -\frac{dV}{dx}
+        =-kQ\left(-\frac12\right)(R^2+x^2)^{-3/2}2x=E_x.
+    \]
+    Symmetry is what allows this one derivative to determine the full field.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-ring-extrema}{Where the ring field is strongest}
+    For \(Q\ne0\), the axial field magnitude peaks at
+    \(\lvert x\rvert=R/\sqrt2\), with value \(2k\lvert Q\rvert/(3\sqrt3 R^2)\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-ring-extrema-proof}{em-ring-extrema}{Extrema and limiting behaviour}
+    For \(\lvert x\rvert\ll R\), replacing the denominator by \(R^3\)
+    gives \(E_x\simeq kQx/R^3\). At the centre the field vanishes even
+    though \(V(0)=kQ/R\). For \(\lvert x\rvert\gg R\),
+    \(E_x\simeq kQx/\lvert x\rvert^3\) and \(V\simeq kQ/\lvert x\rvert\),
+    the leading terms for a point charge. Between these regimes,
+    \[
+        \begin{aligned}
+            E_x'&=kQ\left[(R^2+x^2)^{-3/2}-3x^2(R^2+x^2)^{-5/2}\right]\\
+                &=kQ\frac{R^2-2x^2}{(R^2+x^2)^{5/2}}.
+        \end{aligned}
+    \]
+    The numerator changes sign at both roots. Substitution gives the
+    stated magnitude, which exceeds the values at the centre and at infinity.
+\end{snippetproof}
+
+\begin{snippet}{em-ring-figure-1166}
+    For \(Q>0\) the graph has a positive maximum on the right and a negative minimum on the left. Reflection reverses the field while leaving the potential unchanged.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (-3.2,0) -- (3.2,0) node[right] {\(x\)};
+        \draw[->] (0,-1.5) -- (0,1.7) node[above] {\(E(x)\)};
+        \draw[blue,thick,domain=-3:3,samples=200] plot (\x,{1.8*\x/(1+\x*\x)^(1.5)});
+        \draw[dashed] (0.707,0) -- (0.707,0.68);
+        \draw[dashed] (-0.707,0) -- (-0.707,-0.68);
+        \node[below] at (0.707,0) {\(\frac{R}{\sqrt{2}}\)};
+        \node[above] at (-0.85,0) {\(-\frac{R}{\sqrt{2}}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\section{A uniformly charged disk}
+
+\begin{snippet}{em-disk-figure-1198}
+    Split a disk of radius \(R\) into annuli. Increasing the radius from \(r\) to \(r+dr\) adds area \(d(\pi r^2)=2\pi r\,dr\), so the blue ring carries \(dq=2\pi\sigma r\,dr\). Its distance from \(P\) is \(\sqrt{r^2+x^2}\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=red!15,draw=red!60!black,thick] (0,0) ellipse (0.75 and 1.45);
+        \draw[blue,thick] (0,0) ellipse (0.38 and 0.75);
+        \draw[->] (0,0) -- (4.4,0) node[right] {\(x\)};
+        \fill (3.1,0) circle (1.5pt) node[below] {\(P\)};
+        \draw[blue] (0,0.75) -- (3.1,0) node[midway,above] {\(\sqrt{r^2+x^2}\)};
+        \draw[<->] (-0.95,0) -- (-0.95,1.45) node[midway,left] {\(R\)};
+        \node[blue] at (0.55,0.75) {\(r\)};
+        \node at (0,-1.8) {disk as concentric rings};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-disk}{Field and potential on the axis of a disk}
+    For a disk with uniform surface density \(\sigma\), the potential
+    relative to infinity and the field off the disk are
+    \[
+        \begin{aligned}
+            V(x)&=\frac{\sigma}{2\epsilon_0}
+            \left(\sqrt{R^2+x^2}-\lvert x\rvert\right),\\
+            E_x(x)&=\frac{\sigma}{2\epsilon_0}
+            \left(\operatorname{sgn}x-\frac{x}{\sqrt{R^2+x^2}}\right)
+            \qquad(x\ne0).
+        \end{aligned}
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-disk-proof}{em-disk}{Summing the annular fields}
+    Use the ring result with radius \(r\) and charge \(dq\).
+    For \(x\ne0\), put \(u=r^2+x^2\), so \(du=2r\,dr\).
+    \[
+        \begin{aligned}
+            E_x&=2\pi k\sigma x\int_0^R\frac{r\,dr}{(r^2+x^2)^{3/2}}\\
+            &=\frac{\sigma x}{4\epsilon_0}\int_{x^2}^{R^2+x^2}u^{-3/2}\,du\\
+            &=\frac{\sigma x}{2\epsilon_0}
+              \left(\frac1{\lvert x\rvert}-\frac1{\sqrt{R^2+x^2}}\right).
+        \end{aligned}
+    \]
+    The lower endpoint gives \(\sqrt{x^2}=\lvert x\rvert\), essential
+    on the negative side. Integrating the scalar contributions instead gives
+    \[
+        V=2\pi k\sigma\int_0^R\frac{r\,dr}{\sqrt{r^2+x^2}}
+        =\frac{\sigma}{2\epsilon_0}\left[\sqrt{r^2+x^2}\right]_0^R.
+    \]
+    Since \(d\lvert x\rvert/dx=\operatorname{sgn}x\) away from zero,
+    \(-dV/dx\) reproduces the field on both sides.
+\end{snippetproof}
+
+\begin{snippet}{em-disk-jump}
+    Near the centre, \(\lvert x\rvert\ll R\), the second term in the
+    field is small. The potential is continuous at \(x=0\) but has a cusp
+    for nonzero density. Its two slopes give different limiting fields,
+    \[
+        E_x(0^\pm)=\pm\frac{\sigma}{2\epsilon_0},\qquad
+        E_x(0^+)-E_x(0^-)=\frac{\sigma}{\epsilon_0}.
+    \]
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (-3.3,0) -- (3.3,0) node[right] {\(x\)};
+        \draw[->] (0,-1.6) -- (0,1.8) node[above] {\(E_x\)};
+        \draw[blue,thick,domain=0.08:3.0,samples=160] plot (\x,{1.2*(1-\x/sqrt(1+\x*\x))});
+        \draw[blue,thick,domain=-3.0:-0.08,samples=160] plot (\x,{1.2*(-1-\x/sqrt(1+\x*\x))});
+        \draw[red,dashed] (0,-1.2) -- (0,1.2);
+        \node[left] at (0,1.2) {\(\frac{\sigma}{2\varepsilon_0}\)};
+        \node[right] at (0,-1.2) {\(-\frac{\sigma}{2\varepsilon_0}\)};
+        \node at (2.0,0.45) {\(\to0\)};
+        \node at (-2.0,-0.45) {\(\to0\)};
+    \end{tikzpicture}
+\end{center}
+    The dashed segment marks the jump. The ideal surface has no single
+    axial field value at the centre.
+\end{snippet}
+
+\begin{snippetproposition}{em-disk-far}{Far from the disk}
+    For \(\lvert x\rvert\gg R\) a disk of total charge \(Q=\pi R^2\sigma\)
+    has \(V\simeq kQ/\lvert x\rvert\) and \(E_x\simeq kQx/\lvert x\rvert^3\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-disk-far-proof}{em-disk-far}{Recovering the point-charge limit}
+    Rationalize the potential difference of square roots,
+    \[
+        \sqrt{R^2+x^2}-\lvert x\rvert
+        =\frac{R^2}{\sqrt{R^2+x^2}+\lvert x\rvert}
+        \simeq\frac{R^2}{2\lvert x\rvert}.
+    \]
+    For \(x>0\), expand
+    \(x/\sqrt{R^2+x^2}=(1+R^2/x^2)^{-1/2}\simeq1-R^2/(2x^2)\).
+    Thus \(E_x\simeq\sigma R^2/(4\epsilon_0x^2)=kQ/x^2\).
+    Odd symmetry gives the other side.
+\end{snippetproof}
+
+\section{Infinite planes}
+
+\begin{snippetproposition}{em-sheets}{Infinite uniformly charged sheet}
+    A sheet at \(x=0\) with density \(\sigma\) produces
+    \[
+        E_x=\frac{\sigma}{2\epsilon_0}\operatorname{sgn}x\quad(x\ne0),
+        \qquad V(x)-V(0)=-\frac{\sigma}{2\epsilon_0}\lvert x\rvert.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-sheets-proof}{em-sheets}{Taking the infinite-radius limit}
+    Hold \(x\) and \(\sigma\) fixed as \(R\to\infty\). In the disk field
+    \(x/\sqrt{R^2+x^2}\to0\). The disk potential at the centre grows
+    as \(\sigma R/(2\epsilon_0)\), so a reference at infinity fails.
+    Subtract the central value before passing to the limit,
+    \[
+        V_R(x)-V_R(0)=\frac{\sigma}{2\epsilon_0}
+        \left(\frac{x^2}{\sqrt{R^2+x^2}+R}-\lvert x\rvert\right).
+    \]
+    The fraction tends to zero. The remaining term gives a constant
+    slope on each side, with opposite signs.
+\end{snippetproof}
+
+\begin{snippet}{em-sheet-slopes}
+    For a positive sheet the potential decreases in both outward directions.
+    The negative slope on the right corresponds to a positive field component.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (-3.2,0) -- (3.2,0) node[right] {\(x\)};
+        \draw[->] (0,-0.2) -- (0,2.4) node[above] {\(V(x)\)};
+        \draw[red,thick] (-2.7,0.65) -- (0,2.05) -- (2.7,0.65);
+        \node[below] at (0,0) {\(0\)};
+        \node at (1.55,1.95) {slope \(-\frac{\sigma}{2\varepsilon_0}\)};
+        \node at (-1.65,1.95) {slope \(\frac{\sigma}{2\varepsilon_0}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-two-planes}{Oppositely charged parallel planes}
+    Place \(+\sigma\) at \(x=0\) and \(-\sigma\) at \(x=d\), with
+    \(\sigma>0\). The field between the planes is
+    \(\vec E=(\sigma/\epsilon_0)\hat x\). It vanishes outside.
+    The voltage drop is \(V(0)-V(d)=\sigma d/\epsilon_0\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-two-planes-proof}{em-two-planes}{Combining the two fields}
+    Add the two signed contributions away from the sheets,
+    \[
+        E_x=\frac{\sigma}{2\epsilon_0}
+        [\operatorname{sgn}x-\operatorname{sgn}(x-d)].
+    \]
+    Outside the signs coincide. Inside they are \(+1\) and \(-1\),
+    so the contributions add. Integrating \(dV/dx=-E_x\) gives
+    \[
+        V(x)=V(0)-\frac{\sigma}{\epsilon_0}
+        \begin{cases}
+            0 & x\le0,\\
+            x & 0<x<d,\\
+            d & x\ge d.
+        \end{cases}
+    \]
+\end{snippetproof}
+
+\begin{snippet}{em-sheets-figure-1491}
+    Between the plates the field points away from the positive sheet and towards the negative one. This models the central region of a parallel-plate capacitor when the gap is small compared with the plate dimensions.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick,red] (0,-1.4) -- (0,1.4);
+        \draw[thick,blue] (3,-1.4) -- (3,1.4);
+        \node[red] at (0,1.7) {\(+\sigma\)};
+        \node[blue] at (3,1.7) {\(-\sigma\)};
+        \foreach \y in {-1.0,-0.5,0,0.5,1.0}{
+            \draw[->,green!60!black,thick] (0.3,\y) -- (2.7,\y);
+        }
+        \node[green!50!black] at (1.5,1.35) {\(\vec{E}\)};
+        \node at (-0.7,0) {\(E=0\)};
+        \node at (3.7,0) {\(E=0\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-sheets-figure-2264}
+    Zero exterior field gives two flat portions of the potential graph. Their heights differ by \(Ed\), the drop across the sloping interior segment.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (-0.4,0) -- (4.2,0) node[right] {\(x\)};
+        \draw[->] (0,0) -- (0,2.6) node[above] {\(V(x)\)};
+        \draw[red,thick] (-0.2,2.1) -- (0,2.1) -- (3,0.7) -- (4,0.7);
+        \draw[dashed] (3,0) -- (3,0.7);
+        \node[below] at (0,0) {\(0\)};
+        \node[below] at (3,0) {\(d\)};
+        \node at (1.5,1.6) {linear};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\end{document}

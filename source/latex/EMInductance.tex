@@ -1,0 +1,217 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-inductance}
+\genpage
+
+\section{Inductance and RL Circuits}
+
+\begin{snippetdefinition}{em-inductance-definition}{Self-inductance}
+    For a fixed circuit in a linear medium the \emph{self-inductance} \(L\)
+    relates the flux linkage produced by its own current to that current,
+    \(\Lambda=LI\). Its unit is the henry, \(1\,\mathrm H=1\,\mathrm{Wb/A}\).
+\end{snippetdefinition}
+
+\begin{snippetproposition}{em-back-emf}{Self-induced emf}
+    For constant inductance \(L\), the induced emf is \(\mathcal E_L=-L\dot I\).
+    The terminal voltage drop in the direction of the current is \(V_L=L\dot I\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-back-emf-proof}{em-back-emf}{Self-induced emf}
+    Faraday's law gives \(-d\Lambda/dt=-d(LI)/dt\).
+    The applied voltage must balance this emf. During current growth the
+    inductor absorbs power. When a positive current decreases, the emf
+    sustains it and the inductor delivers power to the circuit.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-coil}{Solenoid inductance}
+    A long solenoid with \(N\) turns, length \(\ell\), section \(A\) and linear core has \(L=\mu N^2 A/\ell\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-coil-proof}{em-coil}{Solenoid inductance}
+    Write \(n=N/\ell\). Neglecting end effects, the axial field is
+    \(B=\mu nI\). Each turn encloses flux \(\Phi_B=BA\), hence
+    \[
+        \Lambda=N\Phi_B=(n\ell)\mu nIA,\qquad
+        L=\mu n^2A\ell=\frac{\mu N^2A}{\ell}.
+    \]
+    In vacuum set \(\mu=\mu_0\).
+\end{snippetproof}
+
+\begin{snippet}{em-coil-figure-10134}
+    Doubling the turns at fixed length and area doubles both the field per
+    ampere and the number of linked turns. The inductance therefore quadruples.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[decorate,decoration={coil,aspect=0.55,segment length=7pt,amplitude=8pt}] (0,0) -- (3.8,0);
+    \draw[->,red,thick] (-0.2,-0.45) -- (-0.2,0.45) node[midway,left] {\(i\)};
+    \draw[->,blue,thick] (0.2,0.65) -- (3.6,0.65) node[right] {\(\vec{B}\)};
+    \draw[<->] (0,-0.9) -- (3.8,-0.9) node[midway,below] {\(\ell\)};
+    \node at (1.9,-1.35) {long solenoid, \(n=N/\ell\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-henry-dimensions}
+    Since permeability has units \(\mathrm{N/A^2}\), the solenoid formula gives
+    \[
+        \mathrm H=\frac{\mathrm{N\,m}}{\mathrm A^2}
+        =\frac{\mathrm J}{\mathrm A^2}
+        =\frac{\mathrm{V\,s}}{\mathrm A}=\Omega\,\mathrm s.
+    \]
+    Consequently \(L/R\) has units of time.
+\end{snippet}
+
+\begin{snippet}{em-passive-elements}
+    Choose current entering the positive terminal. For ideal elements,
+    \[
+        \begin{array}{c|c|c}
+            &\text{Voltage drop}&\text{Power absorbed}\\ \hline
+            R&RI&RI^2\\
+            C&Q/C&d(Q^2/(2C))/dt\\
+            L&L\dot I&d(LI^2/2)/dt
+        \end{array}
+    \]
+    Here \(\dot Q=I\) for the capacitor. A source delivering current
+    through its positive terminal supplies \(\mathcal E(t)I(t)\), whether
+    its emf is constant or alternating.
+\end{snippet}
+
+\begin{snippet}{em-element-symbols}
+    The separated plates represent a capacitor, the zigzag a resistor and the winding an inductor. Only the resistor dissipates energy in this ideal model.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw (0,0) -- (0.8,0);
+    \draw (0.8,-0.35) -- (0.8,0.35);
+    \draw (1.05,-0.35) -- (1.05,0.35);
+    \draw (1.05,0) -- (1.8,0);
+    \node at (0.9,-0.65) {\(C\)};
+    \draw (3,0) -- (3.5,0);
+    \draw (3.5,0) -- (3.65,0.25) -- (3.95,-0.25) -- (4.25,0.25) -- (4.55,-0.25) -- (4.7,0) -- (5.2,0);
+    \node at (4.1,-0.65) {\(R\)};
+    \draw (6.4,0) -- (6.95,0);
+    \foreach \x in {6.95,7.25,7.55,7.85}{
+        \draw (\x,0) arc (180:0:0.15);
+    }
+    \draw (8.15,0) -- (8.55,0);
+    \node at (7.45,-0.65) {\(L\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\subsection{Switching transients}
+
+\begin{snippetproposition}{em-rl}{Switching a series RL circuit}
+    For constant emf \(\mathcal E\),
+    \[I(t)=\mathcal E/R+(I_0-\mathcal E/R)e^{-t/\tau},\qquad \tau=L/R.\]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-rl-proof}{em-rl}{Switching a series RL circuit}
+    Kirchhoff's loop equation gives \(L\dot I+RI=\mathcal E\).
+    Set \(I_\infty=\mathcal E/R\) and \(\tau=L/R\).
+    For \(I_0\ne I_\infty\), separation gives
+    \[
+        \int_{I_0}^{I(t)}\frac{du}{u-I_\infty}
+        =-\int_0^t\frac{ds}{\tau},\qquad
+        \log\left|\frac{I(t)-I_\infty}{I_0-I_\infty}\right|=-t/\tau.
+    \]
+    The difference retains its initial sign, giving the stated solution.
+    If \(I_0=I_\infty\) the current is constant.
+    Integrating \(L\dot I=V_L\) across the switching instant shows that
+    a bounded voltage cannot cause a jump in current.
+\end{snippetproof}
+
+\begin{snippet}{em-rl-figure-10271}
+    Close the switch at \(t=0\) with \(I(0)=0\).
+    Initially the entire source voltage appears across the inductor,
+    so \(\dot I(0^+)=\mathcal E/L\).
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw (0,0) -- (0,0.7) (0,1.3) -- (0,2.0) -- (1.2,2.0);
+    \draw (1.2,2.0) -- (1.7,2.35);
+    \draw (2.0,2.0) -- (3.15,2.0);
+    \foreach \x in {3.15,3.45,3.75,4.05}{
+        \draw (\x,2.0) arc (180:0:0.15);
+    }
+    \draw (4.35,2.0) -- (5.2,2.0) -- (5.2,0) -- (4.4,0);
+    \draw (4.4,0) -- (4.25,0.25) -- (3.95,-0.25) -- (3.65,0.25) -- (3.35,-0.25) -- (3.2,0) -- (0,0);
+    \draw (-0.18,0.7) -- (0.18,0.7);
+    \draw (-0.35,1.3) -- (0.35,1.3);
+    \node[left] at (-0.35,1.0) {\(\mathcal{E}\)};
+    \node at (3.75,2.55) {\(L\)};
+    \node at (3.8,-0.65) {\(R\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-rl-figure-10341}
+    During switch-on,
+    \[
+        I=\frac{\mathcal E}{R}(1-e^{-t/\tau}),\qquad
+        V_L=\mathcal E e^{-t/\tau},\qquad V_R=\mathcal E-V_L.
+    \]
+    The current reaches about \(63\%\) of its final value at \(\tau\)
+    and \(95\%\) at \(3\tau\).
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (5,0) node[right] {\(t\)};
+    \draw[->] (0,0) -- (0,2.4) node[above] {\(i(t)\)};
+    \draw[dashed] (0,2) -- (4.8,2) node[right] {\(\mathcal{E}/R\)};
+    \draw[red,thick,domain=0:4.7,samples=100] plot (\x,{2*(1-exp(-\x))});
+    \draw[dashed] (1,0) -- (1,{2*(1-exp(-1))});
+    \node[below] at (1,0) {\(\tau\)};
+    \draw[dashed] (3,0) -- (3,{2*(1-exp(-3))});
+    \node[below] at (3,0) {\(3\tau\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-rl-figure-10393}
+    Remove the source while preserving a closed path through \(R\).
+    The equation becomes \(L\dot I=-RI\), hence
+    \(I=I_0e^{-t/\tau}\). After one time constant \(I=I_0/e\).
+    The voltage \(V_L=-RI\) reverses while the current keeps flowing
+    in its original direction.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (5,0) node[right] {\(t\)};
+    \draw[->] (0,0) -- (0,2.4) node[above] {\(i(t)\)};
+    \draw[red,thick,domain=0:4.7,samples=100] plot (\x,{2*exp(-\x)});
+    \node[left] at (0,2) {\(i_0\)};
+    \draw[dashed] (1,0) -- (1,{2*exp(-1)});
+    \node[below] at (1,0) {\(\tau\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-magnetic-energy}{Magnetic energy}
+    The stored energy is \(U_B=LI^2/2\). In a linear isotropic medium \(u_B=B^2/(2\mu)\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-magnetic-energy-proof}{em-magnetic-energy}{Magnetic energy}
+    Multiply \(L\dot I+RI=\mathcal E\) by \(I\). After subtracting
+    the Joule losses, the power stored is
+    \[
+        \dot U_B=\mathcal E I-RI^2=LI\dot I,\qquad
+        U_B=\int_0^I Li\,di=\tfrac12 LI^2.
+    \]
+    For a long solenoid the field occupies approximately the volume \(A\ell\).
+    Substituting \(I=B/(\mu n)\) gives
+    \[
+        U_B=\frac12\mu n^2A\ell\left(\frac{B}{\mu n}\right)^2
+        =A\ell\frac{B^2}{2\mu}.
+    \]
+    Dividing by the volume gives the magnetic energy density.
+\end{snippetproof}
+
+\begin{snippetexample}{em-rl-release}{Energy released on switch-off}
+    Over the whole discharge the resistor receives
+    \[
+        \int_0^\infty RI_0^2e^{-2t/\tau}\,dt
+        =\frac{RI_0^2\tau}{2}=\frac12 LI_0^2.
+    \]
+    This accounts for all the energy initially stored in the magnetic field.
+\end{snippetexample}
+
+\end{document}

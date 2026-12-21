@@ -1,0 +1,429 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-capacitance}
+\genpage
+
+\section{Capacitors}
+
+\begin{snippetdefinition}{em-capacitance-definition}{Capacitance}
+    A capacitor consists of two conductors separated by an insulating gap.
+    When the conductors carry charges \(+q\) and \(-q\), with \(q>0\),
+    their potentials satisfy \(V_1>V_2\). The capacitance is
+    \[
+        C=\frac{q}{V_1-V_2}.
+    \]
+    The charge of the capacitor means the magnitude on either plate.
+    The two plates together have zero net charge.
+\end{snippetdefinition}
+
+\begin{snippet}{em-capacitor-geometry}
+    Each conductor is equipotential. The field lines leave the positive
+    conductor and reach the negative one. Along such a line the potential
+    decreases, so the positive voltage drop is
+    \(V_1-V_2=\int_1^2\vec E\cdot d\vec s\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=gray!10,draw=black] (-1.8,-0.5) .. controls (-2.1,0.2) and (-1.55,0.75) .. (-0.95,0.55) .. controls (-0.55,0.4) and (-0.65,-0.35) .. (-1.05,-0.55) .. controls (-1.4,-0.7) and (-1.65,-0.65) .. (-1.8,-0.5);
+        \draw[fill=gray!10,draw=black] (1.1,-0.65) .. controls (1.75,-0.55) and (1.8,0.75) .. (1.25,0.8) .. controls (0.9,0.85) and (0.75,-0.5) .. (1.1,-0.65);
+        \node at (-1.35,0.05) {\(+q\)};
+        \node at (1.25,0.05) {\(-q\)};
+        \node at (-1.35,-0.95) {\(V_1\)};
+        \node at (1.25,-0.95) {\(V_2\)};
+        \draw[->,red,thick] (-0.85,0.35) .. controls (-0.1,0.6) and (0.6,0.55) .. (1.0,0.25);
+        \draw[->,red,thick] (-0.85,-0.25) .. controls (-0.1,-0.45) and (0.6,-0.4) .. (1.0,-0.15);
+        \node[red] at (0,0.75) {\(\vec{E}\)};
+    \end{tikzpicture}
+\end{center}
+    In vacuum, multiplying both charges by the same positive factor
+    multiplies the field and the voltage by that factor. Thus \(q=CV\)
+    with \(V=V_1-V_2\), and \(C\) depends on the geometry. The same
+    proportionality holds with a fixed linear dielectric filling the gap.
+\end{snippet}
+
+\begin{snippetnote}{em-farad}{The farad and the units of permittivity}
+    One farad is one coulomb per volt. Common smaller units are
+    \[
+        1\,\mu\mathrm F=10^{-6}\,\mathrm F,\quad
+        1\,\mathrm{nF}=10^{-9}\,\mathrm F,\quad
+        1\,\mathrm{pF}=10^{-12}\,\mathrm F.
+    \]
+    Coulomb's law gives the units of vacuum permittivity. Using
+    \(1\,\mathrm V=1\,\mathrm{N\,m/C}\) gives
+    \[
+        [\epsilon_0]=\frac{\mathrm C^2}{\mathrm{N\,m^2}}
+        =\frac{\mathrm C}{\mathrm{V\,m}}=\frac{\mathrm F}{\mathrm m}.
+    \]
+    Each vacuum capacitance below is therefore a permittivity times a length.
+\end{snippetnote}
+
+\section{Parallel plates}
+
+\begin{snippet}{em-geometries-figure-4422}
+    Two parallel plates of area \(\Sigma\) are separated by \(d\). Away from the edges the surface densities on their facing sides are approximately \(+\sigma\) and \(-\sigma\), with \(\sigma=q/\Sigma\). The positive \(x\)-axis points from the positive plate to the negative plate.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick] (0,0) -- (0,2.4);
+        \draw[thick] (3,0) -- (3,2.4);
+        \node[left] at (0,2.65) {\(+q\)};
+        \node[right] at (3,2.65) {\(-q\)};
+        \node[left] at (0,1.2) {\(+\sigma\)};
+        \node[right] at (3,1.2) {\(-\sigma\)};
+        \foreach \y in {0.35,0.75,1.15,1.55,1.95}{
+            \draw[->,red,thick] (0.25,\y) -- (2.75,\y);
+        }
+        \draw[<->] (0,-0.35) -- (3,-0.35) node[midway,below] {\(d\)};
+        \draw[->] (-0.2,-1.05) -- (3.4,-1.05) node[right] {\(x\)};
+        \node[red] at (1.5,2.7) {\(\vec{E}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-geometries}{Parallel-plate capacitance}
+    For vacuum between plates of area \(\Sigma\) and separation \(d\)
+    much smaller than their lateral dimensions, neglecting edge effects gives
+    \[
+        C=\epsilon_0\frac{\Sigma}{d}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-geometries-proof}{em-geometries}{Adding the fields of the two plates}
+    Each ideal sheet produces a field of magnitude \(\sigma/(2\epsilon_0)\).
+    Between the plates the two fields point in the same direction.
+    Outside they cancel. Thus the interior field and the voltage drop are
+    \[
+        E=\frac{\sigma}{\epsilon_0}=\frac{q}{\epsilon_0\Sigma},
+        \qquad V_1-V_2=\int_0^d E\,dx=\frac{qd}{\epsilon_0\Sigma}.
+    \]
+    Dividing \(q\) by this voltage gives the capacitance. At fixed
+    voltage a larger plate holds more charge, while a wider gap reduces
+    the field and the charge density.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-fringing}{Fringing at a finite plate edge}
+    The field of finite plates cannot be exactly uniform up to the edges
+    and identically zero immediately outside the gap.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-fringing-proof}{em-fringing}{Circulation around an edge}
+    Choose a rectangular path in vacuum with one side of length \(\ell\)
+    along the field inside the gap and the opposite side beyond a plate
+    edge. The two connecting sides run parallel to the plates. Under the
+    proposed abrupt transition, those sides contribute zero, as does the
+    exterior side. This would give
+    \[
+        \oint\vec E\cdot d\vec s=E\ell\ne0,
+    \]
+    contradicting zero electrostatic circulation. The field must change
+    near the edge and extend beyond the central region.
+\end{snippetproof}
+
+\begin{snippet}{em-geometries-figure-4478}
+    The nearly straight lines in the middle justify the uniform-field approximation there. Near either end the lines bend around the edge, so segments of the return path can contribute to the circulation.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick] (0,0) -- (0,2.5);
+        \draw[thick] (2,0) -- (2,2.5);
+        \foreach \y in {0.45,0.9,1.35,1.8,2.25}{
+            \draw[->,red,thick] (0.2,\y) -- (1.8,\y);
+        }
+        \draw[->,red,thick] (0,2.5) .. controls (0.35,3.0) and (1.65,3.0) .. (2,2.5);
+        \draw[->,red,thick] (0,0) .. controls (0.35,-0.5) and (1.65,-0.5) .. (2,0);
+        \node at (1,-0.85) {fringing};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\section{Radial fields}
+
+\begin{snippet}{em-geometries-figure-4505}
+    The inner cylinder has radius \(R_1\) and charge \(+q\), the outer cylinder radius \(R_2\) and charge \(-q\). The common length is \(h\). For a long capacitor the central region is well approximated by cylindrical symmetry.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,0) ellipse (1.5 and 0.45);
+        \draw (-1.5,0) -- (-1.5,2.3);
+        \draw (1.5,0) -- (1.5,2.3);
+        \draw (0,2.3) ellipse (1.5 and 0.45);
+        \draw (0,0) ellipse (0.55 and 0.18);
+        \draw (-0.55,0) -- (-0.55,2.3);
+        \draw (0.55,0) -- (0.55,2.3);
+        \draw (0,2.3) ellipse (0.55 and 0.18);
+        \foreach \y in {0.45,0.9,1.35,1.8}{
+            \draw[->,red] (0.55,\y) -- (1.35,\y);
+            \draw[->,red] (-0.55,\y) -- (-1.35,\y);
+        }
+        \draw[<->] (1.9,0) -- (1.9,2.3) node[midway,right] {\(h\)};
+        \node at (0,-0.8) {\(R_1<R_2\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-coaxial-capacitance}{Cylindrical capacitor}
+    Neglecting end effects, two coaxial conductors of length \(h\) and
+    radii \(R_1<R_2\) separated by vacuum have capacitance
+    \[
+        C=\frac{2\pi\epsilon_0h}{\ln(R_2/R_1)}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-coaxial-capacitance-proof}{em-coaxial-capacitance}{From radial flux to voltage}
+    For \(R_1<r<R_2\), take a coaxial Gaussian cylinder of length
+    \(\ell\) within the central region. The field is tangent to the
+    caps and normal to the lateral area \(2\pi r\ell\). The enclosed
+    charge is \((q/h)\ell\), so
+    \[
+        E_r\,2\pi r\ell=\frac{q\ell}{\epsilon_0h},
+        \qquad E_r(r)=\frac{q}{2\pi\epsilon_0hr}.
+    \]
+    Integrating from the inner conductor to the outer one gives
+    \[
+        V_1-V_2=\frac{q}{2\pi\epsilon_0h}
+        \int_{R_1}^{R_2}\frac{dr}{r}
+        =\frac{q}{2\pi\epsilon_0h}\ln\frac{R_2}{R_1}.
+    \]
+    The ratio \(q/(V_1-V_2)\) gives the stated result.
+\end{snippetproof}
+
+\begin{snippet}{em-geometries-figure-4567}
+    In a spherical capacitor the electrodes close around the gap on all sides. A concentric Gaussian sphere lies entirely in the gap whenever \(R_1<r<R_2\). There are no open ends and hence no fringing correction for ideal concentric spheres.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,0) circle (1.7);
+        \draw (0,0) circle (0.65);
+        \fill[gray!30] (0,0) circle (0.65);
+        \foreach \a in {0,35,...,325}{
+            \draw[->,red] ({0.75*cos(\a)},{0.75*sin(\a)}) -- ({1.55*cos(\a)},{1.55*sin(\a)});
+        }
+        \draw[->,green!60!black,thick] (0,0) -- (0.65,0) node[midway,below] {\(R_1\)};
+        \draw[->,green!60!black,thick] (0,0) -- (1.7,0) node[midway,above] {\(R_2\)};
+        \node at (0,-2.1) {concentric spheres};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-spherical-capacitance}{Spherical capacitor}
+    Two concentric spherical conductors with vacuum between the facing
+    surfaces of radii \(R_1<R_2\) have capacitance
+    \[
+        C=4\pi\epsilon_0\frac{R_1R_2}{R_2-R_1}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-spherical-capacitance-proof}{em-spherical-capacitance}{Integrating the inverse-square field}
+    Between the spheres a Gaussian surface encloses only the charge
+    \(q\) on the inner conductor. Spherical symmetry gives
+    \(4\pi r^2E_r=q/\epsilon_0\). Hence
+    \[
+        \begin{aligned}
+            V_1-V_2&=\frac{q}{4\pi\epsilon_0}\int_{R_1}^{R_2}\frac{dr}{r^2}\\
+            &=\frac{q}{4\pi\epsilon_0}\left(\frac1{R_1}-\frac1{R_2}\right)
+            =\frac{q(R_2-R_1)}{4\pi\epsilon_0 R_1R_2}.
+        \end{aligned}
+    \]
+    Divide the charge by this voltage. As \(R_2\to\infty\) the result
+    tends to \(4\pi\epsilon_0R_1\), the capacitance of an isolated sphere
+    relative to infinity.
+\end{snippetproof}
+
+\section{Connecting capacitors}
+
+\begin{snippetdefinition}{em-equivalent-capacitance}{Equivalent capacitance}
+    A two-terminal capacitor network with initially neutral internal nodes
+    has equivalent capacitance \(C_{\rm eq}\) if a voltage \(V\) across its
+    terminals requires the source to transfer charge \(q=C_{\rm eq}V\).
+    Each pair of short parallel strokes in the circuit symbol represents
+    two separate conducting plates.
+\end{snippetdefinition}
+
+\begin{snippet}{em-cap-network-figure-4637}
+    The green wires join the left plates to one common node and the right plates to another. Both branches therefore have the same voltage. The total charge supplied to one node is the sum of the charges on its two plates.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,1.5) -- (0.9,1.5);
+        \draw (0.9,0.95) -- (0.9,2.05);
+        \draw (1.15,0.95) -- (1.15,2.05);
+        \draw (1.15,1.5) -- (2.4,1.5);
+        \draw (0,0.3) -- (0.9,0.3);
+        \draw (0.9,-0.25) -- (0.9,0.85);
+        \draw (1.15,-0.25) -- (1.15,0.85);
+        \draw (1.15,0.3) -- (2.4,0.3);
+        \draw (0,1.5) -- (0,0.3);
+        \draw (2.4,1.5) -- (2.4,0.3);
+        \draw[green!60!black,thick] (0,1.5) -- (0,0.3);
+        \draw[green!60!black,thick] (2.4,1.5) -- (2.4,0.3);
+        \node at (1.02,2.35) {\(C_1\)};
+        \node at (1.02,-0.55) {\(C_2\)};
+        \draw[->] (2.8,0.9) -- (3.6,0.9);
+        \draw (4.0,0.9) -- (4.8,0.9);
+        \draw (4.8,0.35) -- (4.8,1.45);
+        \draw (5.1,0.35) -- (5.1,1.45);
+        \draw (5.1,0.9) -- (5.9,0.9);
+        \node at (4.95,1.75) {\(C_{\mathrm{eq}}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-cap-network}{Capacitors in parallel}
+    Capacitors connected across the same two nodes have
+    \(C_{\rm eq}=\sum_i C_i\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-cap-network-proof}{em-cap-network}{Adding charges at the same voltage}
+    For two branches, \(q_1=C_1V\) and \(q_2=C_2V\). Thus
+    \[
+        C_{\rm eq}V=q_1+q_2=(C_1+C_2)V.
+    \]
+    Each additional branch contributes another \(C_iV\) to the charge.
+    Dividing by the common nonzero voltage gives the sum.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-charge-sharing}{Connecting charged capacitors in parallel}
+    Connect two previously charged capacitors in parallel without a
+    source. Measure both initial voltages from the plates that will
+    form the first node to those forming the second. After the transient,
+    the common voltage is
+    \[
+        V_f=\frac{C_1V_1+C_2V_2}{C_1+C_2}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-charge-sharing-proof}{em-charge-sharing}{Conservation on an isolated node}
+    The signed initial charge on the plates joined at the first node
+    is \(q'=q_1+q_2\). Charge can move along the connecting wire but
+    cannot cross the insulating gaps. At equilibrium,
+    \[
+        q'=q'_1+q'_2=(C_1+C_2)V_f,\qquad
+        q'_i=\frac{C_i}{C_1+C_2}(q_1+q_2).
+    \]
+    Substitute \(q_i=C_iV_i\). If opposite polarities are connected,
+    one initial voltage is negative. Equal and opposite initial charges
+    give \(V_f=0\), even when the initial voltage magnitudes differ.
+\end{snippetproof}
+
+\begin{snippet}{em-cap-network-figure-4721}
+    In series, the right plate of \(C_1\), the wire and the left plate of \(C_2\) form a single isolated conductor. Label the nodes from left to right \(C,B,A\). The potential of \(B\) adjusts as charge redistributes within this conductor.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,0) -- (1.0,0);
+        \draw (1.0,-0.55) -- (1.0,0.55);
+        \draw (1.25,-0.55) -- (1.25,0.55);
+        \draw (1.25,0) -- (2.35,0);
+        \draw (2.35,-0.55) -- (2.35,0.55);
+        \draw (2.6,-0.55) -- (2.6,0.55);
+        \draw (2.6,0) -- (3.7,0);
+        \node at (1.12,-0.85) {\(C_1\)};
+        \node at (2.48,-0.85) {\(C_2\)};
+        \draw[->] (4.0,0) -- (4.8,0);
+        \draw (5.2,0) -- (6.0,0);
+        \draw (6.0,-0.55) -- (6.0,0.55);
+        \draw (6.3,-0.55) -- (6.3,0.55);
+        \draw (6.3,0) -- (7.1,0);
+        \node at (6.15,-0.85) {\(C_{\mathrm{eq}}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-series-capacitance}{Capacitors in series}
+    With initially neutral intermediate conductors, series capacitors
+    carry equal charge magnitudes and satisfy
+    \[
+        \frac1{C_{\rm eq}}=\sum_i\frac1{C_i},\qquad
+        C_{\rm eq}=\frac{C_1C_2}{C_1+C_2}\quad\text{for two capacitors}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-series-capacitance-proof}{em-series-capacitance}{Adding voltage drops}
+    If the first plate carries \(+q\), its facing plate carries \(-q\).
+    Neutrality of node \(B\) then requires \(+q\) on the next plate.
+    The two voltage drops are
+    \[
+        V_C-V_B=\frac q{C_1},\qquad V_B-V_A=\frac q{C_2}.
+    \]
+    Adding eliminates \(V_B\),
+    \[
+        \frac q{C_{\rm eq}}=V_C-V_A=q\left(\frac1{C_1}+\frac1{C_2}\right).
+    \]
+    Repeat at each neutral intermediate node. The smaller capacitance
+    takes the larger share of the voltage, and the equivalent capacitance
+    is smaller than any individual capacitance for two or more in series.
+\end{snippetproof}
+
+\section{Energy stored in the field}
+
+\begin{snippet}{em-cap-energy-figure-4956}
+    Charging transfers charge from one plate to the other. As separation of charge builds up, each additional increment must be moved against a larger voltage. The work arrow represents the external energy supplied during this process.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,0) -- (1.0,0);
+        \draw (1.0,-0.6) -- (1.0,0.6);
+        \draw (1.35,-0.6) -- (1.35,0.6);
+        \draw (1.35,0) -- (2.35,0);
+        \node at (1.17,0.9) {\(q'=0\)};
+        \node at (4.85,-0.9) {\(+q\)};
+        \node at (5.7,-0.9) {\(-q\)};
+        \draw[->,blue,thick] (2.7,0) -- (3.7,0) node[midway,above] {work};
+        \draw (4.1,0) -- (5.1,0);
+        \draw (5.1,-0.6) -- (5.1,0.6);
+        \draw (5.45,-0.6) -- (5.45,0.6);
+        \draw (5.45,0) -- (6.45,0);
+        \node at (5.27,0.9) {charged};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-cap-energy}{Work required to charge a capacitor}
+    A linear capacitor initially uncharged stores energy
+    \[
+        U=\frac{q^2}{2C}=\frac12qV=\frac12CV^2.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-cap-energy-proof}{em-cap-energy}{Integrating the changing voltage}
+    When the accumulated charge is \(q'\), the instantaneous voltage
+    is \(q'/C\). A reversible transfer of \(dq'\) costs
+    \(dW=(q'/C)\,dq'\). Hence
+    \[
+        U=\int_0^q\frac{q'}{C}\,dq'
+        =\frac1C\left[\frac{(q')^2}{2}\right]_0^q
+        =\frac{q^2}{2C}.
+    \]
+    Substituting \(q=CV\) gives the other forms. The factor \(1/2\)
+    reflects the linear rise of the voltage from zero to its final value.
+\end{snippetproof}
+
+\begin{snippet}{em-cap-energy-figure-5015}
+    For ideal parallel plates the field is confined to the gap of volume \(\Sigma d\). Expressing the stored energy in terms of this volume lets us identify how much energy is stored per unit volume of field.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick] (0,0) -- (0,2.2);
+        \draw[thick] (2.7,0.3) -- (2.7,2.5);
+        \foreach \y in {0.35,0.75,1.15,1.55,1.95}{
+            \draw[->,red,thick] (0.25,\y) -- (2.35,\y);
+        }
+        \node[left] at (0,2.45) {\(+q\)};
+        \node[right] at (2.7,2.75) {\(-q\)};
+        \draw[<->] (0,-0.35) -- (2.7,-0.35) node[midway,below] {\(d\)};
+        \node at (1.35,2.75) {\(\Sigma\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-vacuum-energy}{Electric energy density in vacuum}
+    The electrostatic energy density in vacuum is
+    \(u_E=\epsilon_0\|\vec E\|^2/2\), measured in \(\mathrm{J/m^3}\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-vacuum-energy-proof}{em-vacuum-energy}{Uniform field between plates}
+    For the uniform field between ideal plates, substitute \(V=Ed\)
+    and \(C=\epsilon_0\Sigma/d\) into the stored energy,
+    \[
+        U=\frac12\frac{\epsilon_0\Sigma}{d}(Ed)^2
+        =\frac12\epsilon_0E^2\Sigma d,\qquad
+        u_E=\frac{U}{\Sigma d}=\frac12\epsilon_0E^2.
+    \]
+    For a nonuniform electrostatic field the local density is integrated
+    over the region occupied by the field.
+\end{snippetproof}
+
+\end{document}

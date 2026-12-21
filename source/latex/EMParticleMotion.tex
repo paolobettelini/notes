@@ -1,0 +1,221 @@
+\documentclass[preview]{standalone}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{stellar}
+\usepackage{definitions}
+\usepackage{tikz}
+\usepackage{wrapfig}
+\usepackage{bettelini}
+
+\usetikzlibrary{arrows.meta,positioning,decorations.markings,backgrounds,calc}
+
+\tikzset{
+    every node/.style={font=\footnotesize},
+}
+
+\begin{document}
+
+\id{em-particle-motion}
+\genpage
+
+\section{Motion in an electric field}
+
+\begin{snippetproposition}{em-acceleration}{Acceleration of a charged particle}
+    A nonrelativistic particle subject only to an electric force has
+    \(\vec a=q\vec E/m\). In a constant uniform field,
+    \[
+        \vec v(t)=\vec v_0+\frac{q\vec E}{m}t,\qquad
+        \vec r(t)=\vec r_0+\vec v_0t+\frac{q\vec E}{2m}t^2.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-acceleration-proof}{em-acceleration}{Acceleration of a charged particle}
+    Newton's second law gives \(m\dot{\vec v}=q\vec E\).
+    For a uniform steady field, integrate over \([0,t]\) to obtain
+    \(\vec v(t)-\vec v_0=q\vec E t/m\). Integrating again gives
+    \[
+        \vec r(t)-\vec r_0=\int_0^t
+        \left(\vec v_0+\frac{q\vec E}{m}s\right)ds
+        =\vec v_0t+\frac{q\vec E}{2m}t^2.
+    \]
+    The acceleration follows the field for \(q>0\) and opposes it
+    for \(q<0\). An initial transverse velocity remains unchanged.
+\end{snippetproof}
+
+\begin{snippetexample}{em-rest}{Release between parallel plates}
+    Far from the edges of two oppositely charged plates the field is
+    approximately uniform. Choose the positive \(x\)-axis from the
+    positive plate to the negative plate.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick,red] (0,-1.2) -- (0,1.2);
+        \draw[thick,blue] (3.0,-1.2) -- (3.0,1.2);
+        \node[red] at (0,1.45) {\(+\)};
+        \node[blue] at (3.0,1.45) {\(-\)};
+        \foreach \y in {-0.8,-0.4,0,0.4,0.8}{
+            \draw[->,orange!80!black,thick] (0.25,\y) -- (2.75,\y);
+        }
+        \node at (1.5,-1.55) {Uniform electric field};
+    \end{tikzpicture}
+\end{center}
+    Release a positive charge from rest at \(x=0\). Then
+    \[
+        x=\frac12 at^2,\qquad v_x=at,\qquad a=\frac{qE}{m}.
+    \]
+    Eliminating time gives \(v_x^2=a^2t^2=2ax\), hence
+    \(v_x=\sqrt{2qEx/m}\). Beyond the plates, neglecting fringing
+    and other forces, the particle keeps its exit velocity.
+\end{snippetexample}
+
+\begin{snippetproposition}{velocity-of-particle-in-uniform-field}{Velocity of a particle in a uniform electric field}
+    Consider a particle of mass \(m\) with initial velocity \(\vec{v}_0\) in a uniform electric field \(\vec{E}\).
+    If the electric force is the only force, its speed after a signed displacement
+    \(s\) projected along the field is
+    \[
+        v = \sqrt{v_0^2 + \frac{2qEs}{m}}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{velocity-of-particle-in-uniform-field-proof}{velocity-of-particle-in-uniform-field}{Velocity of a particle in a uniform electric field}
+    By the work-energy theorem,
+    \[
+        W = \Delta K = \frac{1}{2} m v^2 - \frac{1}{2} m v_0^2
+    \]
+    and the work is \(q\vec E\cdot\Delta\vec r=qEs\). Hence
+    \begin{align*}
+        v^2 = v_0^2 + \frac{2qEs}{m}.
+    \end{align*}
+\end{snippetproof}
+
+\begin{snippetproposition}{em-parabola}{Transverse deflection}
+    A charge entering a uniform field \(E\hat y\) with velocity \(v_0\hat x\)
+    follows \(y=qEx^2/(2mv_0^2)\) from the origin.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-parabola-proof}{em-parabola}{Transverse deflection}
+    Integrating \(m\vec a=q\vec E\) gives \(x=v_0t\) and \(y=qEt^2/(2m)\).
+    Substituting \(t=x/v_0\) gives \(y=qEx^2/(2mv_0^2)\).
+    The field lines are straight, yet the trajectory is curved because
+    it is the acceleration that follows the force.
+\end{snippetproof}
+
+\section{Quantization of charge (Millikan)}
+
+\begin{snippetdefinition}{em-quantization}{Quantization of electric charge}
+    The charge of an isolated ordinary body takes discrete values
+    \[
+        q=ne,\qquad n\in\integers,
+    \]
+    where \(e>0\) is the elementary charge. The sign of \(n\)
+    distinguishes an electron deficit from an excess.
+\end{snippetdefinition}
+
+\begin{snippet}{millikan-experiment-expl}
+    \setlength{\intextsep}{0pt}%
+    \begin{wrapfigure}{r}{8cm}
+        \includegraphics[width=7.5cm]{./resources/millikan.png}
+        \vspace{-0.5cm}
+    \end{wrapfigure}
+    Thomson had measured the electron's charge-to-mass ratio.
+    Millikan's oil drop experiment sought the magnitude \(e\) of the
+    electron charge and tested whether measured charges varied continuously
+    or in discrete steps.
+    The apparatus combined three elements.
+    \begin{itemize}
+        \item A fine mist of tiny oil droplets sprayed into a chamber.
+        \item A vertical electric field applied between two parallel metal plates (made using two charged surfaces and a voltage source).
+        \item A microscope to observe the droplets illuminated by a light beam.
+    \end{itemize}
+    The oil drops could become electrically charged by friction during spraying or by ionization from an external radiation source (like X-rays). Once charged, they were influenced by both gravity and the electric field.
+    \wrapfill
+    Four forces enter the balance for a moving droplet.
+    \begin{itemize}
+        \item Gravitational force \(F_g = mg\) acting downward. Since the drop is spherical
+        of radius \(r\) and density \(\rho\), its mass is \(m = \frac{4}{3} \pi r^3 \rho\).
+        \item The viscous drag force \(F_d = 6 \pi \eta r v\) acting opposite to the direction of motion,
+        where \(\eta\) is the viscosity of air and \(v\) is the speed of the droplet relative to the air (Stokes' law).
+        \item The electric force \(\vec F_e = q\vec E\) acting upward or downward depending on the charge and the field direction.
+        \item The buoyant force \(F_b = \frac{4}{3} \pi r^3 \rho_{air} g\) acting upward, where \(\rho_{air}\) is the density of air.
+    \end{itemize}
+\end{snippet}
+
+\begin{snippetproposition}{em-drop-radius}{Radius from the terminal fall speed}
+    For a spherical oil drop of density \(\rho>\rho_{\rm air}\) falling
+    at terminal speed \(v_f\) in still air with the field switched off,
+    Stokes' drag law gives
+    \[
+        r=\sqrt{\frac{9\eta v_f}{2g(\rho-\rho_{\rm air})}}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-drop-radius-proof}{em-drop-radius}{Radius from the terminal fall speed}
+    Take downward velocity as positive. The effective weight and drag
+    coefficient are
+    \[
+        W=mg-F_b=\frac43\pi r^3(\rho-\rho_{\rm air})g,
+        \qquad b=6\pi\eta r.
+    \]
+    The equation of motion is \(m\dot v=W-bv\). As the drop accelerates
+    from rest the drag grows until it balances the effective weight.
+    Setting \(\dot v=0\) gives
+    \[
+        v_f=\frac{W}{b}
+        =\frac{4\pi r^3(\rho-\rho_{\rm air})g}{3\cdot6\pi\eta r}
+        =\frac{2(\rho-\rho_{\rm air})g}{9\eta}r^2.
+    \]
+    Solve for the positive radius. Thus the time taken to fall a known
+    distance after the transient determines \(r\), and hence the mass
+    \(m=4\pi r^3\rho/3\), without resolving the diameter optically.
+    Neglecting buoyancy amounts to replacing \(\rho-\rho_{\rm air}\)
+    by \(\rho\).
+\end{snippetproof}
+
+\begin{snippetproposition}{em-drop-charge}{Charge from two terminal velocities}
+    Let \(E\ne0\) denote the signed upward component of the field.
+    Measure the same drop's terminal velocities \(v_f\) without the field
+    and \(v_E\) with the field, both positive downwards. Then
+    \[
+        q=\frac{6\pi\eta r}{E}(v_f-v_E).
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-drop-charge-proof}{em-drop-charge}{Charge from two terminal velocities}
+    The downward component of the electric force is \(-qE\).
+    With \(b=6\pi\eta r\) and effective weight \(W=mg-F_b\), the two
+    terminal balances are
+    \[
+        0=W-bv_f,\qquad 0=W-qE-bv_E.
+    \]
+    Subtracting eliminates \(W\) and gives
+    \[
+        qE=b(v_f-v_E),\qquad v_E=v_f-\frac{qE}{6\pi\eta r}.
+    \]
+    The change in velocity therefore determines both the magnitude and
+    the sign of the charge once the field direction is known.
+\end{snippetproof}
+
+\begin{snippetexample}{em-drop-regimes}{Falling, suspended and rising drops}
+    For an upward electric force, increasing its magnitude first slows
+    the fall. When the drop is suspended, \(v_E=0\), so
+    \[
+        qE=W,\qquad q=\frac{4\pi r^3(\rho-\rho_{\rm air})g}{3E}.
+    \]
+    A stronger upward force makes the drop rise at speed \(v_r>0\).
+    Now \(v_E=-v_r\), and drag points downwards. The electric force
+    must balance both the effective weight and the drag,
+    \[
+        qE=W+6\pi\eta rv_r=6\pi\eta r(v_f+v_r).
+    \]
+\end{snippetexample}
+
+\begin{snippetproposition}{em-millikan-result}{Millikan's experimental result}
+    Within measurement uncertainty the charges on different drops
+    were integer multiples of a common unit
+    \(e\simeq1.6\times10^{-19}\,\mathrm C\).
+    A single drop can carry several excess electrons. The evidence for
+    quantization comes from the common spacing of the measured charges
+    across many observations.
+\end{snippetproposition}
+
+\end{document}

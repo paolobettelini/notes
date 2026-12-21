@@ -1,0 +1,408 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-current}
+\genpage
+
+\section{Electric Current and Resistance}
+
+\begin{snippet}{em-random-motion}
+    In electrostatic equilibrium the field inside an isolated metal
+    vanishes. Individual conduction electrons still move. In the absence
+    of a preferred direction their velocities cancel on average,
+    \[
+        \langle\vec v\rangle=\frac1N\sum_{j=1}^N\vec v_j\simeq\vec 0,
+        \qquad \langle\|\vec v\|\rangle>0.
+    \]
+    Equal amounts of charge cross a section in opposite directions on
+    average, giving zero net transport.
+\end{snippet}
+
+\begin{snippet}{em-current-figure-5623}
+    The arrows represent individual velocities. In the classical thermal model the estimate \(mv^2/2\simeq k_BT\) gives a characteristic speed of \(\sqrt{2k_BT/m}\), of order \(10^5\,\mathrm{m/s}\) for electrons at room temperature. This classical estimate illustrates the separation of speed scales. Conduction electrons in a metal require quantum statistics for a quantitative description.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=gray!10,draw=black] plot[smooth cycle] coordinates {(0,0) (1.6,0.25) (1.9,1.0) (1.1,1.6) (0.1,1.35) (-0.35,0.6)};
+        \foreach \x/\y in {0.35/0.35,0.75/0.8,1.25/0.45,1.35/1.15,0.55/1.2}{
+            \draw[->,blue] (\x,\y) -- ++({0.35*cos(120*\x+50*\y)},{0.35*sin(120*\x+50*\y)});
+        }
+        \node at (0.8,-0.35) {random thermal motion};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetdefinition}{em-drift-definition}{Drift velocity}
+    The drift velocity \(\vec v_d\) is the local mean velocity of a
+    population of charge carriers relative to the material. Write
+    \[
+        \vec v_j=\vec v_d+\vec u_j,\qquad \langle\vec u\rangle=\vec 0.
+    \]
+    The random velocities \(\vec u_j\) average out, leaving the drift
+    as the part responsible for net charge transport.
+\end{snippetdefinition}
+
+\begin{snippet}{em-current-figure-5639}
+    Applying a field to a metal gives each electron a force \(-e\vec E\). The arrows show the small systematic drift opposite to the field. A single electron still changes direction frequently as it scatters.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,0) -- (4.2,0) -- (4.2,1.0) -- (0,1.0) -- cycle;
+        \draw[->,red,thick] (0.4,0.75) -- (1.3,0.75) node[midway,above] {\(\vec{E}\)};
+        \foreach \x in {0.8,1.6,2.4,3.2}{
+            \draw[->,blue] (\x,0.45) -- ++(-0.55,0) node[midway,below] {\scriptsize \(e^-\)};
+        }
+        \node at (2.1,-0.35) {\(\vec{v}_d\) opposite to \(\vec{E}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetexample}{em-transient-current}{Connecting two conductors}
+    Join two isolated conductors by a wire when \(V_1>V_2\).
+    The field in the wire drives conventional current from conductor 1
+    to conductor 2. Electrons drift from conductor 2 to conductor 1.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=gray!10] (-0.4,0) circle (0.55);
+        \draw[fill=gray!10] (4.4,0) circle (0.55);
+        \draw[blue,thick] (0.15,0.05) .. controls (1.4,0.45) and (2.6,-0.45) .. (3.85,0.05);
+        \draw[->,red,thick] (1.5,0.25) -- (2.4,0.05) node[midway,above] {\(i\)};
+        \node at (-0.4,-0.9) {conductor 1};
+        \node at (4.4,-0.9) {conductor 2};
+        \node at (-0.4,0.85) {\(V_1\)};
+        \node at (4.4,0.85) {\(V_2\)};
+        \node at (2.0,-0.8) {\(V_1>V_2\)};
+    \end{tikzpicture}
+\end{center}
+    Transferring charge reduces the potential difference. Once the
+    conductors reach a common potential, the driving field vanishes
+    and the current stops. A battery can maintain a potential difference
+    and thus sustain a current in a closed resistive circuit.
+\end{snippetexample}
+
+\section{Current through a surface}
+
+\begin{snippetdefinition}{em-current-definition}{Electric current}
+    Choose a positive direction across an oriented section \(\Sigma\).
+    Let \(Q(t)\) be the cumulative signed charge transported across it.
+    The average and instantaneous currents are
+    \[
+        i_{\rm avg}=\frac{\Delta Q}{\Delta t},\qquad
+        i(t)=\lim_{\Delta t\to0}\frac{\Delta Q}{\Delta t}
+        =\frac{dQ}{dt},\qquad 1\,\mathrm A=1\,\mathrm{C/s}.
+    \]
+    Current is a signed scalar. Reversing the chosen orientation
+    reverses its sign. Negative charge crossing backwards contributes
+    positive current.
+\end{snippetdefinition}
+
+\begin{snippet}{em-crossing-section}
+    The green section cuts the wire across the direction of conventional
+    current. Counting the net charge transported between two times gives
+    \[
+        Q(t_2)-Q(t_1)=\int_{t_1}^{t_2}i(t)\,dt.
+    \]
+    For steady current this reduces to \(i(t_2-t_1)\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,0) -- (4.0,0) -- (4.0,1.0) -- (0,1.0) -- cycle;
+        \draw[fill=green!15,draw=green!60!black] (2.5,0) -- (3.0,0) -- (3.0,1.0) -- (2.5,1.0) -- cycle;
+        \draw[->,red,thick] (0.5,0.5) -- (1.5,0.5) node[midway,above] {\(\vec{E}\)};
+        \draw[->,blue,thick] (1.7,0.3) -- (2.5,0.3) node[midway,below] {\(i\)};
+        \node[green!50!black] at (2.75,1.25) {\(\Sigma\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-junction}{Current conservation at a junction}
+    At a junction with no net accumulation of charge,
+    \(\sum i_{\rm in}=\sum i_{\rm out}\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-junction-proof}{em-junction}{Charge balance}
+    Enclose the junction in a small volume. In time \(dt\) the incoming
+    branch supplies \(i_0\,dt\) while the two outgoing branches remove
+    \((i_1+i_2)\,dt\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->,thick] (0,0) -- (1.3,0) node[midway,above] {\(i_0\)};
+        \draw[->,thick] (1.3,0) -- (2.2,0.65) node[midway,above] {\(i_1\)};
+        \draw[->,thick] (1.3,0) -- (2.2,-0.65) node[midway,below] {\(i_2\)};
+        \fill (1.3,0) circle (1.5pt);
+    \end{tikzpicture}
+\end{center}
+    Thus \(dQ_{\rm node}/dt=i_0-i_1-i_2\). Setting this derivative to
+    zero gives \(i_0=i_1+i_2\). The same balance applies to any number
+    of branches. In particular, steady current is the same through every
+    cross-section of an unbranched wire.
+\end{snippetproof}
+
+\begin{snippetdefinition}{em-current-density}{Current density}
+    The current density \(\vec J\) measures local charge transport.
+    Its component normal to a surface is the current per unit area,
+    \[
+        di=\vec J\cdot\hat n\,d\Sigma,\qquad
+        i=\int_\Sigma\vec J\cdot\hat n\,d\Sigma,\qquad
+        [J]=\mathrm{A/m^2}.
+    \]
+\end{snippetdefinition}
+
+\begin{snippet}{em-drift-figure-5775}
+    For a uniform current density parallel to the chosen normal, \(i=J\Sigma\), where \(\Sigma\) also denotes the section area. A narrower section carrying the same steady current has a larger mean normal current density.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick] (0,0) -- (4.2,0) -- (4.2,1.2) -- (0,1.2) -- cycle;
+        \draw[fill=yellow!25,draw=yellow!60!black] (3.25,0) -- (4.2,0) -- (4.2,1.2) -- (3.25,1.2) -- cycle;
+        \foreach \y in {0.25,0.6,0.95}{
+            \draw[->,red,thick] (0.4,\y) -- (1.2,\y);
+            \draw[->,red,thick] (1.6,\y) -- (2.4,\y);
+        }
+        \draw[->,green!60!black,thick] (3.7,0.6) -- (4.75,0.6) node[right] {\(\hat{n}\)};
+        \node[red] at (1.4,1.55) {\(\vec{J}\)};
+        \node at (3.7,-0.35) {\(\Sigma\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-drift}{Current density and drift velocity}
+    For a carrier population of number density \(n\), signed charge
+    \(q_c\) per carrier and drift velocity \(\vec v_d\),
+    \[
+        \vec J=nq_c\vec v_d.
+    \]
+    For electrons \(\vec J=-ne\vec v_d\). For several carrier species
+    the individual current densities add.
+\end{snippetproposition}
+
+\begin{snippet}{em-drift-figure-5804}
+    Imagine following the charge that crosses a small surface element during \(dt\). Its effective displacement is \(\vec v_d\,dt\). Only the projection along the normal contributes to the volume swept across the section.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick] (0,0) -- (4.1,0) -- (4.1,1.1) -- (0,1.1) -- cycle;
+        \draw[fill=pink!30,draw=pink!70!black] (2.55,0) -- (3.4,0) -- (4.1,1.1) -- (3.25,1.1) -- cycle;
+        \draw[fill=yellow!30,draw=yellow!60!black] (3.4,0) -- (4.1,1.1) -- (4.22,1.1) -- (3.52,0) -- cycle;
+        \draw[->,red,thick] (2.0,0.55) -- (3.0,0.55) node[midway,above] {\(\vec{v}_d\)};
+        \draw[->,green!60!black,thick] (3.75,0.55) -- (4.85,-0.15) node[right] {\(\hat{n}\)};
+        \draw (3.75,0.55) -- (4.9,0.55);
+        \draw (4.25,0.55) arc (0:-32.47:0.5);
+        \node at (4.52,0.33) {\(\theta\)};
+        \node at (3.75,-0.35) {\(\Sigma\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproof}{em-drift-proof}{em-drift}{Counting carriers in the swept volume}
+    Let \(\theta\) be the angle between the drift and \(\hat n\).
+    The signed thickness swept across \(d\Sigma\) is
+    \(v_d\cos\theta\,dt\). Multiplying by the area, the carrier density
+    and the charge per carrier gives
+    \[
+        dQ=nq_c v_d\cos\theta\,dt\,d\Sigma,\qquad
+        di=\frac{dQ}{dt}=nq_c\vec v_d\cdot\hat n\,d\Sigma.
+    \]
+    Comparing with the flux of \(\vec J\) for arbitrary normals proves
+    the vector relation. The dimensions agree,
+    \[
+        [nq_cv_d]=\mathrm{m^{-3}}\cdot\mathrm C\cdot\mathrm{m/s}
+        =\mathrm{A/m^2}.
+    \]
+\end{snippetproof}
+
+\section{Estimating the electron drift}
+
+\begin{snippetproposition}{em-carrier-density}{Carrier density from material data}
+    A material of mass density \(\rho_m\) and molar mass \(M\),
+    with \(z\) mobile electrons per atom, has conduction electron density
+    \[
+        n=\frac{zN_A\rho_m}{M}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-carrier-density-proof}{em-carrier-density}{Counting electrons per mole}
+    The molar volume is \(V_m=M/\rho_m\). One mole of atoms contains
+    \(N_A\) atoms and supplies \(zN_A\) mobile electrons, so the number
+    per unit volume is \(zN_A/V_m\).
+\end{snippetproof}
+
+\begin{snippetexample}{em-copper}{Conduction electrons in copper}
+    Approximate copper by one mobile electron per atom. With
+    \(M=63.54\times10^{-3}\,\mathrm{kg/mol}\) and
+    \(\rho_m=8.96\times10^3\,\mathrm{kg/m^3}\),
+    \[
+        n\simeq\frac{6.02\times10^{23}\cdot8.96\times10^3}
+                         {63.54\times10^{-3}}\,\mathrm{m^{-3}}
+        \simeq8.49\times10^{28}\,\mathrm{m^{-3}}.
+    \]
+\end{snippetexample}
+
+\begin{snippetexample}{em-copper-drift}{Drift speed in a copper wire}
+    For \(i=8\,\mathrm A\) uniformly distributed over
+    \(\Sigma=4\,\mathrm{mm^2}=4\times10^{-6}\,\mathrm{m^2}\),
+    \[
+        J=\frac{i}{\Sigma}=\frac{8}{4\times10^{-6}}\,\mathrm{A/m^2}
+        =2\times10^6\,\mathrm{A/m^2}.
+    \]
+    Using \(J=ne v_d\) for the magnitudes gives
+    \[
+        v_d\simeq\frac{2\times10^6}{8.49\times10^{28}\cdot1.60\times10^{-19}}
+        \,\mathrm{m/s}\simeq1.47\times10^{-4}\,\mathrm{m/s}.
+    \]
+    The electrons drift only about \(0.15\,\mathrm{mm}\) per second.
+    The enormous carrier density makes this slow drift sufficient for
+    a current of several amperes.
+\end{snippetexample}
+
+\section{Ohm's law}
+
+\begin{snippetdefinition}{em-local-ohm}{Microscopic Ohm's law}
+    In an isotropic ohmic material at fixed temperature, the local
+    current density is proportional to the electric field,
+    \[
+        \vec J=\sigma\vec E,\qquad \vec E=\rho\vec J,\qquad
+        \rho=\frac1\sigma.
+    \]
+    The conductivity \(\sigma\) measures the current density produced by
+    a given field. The resistivity \(\rho\) measures the field needed
+    to sustain a given current density.
+\end{snippetdefinition}
+
+\begin{snippet}{em-ohm-figure-5945}
+    A uniform wire of length \(h\) and section area \(\Sigma\) joins terminals with \(V_A>V_B\). The field and conventional current point from \(A\) to \(B\). The blue arrow shows electron drift in the opposite direction.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick] (0,0) -- (4,0) -- (4,1) -- (0,1) -- cycle;
+        \draw (0,0) arc (-90:90:0.25 and 0.5);
+        \draw (4,0.5) ellipse (0.25 and 0.5);
+        \draw[->,red,thick] (0.5,0.5) -- (1.5,0.5) node[midway,above] {\(\vec{E}\)};
+        \draw[->,blue,thick] (1.7,0.3) -- (0.8,0.3) node[midway,below] {\(\vec{v}_d\)};
+        \draw[<->] (0,-0.35) -- (4,-0.35) node[midway,below] {\(h\)};
+        \node at (4.45,0.5) {\(\Sigma\)};
+        \node[left] at (0,1.25) {\(V_A\)};
+        \node[right] at (4,1.25) {\(V_B\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-ohm}{Macroscopic Ohm's law}
+    A homogeneous ohmic wire of constant cross-section \(\Sigma\)
+    and length \(h\) has voltage drop and resistance
+    \[
+        V_A-V_B=Ri,\qquad R=\rho\frac{h}{\Sigma}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-ohm-proof}{em-ohm}{From local fields to terminal quantities}
+    For uniform axial current density, \(J=i/\Sigma\).
+    Integrating the field along the wire gives
+    \[
+        V_A-V_B=\int_A^B\vec E\cdot d\vec s
+        =Eh=\rho Jh=\frac{\rho h}{\Sigma}i.
+    \]
+    The coefficient of \(i\) is the resistance. Doubling the length
+    doubles the voltage needed to maintain the current. Doubling the
+    area halves the required current density and hence the voltage.
+\end{snippetproof}
+
+\begin{snippetnote}{em-resistance-units}{Resistance, resistivity and conductivity}
+    Resistance is measured in ohms, \(1\,\Omega=1\,\mathrm{V/A}\).
+    Since \(\rho=R\Sigma/h\), the material parameters have units
+    \[
+        [\rho]=\Omega\,\mathrm m,\qquad
+        [\sigma]=(\Omega\,\mathrm m)^{-1}=\mathrm{S/m},
+        \qquad 1\,\mathrm S=1\,\Omega^{-1}.
+    \]
+    The siemens measures conductance. Conductivity is conductance per
+    unit length in this dimensional relation.
+\end{snippetnote}
+
+\section{The Drude--Lorentz model}
+
+\begin{snippetproposition}{em-drude}{Conductivity from momentum relaxation}
+    In the classical Drude model, electrons of mass \(m\), charge \(-e\)
+    and number density \(n\) with momentum relaxation time \(\tau\)
+    have steady drift and conductivity
+    \[
+        \vec v_d=-\frac{e\tau}{m}\vec E,\qquad
+        \sigma=\frac{ne^2\tau}{m}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-drude-proof}{em-drude}{Acceleration between collisions}
+    Between collisions the field gives an electron acceleration
+    \(\vec a=-e\vec E/m\). Over a free flight of duration \(\Delta t\)
+    the velocity increment is \(-e\vec E\,\Delta t/m\).
+    Scattering randomizes the directed motion. In the simple model
+    a fraction \(dt/\tau\) of the directed momentum is lost in time \(dt\),
+    giving the mean equation
+    \[
+        m\frac{d\vec v_d}{dt}=-e\vec E-\frac{m\vec v_d}{\tau}.
+    \]
+    In steady state the two terms balance, so
+    \[
+        \vec J=-ne\vec v_d
+        =-ne\left(-\frac{e\tau}{m}\vec E\right)
+        =\frac{ne^2\tau}{m}\vec E.
+    \]
+    Comparison with microscopic Ohm's law gives the conductivity.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-metal-temperature}{Temperature dependence of resistance}
+    Near a reference temperature \(T_0\), a metal wire with negligible
+    dimensional change obeys the first-order approximation
+    \[
+        R(T)\simeq R(T_0)[1+\alpha(T-T_0)],\qquad
+        \alpha=\frac{\rho'(T_0)}{\rho(T_0)}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-metal-temperature-proof}{em-metal-temperature}{Linearizing the resistivity}
+    Writing \(\rho_0=\rho(T_0)\), expand to first order,
+    \[
+        \rho(T)\simeq\rho_0+\rho'(T_0)(T-T_0)
+        =\rho_0[1+\alpha(T-T_0)].
+    \]
+    Multiplying by the fixed ratio \(h/\Sigma\) gives the same relative
+    change in resistance. The coefficient \(\alpha\) has units \(\mathrm{K^{-1}}\).
+\end{snippetproof}
+
+\begin{snippet}{em-drude-figure-6131}
+    For many metals near room temperature, stronger lattice vibrations increase scattering. The relaxation time decreases, reducing \(\sigma=ne^2\tau/m\) and raising \(\rho\). The line has positive slope \(\alpha\rho_0\) at the reference point.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (0,0) -- (4.2,0) node[right] {\(T\)};
+        \draw[->] (0,0) -- (0,2.7) node[above] {\(\rho\)};
+        \draw[red,thick] (0.7,0.75) -- (3.5,2.15);
+        \draw[dashed] (1.5,0) -- (1.5,1.15);
+        \draw[dashed] (0,1.15) -- (1.5,1.15);
+        \node[below] at (1.5,0) {\(T_0\)};
+        \node[left] at (0,1.15) {\(\rho_0\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\section{Joule heating}
+
+\begin{snippetproposition}{em-joule}{Power dissipated by a resistor}
+    A resistor with voltage drop \(V\) in the direction of current \(i\)
+    dissipates power
+    \[
+        P=Vi=Ri^2=\frac{V^2}{R}.
+    \]
+    For constant current the heat released over \(\Delta t\) is
+    \(Ri^2\Delta t\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-joule-proof}{em-joule}{Energy transferred to the lattice}
+    Transporting charge \(dQ\) through a voltage drop \(V\) releases
+    energy \(V\,dQ\). The field accelerates the carriers between
+    scattering events. In steady motion their mean kinetic energy
+    remains constant and the supplied energy passes to the lattice.
+    Dividing by time gives
+    \[
+        P=\frac{dW}{dt}=V\frac{dQ}{dt}=Vi.
+    \]
+    Substituting \(V=Ri\) or \(i=V/R\) gives the other expressions.
+    The squared current shows that reversing the current leaves the
+    heating rate unchanged.
+\end{snippetproof}
+
+\end{document}

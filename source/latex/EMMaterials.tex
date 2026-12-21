@@ -1,0 +1,250 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-materials}
+\genpage
+
+\section{Magnetism in Matter}
+
+\begin{snippet}{em-material-response}
+    A current loop with moment \(\vec m=i\Sigma\hat n\) experiences
+    torque \(\vec m\times\vec B\). In matter the microscopic moments
+    arise from electronic orbital motion and spin. Their collective
+    response changes the field produced by the external currents.
+    Write \(\vec B=\vec B_0+\vec B'\), with \(\vec B_0\) the field
+    of those currents in vacuum and \(\vec B'\) the material contribution.
+    The diagrams show the simple case of collinear fields in a long sample.
+\end{snippet}
+
+\begin{snippetdefinition}{em-diamagnetism}{Diamagnetism}
+    A diamagnetic material develops a magnetization opposite to the
+    applied field. The field induces a change in the electronic motion
+    that opposes the applied field.
+\end{snippetdefinition}
+
+\begin{snippet}{em-magnetization-figure-8680}
+    The induced contribution points down while the applied field points up. In this geometry \(B=B_0-B'<B_0\), where \(B'\) denotes the magnitude of the opposing contribution.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->,blue,thick] (0,0) -- (0,2.2) node[above] {\(\vec{B}_0\)};
+    \draw[fill=yellow!25,draw=yellow!60!black] (-0.9,0.45) rectangle (0.9,1.75);
+    \foreach \x/\y in {-0.45/0.8,0.0/1.15,0.45/1.5}{
+        \draw[green!60!black,->] (\x,\y) circle (0.16);
+    }
+    \draw[->,green!60!black,thick] (1.25,1.6) -- (1.25,0.65) node[midway,right] {\(\vec{B}'\)};
+    \node at (0,-0.35) {diamagnetic};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetdefinition}{em-paramagnetism}{Paramagnetism}
+    A paramagnetic material has microscopic magnetic moments that tend
+    to align with an applied field. In zero field their orientations
+    are disordered and \(\langle\vec m\rangle=\vec0\). An applied field
+    biases the orientations while thermal agitation limits the alignment.
+\end{snippetdefinition}
+
+\begin{snippet}{em-magnetization-figure-8699}
+    The average moment now points upwards. The material reinforces the applied field, giving \(B=B_0+B'>B_0\) in this geometry. In a dielectric between plates at fixed free charge the polarization field instead opposes the original electric field.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->,blue,thick] (0,0) -- (0,2.2) node[above] {\(\vec{B}_0\)};
+    \draw[fill=yellow!25,draw=yellow!60!black] (-0.9,0.45) rectangle (0.9,1.75);
+    \foreach \x/\y in {-0.45/0.8,0.0/1.15,0.45/1.5}{
+        \draw[green!60!black] (\x,\y) circle (0.14);
+        \draw[->,green!60!black] (\x,\y-0.2) -- (\x,\y+0.25);
+    }
+    \draw[->,green!60!black,thick] (1.25,0.65) -- (1.25,1.6) node[midway,right] {\(\vec{B}'\)};
+    \node at (0,-0.35) {paramagnetic};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\section{Magnetization and bound current}
+
+\begin{snippetdefinition}{em-magnetization}{Magnetization}
+    Magnetization is magnetic dipole moment per unit volume,
+    \[
+        \vec M=\frac{d\vec m}{dV},\qquad
+        [M]=\frac{\mathrm{A\,m^2}}{\mathrm{m^3}}=\mathrm{A/m}.
+    \]
+    The volume element contains many microscopic moments so that
+    \(d\vec m\) represents their vector sum. Here \(\vec M\) denotes
+    magnetization, and \(\vec\tau\) denotes mechanical torque.
+\end{snippetdefinition}
+
+\begin{snippetproposition}{em-bound-current-cylinder}{Equivalent current of a magnetized cylinder}
+    A cylinder of height \(h\) uniformly magnetized along its axis
+    has an equivalent current \(i_m=Mh\) circulating around its lateral
+    surface. The surface current per unit axial length is \(M\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-bound-current-cylinder-proof}{em-bound-current-cylinder}{Adding the moments of thin slices}
+    Model the dipoles as small loops. Along the common edges of adjacent
+    loops the currents cancel in pairs. The uncancelled current runs
+    around the perimeter. A slice of area \(A\) and height \(dh\)
+    has magnetic moment
+    \[
+        dm=M A\,dh=A\,di_m.
+    \]
+    The first expression uses magnetization and the second uses the
+    moment of the equivalent loop. Thus \(di_m=M\,dh\). Integrating
+    over the cylinder gives \(i_m=\int_0^h M\,ds=Mh\).
+\end{snippetproof}
+
+\begin{snippet}{em-magnetic-h-figure-8848}
+    The microscopic loops contribute magnetic moments along the cylinder axis. The red arrow denotes the equivalent circulating current. Doubling the cylinder height doubles this total current at fixed magnetization.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw (0,0) ellipse (1.0 and 0.28);
+    \draw (0,2.0) ellipse (1.0 and 0.28);
+    \draw (-1.0,0) -- (-1.0,2.0);
+    \draw (1.0,0) -- (1.0,2.0);
+    \foreach \y in {0.3,0.65,1.0,1.35,1.7}{
+        \draw[->,green!60!black] (0,\y) circle (0.22);
+    }
+    \draw[->,blue,thick] (1.25,0.35) -- (1.25,1.75) node[midway,right] {\(\vec{M}\)};
+    \draw[->,red,thick] (0.85,0.15) arc (-60:230:0.35 and 0.12);
+    \node[red] at (1.55,0.15) {\(i_m\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-magnetization-current}{Surface and volume magnetization currents}
+    On a material boundary facing vacuum with outward normal \(\hat n\),
+    the bound surface current density is \(\vec K_m=\vec M\times\hat n\).
+    Inside a smoothly magnetized medium the bound volume current density
+    is \(\vec J_m=\nabla\times\vec M\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-magnetization-current-proof}{em-magnetization-current}{Currents linked by a contour}
+    The component of magnetization perpendicular to the boundary gives
+    microscopic loops parallel to it, with no exposed current along that
+    face. The tangential component contributes current per unit length
+    equal to its magnitude, as on the cylinder. The right-hand orientation
+    gives the direction \(\vec M\times\hat n\).
+
+    Consider an oriented surface \(S\) with boundary \(C\) in the bulk.
+    A microscopic loop crossing \(S\) twice contributes opposite currents.
+    Only loops linking the rim contribute to the net current. Along
+    \(d\vec s\) their signed contribution is the tangential moment density
+    times length, \(\vec M\cdot d\vec s\). Thus
+    \[
+        \int_S\vec J_m\cdot\hat n\,d\Sigma
+        =i_m(C)=\oint_C\vec M\cdot d\vec s
+        =\int_S(\nabla\times\vec M)\cdot\hat n\,d\Sigma.
+    \]
+    Equality on every small oriented patch gives the bulk equation.
+    Uniform magnetization therefore permits a surface current even when
+    the bulk current vanishes.
+\end{snippetproof}
+
+\section{Ampère's law in matter}
+
+\begin{snippetdefinition}{em-h-definition}{Magnetic field intensity}
+    To separate free currents from magnetization currents define
+    \[
+        \vec H=\frac{\vec B}{\mu_0}-\vec M,\qquad
+        \vec B=\mu_0(\vec H+\vec M).
+    \]
+    Both \(\vec H\) and \(\vec M\) are measured in amperes per metre.
+    The magnetic flux density \(\vec B\) is measured in teslas and
+    enters the Lorentz force.
+\end{snippetdefinition}
+
+\begin{snippettheorem}{em-magnetic-h}{Magnetostatic circulation in matter}
+    The circulation of \(\vec H\) counts only the linked free current,
+    \[
+        \oint_C\vec H\cdot d\vec s=i_f(C),\qquad
+        \nabla\times\vec H=\vec J_f
+    \]
+    in the integral and smooth local descriptions, respectively.
+\end{snippettheorem}
+
+\begin{snippetproof}{em-magnetic-h-proof}{em-magnetic-h}{Removing the bound contribution}
+    The magnetic flux density responds to both sources,
+    \[
+        \frac1{\mu_0}\oint_C\vec B\cdot d\vec s
+        =i_f(C)+i_m(C)=i_f(C)+\oint_C\vec M\cdot d\vec s.
+    \]
+    Move the last integral to the left. The combined integrand is
+    \(\vec H\). For \(C=\partial S\), Stokes' theorem then yields
+    \[
+        \int_S(\nabla\times\vec H)\cdot\hat n\,d\Sigma
+        =i_f(C)=\int_S\vec J_f\cdot\hat n\,d\Sigma.
+    \]
+    The equality for arbitrary oriented surfaces gives the local form.
+    When \(\vec M=\vec0\) the law reduces to the vacuum expression.
+\end{snippetproof}
+
+\begin{snippetexample}{em-free-bound-analogy}{Electric and magnetic material responses}
+    Uniform polarization leaves bound charge on the ends of a sample,
+    while uniform axial magnetization leaves circulating current on
+    its sides. The two corrections enter the macroscopic fields with
+    different signs because
+    \[
+        Q_b=-\oint_{\partial\Omega}\vec P\cdot\hat n\,d\Sigma,\qquad
+        i_m=\oint_C\vec M\cdot d\vec s.
+    \]
+    Hence \(\vec D=\epsilon_0\vec E+\vec P\) has flux \(Q_f\) and
+    \(\vec H=\vec B/\mu_0-\vec M\) has circulation \(i_f\).
+\end{snippetexample}
+
+\section{Linear materials}
+
+\begin{snippetdefinition}{em-permeability}{Susceptibility and relative permeability}
+    For a linear isotropic magnetic response,
+    \[
+        \vec M=\chi_m\vec H,\qquad
+        \mu_r=1+\chi_m,\qquad \mu=\mu_0\mu_r.
+    \]
+    Both susceptibility and relative permeability are dimensionless.
+    Diamagnets have \(\chi_m<0\) and \(\mu_r<1\). Paramagnets have
+    \(\chi_m>0\) and \(\mu_r>1\). In many weakly magnetic materials
+    \(\lvert\chi_m\rvert\ll1\), so \(\mu_r\) is close to unity.
+\end{snippetdefinition}
+
+\begin{snippetproposition}{em-material-laws}{Linear isotropic constitutive laws}
+    With electric and magnetic susceptibilities \(\chi_e,\chi_m\),
+    \[
+        \vec D=\epsilon\vec E,\qquad \vec B=\mu\vec H.
+    \]
+    The fields in an ideal long solenoid filled with a homogeneous
+    linear magnetic material satisfy \(H=ni\) and \(B=\mu ni\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-material-laws-proof}{em-material-laws}{Substituting the susceptibilities}
+    Insert \(\vec P=\epsilon_0\chi_e\vec E\) and \(\vec M=\chi_m\vec H\)
+    in the definitions,
+    \[
+        \begin{aligned}
+            \vec D&=\epsilon_0(1+\chi_e)\vec E
+                  =\epsilon_0\epsilon_r\vec E,\\
+            \vec B&=\mu_0(\vec H+\chi_m\vec H)
+                  =\mu_0(1+\chi_m)\vec H.
+        \end{aligned}
+    \]
+    The free winding current linked over length \(h\) is \(nhi\).
+    The rectangular circulation path gives \(Hh=nhi\), hence
+    \(B=\mu ni=\mu_r B_0\) with \(B_0=\mu_0ni\) at the same current.
+\end{snippetproof}
+
+\begin{snippettheorem}{em-static-media}{Static Maxwell equations in matter}
+    In the absence of time dependence the macroscopic field equations are
+    \[
+        \begin{aligned}
+            \nabla\cdot\vec D&=\rho_f,&
+            \nabla\times\vec E&=\vec0,\\
+            \nabla\cdot\vec B&=0,&
+            \nabla\times\vec H&=\vec J_f.
+        \end{aligned}
+    \]
+    The source terms contain free charge and free current. The material
+    response enters through the relations between the fields. When
+    \(\epsilon,\mu\) are constant scalars the two source equations become
+    \(\nabla\cdot\vec E=\rho_f/\epsilon\) and
+    \(\nabla\times\vec B=\mu\vec J_f\).
+\end{snippettheorem}
+
+\end{document}

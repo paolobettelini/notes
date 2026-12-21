@@ -1,0 +1,204 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-oscillations}
+\genpage
+
+\section{LC and RLC Oscillations}
+
+\begin{snippetdefinition}{em-lc-frequency-definition}{Natural angular frequency}
+    The natural angular frequency of an ideal circuit with inductance \(L>0\)
+    and capacitance \(C>0\) is \(\omega_0=1/\sqrt{LC}\).
+    Its period is \(T_0=2\pi\sqrt{LC}\).
+\end{snippetdefinition}
+
+\begin{snippetproposition}{em-lc}{Free electrical oscillations}
+    For an ideal LC circuit initially charged to \(Q_0\) with zero current,
+    \[Q=Q_0\cos(\omega_0t),\qquad I=-\dot Q=\omega_0Q_0\sin(\omega_0t),\qquad\omega_0=1/\sqrt{LC}.\]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-lc-proof}{em-lc}{Free electrical oscillations}
+    Let \(Q\) be the charge on the plate from which positive current leaves.
+    Then \(I=-\dot Q\). Kirchhoff's law gives
+    \[
+        L\dot I=Q/C,\qquad L\ddot I=-I/C.
+    \]
+    The general current is \(A\sin(\omega_0t)+B\cos(\omega_0t)\).
+    The condition \(I(0)=0\) sets \(B=0\). With \(V_0=Q_0/C\),
+    \[
+        V_C=L\dot I=LA\omega_0\cos(\omega_0t),\qquad
+        A=\frac{V_0}{L\omega_0}=\omega_0 Q_0.
+    \]
+    Thus \(V_C=V_0\cos(\omega_0t)\), and \(Q=CV_C\).
+\end{snippetproof}
+
+\begin{snippet}{em-lc-figure-10489}
+    Initially the right plate carries \(Q_0>0\).
+    The arrow points in the discharge direction. When the capacitor first
+    reaches zero voltage, the current is maximal and continues charging
+    the plates with the opposite polarity.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw (0,0) -- (0,2.0) -- (1.2,2.0);
+    \draw (1.2,1.65) -- (1.2,2.35);
+    \draw (1.45,1.65) -- (1.45,2.35);
+    \draw (1.45,2.0) -- (2.55,2.0);
+    \foreach \x in {2.55,2.85,3.15,3.45}{
+        \draw (\x,2.0) arc (180:0:0.15);
+    }
+    \draw (3.75,2.0) -- (4.5,2.0) -- (4.5,0) -- (0,0);
+    \node at (1.32,2.65) {\(C\)};
+    \node at (3.05,2.55) {\(L\)};
+    \draw[->,red,thick] (3.2,0) -- (2.4,0) node[midway,below] {\(i\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-lc-figure-10604}
+    Voltage and discharge current are plotted relative to their respective
+    peak values. The first current maximum follows the voltage maximum
+    by \(T_0/4\), a phase difference of \(\pi/2\).
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (6.2,0) node[right] {\(t\)};
+    \draw[->] (0,-1.7) -- (0,1.8);
+    \draw[blue,thick,domain=0:5.8,samples=180] plot (\x,{1.2*cos(120*\x)});
+    \draw[red,thick,domain=0:5.8,samples=180] plot (\x,{1.2*sin(120*\x)});
+    \node[blue] at (5.2,1.35) {\(V_C\)};
+    \node[red] at (5.2,-1.35) {\(i\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-lc-energy}{Exchange of field energy}
+    For an ideal LC circuit starting at voltage \(V_0\) with zero current,
+    the total energy is \(U_0=CV_0^2/2\), with
+    \[
+        U_E=U_0\cos^2(\omega_0t),\qquad U_B=U_0\sin^2(\omega_0t).
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-lc-energy-proof}{em-lc-energy}{Exchange of field energy}
+    Substitute the voltage into \(U_E=CV_C^2/2\). For the magnetic energy,
+    \[
+        U_B=\frac L2\left(\frac{V_0}{L\omega_0}\right)^2\sin^2(\omega_0t)
+        =\frac12 CV_0^2\sin^2(\omega_0t),
+    \]
+    since \(L\omega_0^2=1/C\). The sum is constant. At \(T_0/4\)
+    all the energy is magnetic. At \(T_0/2\) it is electric again,
+    with the voltage reversed. Each energy repeats after half a cycle.
+\end{snippetproof}
+
+\begin{snippet}{em-lc-energy-plot}
+    The dashed line is the sum of the electric and magnetic energies. The curves first intersect at \(t=T_0/8\), when each field stores half the initial energy.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (6.2,0) node[right] {\(t\)};
+    \draw[->] (0,0) -- (0,2.2) node[above] {\(U\)};
+    \draw[blue,thick,domain=0:5.8,samples=180] plot (\x,{1.6*(cos(120*\x))^2});
+    \draw[red,thick,domain=0:5.8,samples=180] plot (\x,{1.6*(sin(120*\x))^2});
+    \draw[dashed] (0,1.6) -- (5.8,1.6);
+    \node[blue] at (4.5,1.85) {\(U_e\)};
+    \node[red] at (4.5,0.35) {\(U_m\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\subsection{Series resistance}
+
+\begin{snippetproposition}{em-rlc}{Damped series oscillations}
+    For a series resistance \(R\), put \(\gamma=R/(2L)\) and \(\omega_0=1/\sqrt{LC}\). If \(\gamma<\omega_0\), set \(\omega=\sqrt{\omega_0^2-\gamma^2}\). With \(Q(0)=Q_0,I(0)=0\),
+    \[Q=Q_0e^{-\gamma t}\left(\cos\omega t+\frac\gamma\omega\sin\omega t\right),\qquad I=\frac{Q_0}{LC\omega}e^{-\gamma t}\sin\omega t.\]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-rlc-proof}{em-rlc}{Damped series oscillations}
+    The discharge convention gives \(I=-\dot Q\), so the loop equation
+    \(L\dot I+RI=Q/C\) yields
+    \[
+        L\ddot Q+R\dot Q+Q/C=0,\qquad
+        L\ddot I+R\dot I+I/C=0,
+    \]
+    the second equation following by differentiation. Both have roots
+    \(\lambda=-\gamma\pm\sqrt{\gamma^2-\omega_0^2}\).
+    For \(R<2\sqrt{L/C}\) these are \(-\gamma\pm i\omega\), so
+    \[
+        I=e^{-\gamma t}(A\cos\omega t+B\sin\omega t).
+    \]
+    Now \(I(0)=0\) sets \(A=0\), and the initial voltage gives
+    \(B\omega=\dot I(0)=Q_0/(LC)\). Recovering the charge from
+    \(Q=C(L\dot I+RI)\) gives
+    \[
+        Q=CLB e^{-\gamma t}(\omega\cos\omega t+\gamma\sin\omega t),
+    \]
+    as claimed.
+\end{snippetproof}
+
+\begin{snippet}{em-rlc-figure-10794}
+    Before switching, the charged capacitor stores \(Q_0^2/(2C)\).
+    Closing the switch places all three elements in series. Since \(I(0)=0\),
+    the resistor initially drops no voltage.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw (0,0) -- (0,2.2) -- (1.0,2.2);
+    \draw (1.0,1.8) -- (1.0,2.6);
+    \draw (1.25,1.8) -- (1.25,2.6);
+    \draw (1.25,2.2) -- (2.35,2.2);
+    \foreach \x in {2.35,2.65,2.95,3.25}{
+        \draw (\x,2.2) arc (180:0:0.15);
+    }
+    \draw (3.55,2.2) -- (4.7,2.2) -- (4.7,1.2);
+    \draw (4.7,1.2) -- (4.95,1.05) -- (4.45,0.8) -- (4.95,0.55) -- (4.45,0.3) -- (4.7,0.15) -- (4.7,0) -- (2.65,0);
+    \draw (0,0) -- (1.8,0);
+    \draw (1.8,0) -- (2.35,0.35);
+    \node at (1.12,2.9) {\(C\)};
+    \node at (2.8,2.75) {\(L\)};
+    \node at (5.2,0.75) {\(R\)};
+    \node at (1.7,-0.35) {switch};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-rlc-figure-10853}
+    The dashed envelopes are \(\pm I_*e^{-\gamma t}\), where
+    \(I_*=\omega_0^2Q_0/\omega\) for \(Q_0>0\).
+    Peaks of the same sign are separated by \(2\pi/\omega\) and shrink by
+    the factor \(e^{-2\pi\gamma/\omega}\) per cycle. For \(R=0\)
+    the current reduces to \(\omega_0Q_0\sin(\omega_0t)\).
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (6.2,0) node[right] {\(t\)};
+    \draw[->] (0,-1.8) -- (0,1.8) node[above] {\(i(t)\)};
+    \draw[dashed,green!60!black,domain=0:6,samples=100] plot (\x,{1.5*exp(-0.35*\x)});
+    \draw[dashed,green!60!black,domain=0:6,samples=100] plot (\x,{-1.5*exp(-0.35*\x)});
+    \draw[red,thick,domain=0:6,samples=250] plot (\x,{1.5*exp(-0.35*\x)*sin(170*\x)});
+    \node[green!50!black] at (4.7,1.0) {\(\propto e^{-\gamma t}\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-rlc-dissipation}{Energy loss in a series RLC circuit}
+    In a source-free series RLC circuit,
+    \[
+        \frac d{dt}\left(\frac{Q^2}{2C}+\frac{LI^2}{2}\right)=-RI^2.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-rlc-dissipation-proof}{em-rlc-dissipation}{Energy loss in a series RLC circuit}
+    Multiply \(L\dot I+RI=Q/C\) by \(I\).
+    Since \(I=-\dot Q\), the right side is \(-Q\dot Q/C\).
+    Moving this term to the left gives the energy derivative.
+    The heat released up to time \(t\) is therefore
+    \(\int_0^t RI(s)^2\,ds=U(0)-U(t)\).
+\end{snippetproof}
+
+\begin{snippet}{em-rlc-regimes}
+    At \(R=2\sqrt{L/C}\) the repeated root gives critical damping.
+    For the same initial charge and zero current,
+    \(I(t)=\omega_0^2 Q_0 t e^{-\gamma t}\), obtained by taking
+    \(\sin(\omega t)/\omega\to t\). Above this resistance the two
+    roots are real and negative. The current is a difference of decaying
+    exponentials and no longer alternates in sign.
+\end{snippet}
+
+\end{document}

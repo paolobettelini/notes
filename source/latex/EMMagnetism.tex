@@ -1,0 +1,245 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-magnetism}
+\genpage
+
+\section{Magnetic Fields and the Lorentz Force}
+
+\begin{snippetnote}{em-poles}{Magnetic poles}
+    Magnetostatics studies steady currents and permanent magnets.
+    A bar magnet has a north and a south pole. Like poles repel and
+    unlike poles attract. A compass needle turns to align with the local
+    magnetic field. Its north-seeking end points roughly towards geographic
+    north, where the Earth's field enters the planet in the dipole model.
+\end{snippetnote}
+
+\begin{snippetexample}{em-soft-iron}{Magnetizing soft iron}
+    Either pole of a magnet attracts a nearby piece of soft iron.
+    The iron becomes magnetized, with the opposite pole induced at
+    its nearer end. The stronger attraction at that end dominates.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[rounded corners=2pt,fill=gray!10] (0,0) rectangle (1.3,0.4);
+        \node at (0.25,0.2) {N};
+        \node at (1.05,0.2) {S};
+        \draw[fill=gray!25] (2.2,-0.1) rectangle (3.3,0.5);
+        \node at (2.75,0.75) {soft iron};
+        \draw[->,green!60!black,thick] (1.35,0.2) -- (2.15,0.2);
+    \end{tikzpicture}
+\end{center}
+    Soft iron loses much of its magnetization when the magnet is removed.
+    Iron filings placed around a magnet act as small dipoles, revealing
+    the local field direction through their alignment.
+\end{snippetexample}
+
+\begin{snippet}{em-split-magnet}
+    Cutting a magnet creates two smaller magnets. Each fragment has
+    both poles, including a new pole at the cut.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[rounded corners=2pt,fill=gray!10] (0,0) rectangle (2,0.45);
+        \node at (0.45,0.22) {N};
+        \node at (1.55,0.22) {S};
+        \draw[red,thick] (1,-0.15) -- (1,0.6);
+        \draw[->] (2.35,0.22) -- (3.0,0.22);
+        \draw[rounded corners=2pt,fill=gray!10] (3.3,0.35) rectangle (4.2,0.8);
+        \node at (3.55,0.57) {N};
+        \node at (3.95,0.57) {S};
+        \draw[rounded corners=2pt,fill=gray!10] (3.3,-0.35) rectangle (4.2,0.1);
+        \node at (3.55,-0.13) {N};
+        \node at (3.95,-0.13) {S};
+    \end{tikzpicture}
+\end{center}
+    A field line is tangent to \(\vec B\) and oriented along it.
+    For a bar magnet, lines run from north to south outside and return
+    through the magnet. Neither pole is an isolated source of magnetic flux.
+\end{snippet}
+
+\begin{snippettheorem}{em-gauss-magnetic}{Gauss's law for magnetism}
+    The net magnetic flux through any closed surface vanishes,
+    \[
+        \oint_{\partial\Omega}\vec B\cdot\hat n\,d\Sigma=0.
+    \]
+    In smooth regions the equivalent local equation is
+    \(\nabla\cdot\vec B=0\).
+\end{snippettheorem}
+
+\begin{snippetproof}{em-gauss-magnetic-proof}{em-gauss-magnetic}{Equivalence of the two forms}
+    The divergence theorem gives
+    \[
+        \int_\Omega\nabla\cdot\vec B\,dV
+        =\oint_{\partial\Omega}\vec B\cdot\hat n\,d\Sigma.
+    \]
+    If the flux law holds for every volume, continuity forces the
+    divergence to vanish at every point. Otherwise a small ball where
+    it keeps a strict sign would have nonzero flux. Conversely a vanishing
+    divergence makes the integral zero. A single open face can still
+    carry flux, balanced by the flux through the rest of the boundary.
+\end{snippetproof}
+
+\section{Magnetic effects of currents}
+
+\begin{snippet}{em-oersted}
+    Oersted observed that a compass near a wire deflects when current
+    flows and deflects the other way when the current reverses.
+    The needle follows the resultant of the terrestrial field and the
+    wire's field. Around a long straight wire the latter is tangent to
+    circles centred on the wire.
+\end{snippet}
+
+\begin{snippet}{em-poles-figure-6784}
+    Point the right thumb along conventional current. The curled fingers give the field direction. A dot represents an arrow tip approaching the observer and a cross represents its tail moving away. The field circulates counterclockwise on the left and clockwise on the right.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \node[red] at (0,0) {\(\odot\)};
+        \draw[blue,thick,->] (0.8,0) arc (0:300:0.8);
+        \node at (0,-1.25) {out of the page};
+        \node[red] at (3,0) {\(\otimes\)};
+        \draw[blue,thick,<-] (3.8,0) arc (0:300:0.8);
+        \node at (3,-1.25) {into the page};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-poles-figure-6805}
+    Ampère observed that two parallel wires carrying currents in the same direction attract. Each wire produces a field at the other wire, where the moving charges experience a magnetic force.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->,red,thick] (0,-1.0) -- (0,1.1) node[above] {\(i\)};
+        \draw[->,red,thick] (2,-1.0) -- (2,1.1) node[above] {\(i\)};
+        \draw[->,blue,thick] (0.25,0.2) -- (0.9,0.2) node[midway,above] {\(\vec{F}\)};
+        \draw[->,blue,thick] (1.75,0.2) -- (1.1,0.2) node[midway,above] {\(\vec{F}\)};
+        \node at (1,-1.4) {parallel currents: attraction};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-poles-figure-6815}
+    Reversing one current reverses both forces, so opposite currents repel. Reversing both currents preserves the interaction because the field and the current acted on both reverse.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->,red,thick] (0,-1.0) -- (0,1.1) node[above] {\(i\)};
+        \draw[->,red,thick] (2,1.1) -- (2,-1.0) node[below] {\(i\)};
+        \draw[->,blue,thick] (0.8,0.2) -- (0.15,0.2) node[midway,above] {\(\vec{F}\)};
+        \draw[->,blue,thick] (1.2,0.2) -- (1.85,0.2) node[midway,above] {\(\vec{F}\)};
+        \node at (1,-1.4) {antiparallel currents: repulsion};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\section{Force on a moving charge}
+
+\begin{snippetdefinition}{em-lorentz}{Lorentz force}
+    A particle of charge \(q\) and velocity \(\vec v\) experiences
+    \[
+        \vec F=q(\vec E+\vec v\times\vec B),\qquad
+        \|\vec F_B\|=\lvert q\rvert vB\sin\theta,
+    \]
+    where \(\theta\) is the angle between velocity and magnetic field.
+    For positive charge the right-hand rule gives the direction of
+    \(\vec v\times\vec B\). Negative charge reverses this direction.
+    A stationary charge or a charge moving along the field experiences
+    no magnetic force.
+\end{snippetdefinition}
+
+\begin{snippetnote}{em-tesla}{Tesla and gauss}
+    With perpendicular motion, \(B=F_B/(\lvert q\rvert v)\). Thus
+    \[
+        1\,\mathrm T=\frac{\mathrm{N\,s}}{\mathrm{C\,m}}
+        =\frac{\mathrm N}{\mathrm{A\,m}},\qquad
+        1\,\mathrm G=10^{-4}\,\mathrm T.
+    \]
+    A representative terrestrial field of \(0.4\,\mathrm G\)
+    corresponds to \(4\times10^{-5}\,\mathrm T\).
+\end{snippetnote}
+
+\begin{snippetproposition}{em-magnetic-work}{The magnetic force does no work}
+    The instantaneous power delivered by the Lorentz force is
+    \(dK/dt=q\vec E\cdot\vec v\). In a purely magnetic field the
+    particle's kinetic energy and speed remain constant.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-magnetic-work-proof}{em-magnetic-work}{Work along the trajectory}
+    In time \(dt\) the particle moves by \(d\vec s=\vec v\,dt\).
+    The magnetic contribution is
+    \[
+        dW_B=q(\vec v\times\vec B)\cdot\vec v\,dt=0
+    \]
+    by perpendicularity. The work-energy theorem leaves only the
+    electric term. A perpendicular acceleration can still turn the velocity.
+\end{snippetproof}
+
+\section{Motion in a uniform magnetic field}
+
+\begin{snippet}{em-lorentz-figure-6902}
+    For a positive charge moving upwards at the rightmost point of the circle, a field into the page gives a leftward force. It points towards the centre, while the velocity remains tangent to the path.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (0,0) circle (1.2);
+        \fill[red] (1.2,0) circle (1.5pt) node[right] {\(q\)};
+        \draw[->,green!60!black,thick] (1.2,0) -- (1.2,0.75) node[right] {\(\vec{v}\)};
+        \draw[->,red,thick] (1.2,0) -- (0.45,0) node[midway,below] {\(\vec{F}_L\)};
+        \node at (0,-1.55) {uniform circular motion};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-cyclotron}{Circular motion and period}
+    For nonrelativistic motion perpendicular to a uniform magnetic
+    field of magnitude \(B>0\), with no other forces and \(q\ne0\),
+    \[
+        R=\frac{mv}{\lvert q\rvert B},\qquad
+        \omega=\frac{\lvert q\rvert B}{m},\qquad
+        T=\frac{2\pi m}{\lvert q\rvert B}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-cyclotron-proof}{em-cyclotron}{Centripetal acceleration}
+    The velocity stays in the plane perpendicular to the field.
+    Its magnitude is constant, and the force maintains a constant
+    magnitude perpendicular to it. For \(v>0\) the curvature is constant,
+    \[
+        \lvert q\rvert vB=m\frac{v^2}{R}
+        \quad\Longrightarrow\quad R=\frac{mv}{\lvert q\rvert B}.
+    \]
+    Hence \(\omega=v/R\) and \(T=2\pi R/v\). A faster particle travels
+    a proportionally longer circumference in the same time. Changing
+    the sign of the charge reverses the rotation.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-helix}{Helical motion}
+    Let \(\alpha\) be the angle between the initial velocity and a
+    constant magnetic field. Write \(v_\parallel=v\cos\alpha\) and
+    \(v_\perp=v\sin\alpha\). With both components nonzero the trajectory
+    is a helix with radius and signed axial advance per turn
+    \[
+        R=\frac{mv_\perp}{\lvert q\rvert B},\qquad
+        p=\frac{2\pi m v_\parallel}{\lvert q\rvert B}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-helix-proof}{em-helix}{Independent axial and transverse motions}
+    With \(\hat b=\vec B/B\), decompose
+    \(\vec v=v_\parallel\hat b+\vec v_\perp\).
+    Since \(\hat b\times\vec B=\vec0\), only \(\vec v_\perp\)
+    contributes to the force. The parallel velocity stays constant
+    while the transverse velocity rotates with period \(T=2\pi m/(\lvert q\rvert B)\).
+    The circular formula gives the radius, and \(p=v_\parallel T\).
+\end{snippetproof}
+
+\begin{snippet}{em-helix-figure-7576}
+    This side view projects the helix onto a plane containing the field axis. One full oscillation corresponds to one revolution. If \(v_\parallel=0\) the path is a circle. If \(v_\perp=0\) the charge travels straight along the field axis.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->,blue] (-0.5,0) -- (5.5,0) node[right] {\(\vec{B}\)};
+        \draw[red,thick,->,domain=0:720,samples=160,variable=\t]
+        plot ({\t/140},{0.35*sin(\t)});
+        \draw[<->] (0.643,-0.65) -- (3.214,-0.65) node[midway,below] {\(p\)};
+        \draw[<->] (0.6,0) -- (0.6,0.35) node[midway,left] {\(R\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\end{document}

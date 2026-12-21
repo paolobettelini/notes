@@ -1,0 +1,422 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-conductors}
+\genpage
+
+\section{Conductors in Equilibrium}
+
+\begin{snippet}{em-metal-figure-3792}
+    On an isolated metal sphere in otherwise empty space, mobile charges redistribute until the excess is uniform on the surface. An insulator can retain charge where it was deposited, including in its volume. The crucial difference is whether carriers can move across the body.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=gray!20,draw=black] (0,0) circle (0.9);
+        \foreach \a in {20,70,120,170,220,270,320}{
+            \node at ({0.92*cos(\a)},{0.92*sin(\a)}) {\scriptsize \(+\)};
+        }
+        \node at (0,-1.25) {metal sphere};
+        \draw[fill=gray!20,draw=black] (3,0) circle (0.9);
+        \foreach \x/\y in {2.75/0.2,3.15/0.4,3.0/-0.25,3.35/-0.05}{
+            \node at (\x,\y) {\scriptsize \(+\)};
+        }
+        \node at (3,-1.25) {insulating sphere};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-metal}{Electric field in a conductor at equilibrium}
+    In electrostatic equilibrium the macroscopic electric field vanishes
+    throughout the interior of the conducting material.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-metal-proof}{em-metal}{Redistribution of mobile carriers}
+    A nonzero interior field would exert a force \(q\vec E\) on a mobile
+    carrier. In an ordinary metal this would drive a current. The resulting
+    redistribution creates an additional field until the total field in
+    the metal vanishes. Equilibrium excludes net drift, even though the
+    carriers continue their microscopic motion.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-metal-bulk}{Excess charge and common potential}
+    In electrostatic equilibrium there is no net charge density in the
+    bulk of a conductor. Excess charge resides on its boundary, and
+    every connected conductor has a single potential.
+\end{snippetproposition}
+
+\begin{snippet}{em-metal-figure-3848}
+    Choose the blue Gaussian surface entirely within the metal, enclosing only metal. It can be made arbitrarily small around any interior point. This freedom is essential to deduce a local statement about charge density.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=gray!20,draw=black] plot[smooth cycle] coordinates {(-1.4,-0.5) (-1.1,0.8) (0.1,1.1) (1.2,0.55) (1.1,-0.8) (-0.3,-1.1)};
+        \foreach \x/\y in {-1.05/0.45,-0.45/0.95,0.45/0.9,1.05/0.2,0.7/-0.75,-0.45/-0.95,-1.15/-0.2}{
+            \node at (\x,\y) {\scriptsize \(+\)};
+        }
+        \draw[blue,thick] (0,0) ellipse (0.55 and 0.35);
+        \node[blue] at (0.15,0.5) {\(\Sigma\)};
+        \node at (0,0) {\(E=0\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproof}{em-metal-bulk-proof}{em-metal-bulk}{Charge and work inside the metal}
+    For every such volume \(\Omega\),
+    \[
+        \int_\Omega\rho\,dV
+        =\epsilon_0\oint_{\partial\Omega}\vec E\cdot\hat n\,d\Sigma=0.
+    \]
+    Thus \(\rho=0\) in the bulk. Positive lattice charge and negative
+    carrier charge balance locally. This argument leaves open the
+    possibility of a surface charge.
+    Now join \(P_1\) to \(P_2\) by a path in the same piece of metal.
+    Along this path
+    \[
+        V(P_2)-V(P_1)=-\int_{P_1}^{P_2}\vec E\cdot d\vec s=0.
+    \]
+    Continuity of potential extends the common value to the surface.
+\end{snippetproof}
+
+\section{Field at the surface}
+
+\begin{snippettheorem}{em-coulomb-boundary}{Coulomb's theorem for conductors}
+    At a smooth point on a conductor in electrostatic equilibrium,
+    let \(\hat n\) point from the metal into the adjacent vacuum.
+    For local surface density \(\sigma\), the limiting exterior field is
+    \[
+        \vec E_{\rm out}=\frac{\sigma}{\epsilon_0}\hat n.
+    \]
+    Its magnitude is \(\lvert\sigma\rvert/\epsilon_0\).
+\end{snippettheorem}
+
+\begin{snippet}{em-metal-figure-3901}
+    A thin Gaussian cylinder straddles the boundary. Its lower cap lies in the metal and its upper cap in vacuum. The cylinder is small enough that the surface is nearly plane across its cross-section.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick] (-2.0,0) .. controls (-0.9,0.35) and (0.9,0.35) .. (2.0,0);
+        \fill[gray!20] (-2.0,-0.08) .. controls (-0.9,0.27) and (0.9,0.27) .. (2.0,-0.08) -- (2.0,-0.9) -- (-2.0,-0.9) -- cycle;
+        \draw (0.05,0.15) ellipse (0.25 and 0.08);
+        \draw (-0.2,-0.15) -- (-0.2,0.15);
+        \draw (0.3,-0.15) -- (0.3,0.15);
+        \draw (0.05,-0.15) ellipse (0.25 and 0.08);
+        \draw[->,red,thick] (0.05,0.2) -- (0.05,0.95) node[above] {\(\vec{E}\)};
+        \node at (1.45,-0.45) {conductor};
+        \node at (0.65,0.35) {\(S\)};
+        \node at (-0.75,-0.45) {\(E=0\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproof}{em-coulomb-boundary-proof}{em-coulomb-boundary}{Tangential and normal components}
+    The potential is constant along the surface. For each unit tangent
+    \(\hat t\) the tangential derivative gives
+    \(\vec E_{\rm out}\cdot\hat t=-dV/ds=0\).
+    A tangential field would drive carriers along the surface.
+
+    To find the remaining component, split the flux into three pieces,
+    \[
+        \Phi_E=\Phi_{\rm top}+\Phi_{\rm bottom}+\Phi_{\rm side}.
+    \]
+    The lower cap contributes zero. As the height shrinks relative to
+    the cylinder radius, the lateral area becomes negligible compared
+    with the cap area \(A\). For bounded fields its flux divided by \(A\)
+    tends to zero. Shrinking the patch about the chosen point gives
+    \[
+        \lim\frac{\Phi_E}{A}=\vec E_{\rm out}\cdot\hat n,\qquad
+        \lim\frac{Q_{\rm enc}}{A}=\sigma.
+    \]
+    Gauss's law gives the normal component, including its sign.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-normal-jump}{Jump across a charged surface}
+    For a surface charge in vacuum, with a fixed normal \(\hat n\)
+    directed from side 1 to side 2,
+    \[
+        (\vec E_2-\vec E_1)\cdot\hat n=\frac{\sigma}{\epsilon_0}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-normal-jump-proof}{em-normal-jump}{Why the two cap fluxes subtract}
+    The outward cap normals of a thin cylinder are \(\hat n\) and
+    \(-\hat n\). Dividing the flux law by the cap area and taking
+    the thin-cylinder limit gives
+    \(\vec E_2\cdot\hat n+\vec E_1\cdot(-\hat n)=\sigma/\epsilon_0\).
+    If side 1 is metal in equilibrium, its field vanishes.
+\end{snippetproof}
+
+\begin{snippetexample}{em-sheet-metal}{A free sheet and a conducting surface}
+    For an isolated infinite sheet, reflection symmetry gives
+    \(E_{2,n}=-E_{1,n}\), so the jump is shared equally,
+    \[
+        \frac{\sigma}{2\epsilon_0}
+        -\left(-\frac{\sigma}{2\epsilon_0}\right)=\frac{\sigma}{\epsilon_0}.
+    \]
+    At a conducting surface the interior value is zero and the exterior
+    value alone accounts for the jump. This explains the factor of two
+    for the same local surface density.
+\end{snippetexample}
+
+\begin{snippetexample}{em-metal-sphere}{An isolated conducting sphere}
+    A sphere of radius \(R\) carrying charge \(q\) in the absence of
+    external fields has \(\sigma=q/(4\pi R^2)\) by symmetry. Its exterior
+    field is radial and \(E_r=q/(4\pi\epsilon_0r^2)\). At the surface,
+    \[
+        E_r(R^+)-E_r(R^-)=\frac{q}{4\pi\epsilon_0R^2}-0
+        =\frac{\sigma}{\epsilon_0}.
+    \]
+    The field is identical to that of a uniform thin shell.
+\end{snippetexample}
+
+\section{Induction in an applied field}
+
+\begin{snippetproposition}{em-induced-slab}{Opposite charges on a neutral slab}
+    A neutral infinite metal slab in a uniform field normal to its faces
+    develops opposite surface densities of magnitude
+    \(\sigma_i=\epsilon_0 E_{\rm ext}\).
+\end{snippetproposition}
+
+\begin{snippet}{em-connected-figure-4050}
+    The applied field points right. Electrons move left, leaving positive charge on the right face. The green arrow shows the field produced by these separated charges inside the slab.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick] (-1.8,0) -- (2.6,0);
+        \foreach \y in {-0.75,-0.25,0.25,0.75}{
+            \draw[->,blue,thick] (-1.7,\y) -- (2.5,\y);
+        }
+        \draw[fill=yellow!25,draw=yellow!60!black] (-0.9,-1) rectangle (0.9,1);
+        \foreach \y in {-0.7,-0.35,0,0.35,0.7}{
+            \node[blue] at (-0.78,\y) {\(-\)};
+            \node[red] at (0.78,\y) {\(+\)};
+        }
+        \draw[->,green!60!black,thick] (0.55,0) -- (-0.55,0) node[midway,above] {\(\vec{E}_i\)};
+        \node[blue] at (1.9,1.05) {\(\vec{E}_{\mathrm{ext}}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproof}{em-induced-slab-proof}{em-induced-slab}{Cancellation of the applied field}
+    Neutrality and planar symmetry give densities \(-\sigma_i\) on the
+    left and \(+\sigma_i\) on the right. Between the faces both induced
+    fields point left. Each has magnitude \(\sigma_i/(2\epsilon_0)\).
+    Taking rightwards as positive gives
+    \[
+        0=E_{\rm tot}=E_{\rm ext}-\frac{\sigma_i}{2\epsilon_0}
+            -\frac{\sigma_i}{2\epsilon_0}.
+    \]
+    Hence \(\sigma_i=\epsilon_0E_{\rm ext}\). Outside the slab the two
+    induced contributions cancel in this ideal geometry.
+\end{snippetproof}
+
+\begin{snippet}{em-connected-figure-4086}
+    On a neutral sphere the applied field selects a preferred axis. The surface charge is no longer uniform. The blue arrows represent the applied field alone. The total field vanishes inside, and just outside it is normal to the curved surface. The induced positive and negative charges sum to zero.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \foreach \y in {-1.1,-0.55,0,0.55,1.1}{
+            \draw[->,blue,thick] (-2.0,\y) -- (2.0,\y);
+        }
+        \draw[fill=yellow!20,draw=yellow!60!black] (0,0) circle (0.8);
+        \foreach \a in {115,145,180,215,245}{
+            \node[blue] at ({0.82*cos(\a)},{0.82*sin(\a)}) {\scriptsize \(-\)};
+        }
+        \foreach \a in {-65,-35,0,35,65}{
+            \node[red] at ({0.82*cos(\a)},{0.82*sin(\a)}) {\scriptsize \(+\)};
+        }
+        \node at (0,0) {\(E=0\)};
+        \node[blue] at (1.4,1.35) {\(\vec{E}_{\mathrm{ext}}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\section{Connected conductors}
+
+\begin{snippet}{em-common-voltage}
+    A conducting wire provides a path for carriers between bodies.
+    If their potentials differed, the field along the wire would drive
+    a current. Once equilibrium is reached, any two points can be joined
+    through metal with zero potential drop. Thus \(V_1=V_2=V_3\), even
+    when \(q_1,q_2,q_3\) differ.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=gray!10] (-1.8,0.2) circle (0.45) node {\(q_1\)};
+        \draw[fill=gray!10] (0.0,-0.5) circle (0.55) node {\(q_2\)};
+        \draw[fill=gray!10] (1.8,0.25) circle (0.55) node {\(q_3\)};
+        \draw[thick] (-1.35,0.2) -- (-0.55,-0.5);
+        \draw[thick] (0.55,-0.5) -- (1.25,0.25);
+        \node at (0,-1.35) {One conductor at potential \(V\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-connected}{Charge sharing between distant spheres}
+    Two conducting spheres of radii \(R_1,R_2\) are connected by a thin
+    wire. Suppose the separation is much larger than either radius and
+    the wire carries negligible charge. For total charge \(q\),
+    \[
+        q_1\simeq\frac{R_1}{R_1+R_2}q,\qquad
+        q_2\simeq\frac{R_2}{R_1+R_2}q.
+    \]
+    For \(q\ne0\) the surface density and field magnitude ratios satisfy
+    \(\sigma_1/\sigma_2\simeq E_1/E_2\simeq R_2/R_1\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-connected-proof}{em-connected}{Equal potentials and unequal densities}
+    Neglect the contribution of the distant sphere to each potential.
+    The common potential then gives
+    \[
+        V_1=V_2,\qquad
+        \frac{q_1}{4\pi\epsilon_0R_1}\simeq
+        \frac{q_2}{4\pi\epsilon_0R_2}.
+    \]
+    Combining \(q_1R_2\simeq q_2R_1\) with \(q_1+q_2\simeq q\)
+    gives the two charges. For approximately uniform densities,
+    \[
+        \frac{\sigma_1}{\sigma_2}
+        \simeq\frac{q_1}{q_2}\frac{R_2^2}{R_1^2}
+        \simeq\frac{R_1}{R_2}\frac{R_2^2}{R_1^2}
+        =\frac{R_2}{R_1}.
+    \]
+    Apply \(E_i=\lvert\sigma_i\rvert/\epsilon_0\) at each surface.
+\end{snippetproof}
+
+\begin{snippetexample}{em-sharp-tips}{Field enhancement near a tip}
+    If \(R_1=2R_2\), sphere 1 carries about twice the charge spread
+    over four times the area. The smaller sphere therefore has roughly
+    twice the surface field.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=gray!10] (-1.6,0) circle (0.9);
+        \draw[fill=gray!10] (1.55,0) circle (0.45);
+        \draw[thick] (-0.7,0) -- (1.1,0);
+        \node at (-1.6,1.15) {\(R_1\)};
+        \node at (1.55,0.7) {\(R_2\)};
+        \foreach \a in {30,60,120,150}{
+            \draw[->,red] ({-1.6+0.98*cos(\a)},{0.98*sin(\a)}) -- ({-1.6+1.3*cos(\a)},{1.3*sin(\a)});
+        }
+        \foreach \a in {-60,-20,20,60,120,160,200,240}{
+            \draw[->,red] ({1.55+0.52*cos(\a)},{0.52*sin(\a)}) -- ({1.55+0.95*cos(\a)},{0.95*sin(\a)});
+        }
+        \node at (0,-1.15) {Stronger field on the smaller sphere};
+    \end{tikzpicture}
+\end{center}
+    This illustrates why fields can be intense near sharp conducting
+    tips. For a general body the full geometry determines the density.
+\end{snippetexample}
+
+\section{Hollow conductors}
+
+\begin{snippettheorem}{em-shield}{Electrostatic shielding}
+    A closed, empty cavity in a conductor at electrostatic equilibrium
+    has constant potential and zero field. Its inner wall carries no
+    surface charge, even in the presence of external charges.
+\end{snippettheorem}
+
+\begin{snippet}{em-shield-figure-4228}
+    The blue Gaussian surface lies entirely in the metal and surrounds the cavity. Since its flux vanishes, the total charge on the inner wall is zero. Gauss's law alone still allows patches of opposite signs with zero sum.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=gray!30,draw=black] plot[smooth cycle] coordinates {(-1.7,-0.5) (-1.2,1.1) (0.4,1.35) (1.65,0.55) (1.35,-1.0) (-0.4,-1.3)};
+        \draw[fill=white,draw=black] (0,0) ellipse (0.65 and 0.42);
+        \draw[blue,thick] (0,0) ellipse (0.95 and 0.65);
+        \node[blue] at (0.95,0.75) {\(\Sigma\)};
+        \node at (0,0) {cavity};
+        \node at (0,-1.75) {in the metal \(E=0\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproof}{em-shield-proof}{em-shield}{Excluding charge separation on the inner wall}
+    Join any two wall points through the cavity and return through the
+    metal. The return path contributes zero work. Zero circulation thus
+    makes the potential difference between the wall points zero. Write
+    this common boundary value as \(V_0\).
+
+    To determine the field throughout the empty cavity \(\Omega\), set
+    \(u=V-V_0\). Then \(u=0\) on the wall and \(\nabla^2u=0\) inside.
+    The product rule gives
+    \[
+        \nabla\cdot(u\nabla u)=\|\nabla u\|^2+u\nabla^2u
+        =\|\nabla u\|^2.
+    \]
+    Apply the divergence theorem,
+    \[
+        \int_\Omega\|\nabla u\|^2\,dV
+        =\oint_{\partial\Omega}u\nabla u\cdot\hat n\,d\Sigma=0.
+    \]
+    The continuous nonnegative integrand must vanish everywhere.
+    Hence \(\vec E=-\nabla u=\vec 0\) in the cavity. With zero field
+    on both sides, the normal jump gives \(\sigma_{\rm inner}=0\)
+    pointwise on the smooth wall.
+\end{snippetproof}
+
+\begin{snippet}{em-shield-figure-4257}
+    An external field redistributes charge on the outer surface. The common potential of an isolated conductor may change, but the potential inside its empty cavity remains spatially constant. A charge placed inside would change the boundary-value problem.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \foreach \y in {-1.0,-0.5,0,0.5,1.0}{
+            \draw[->,blue,thick] (-2.4,\y) -- (-1.4,\y);
+            \draw[->,blue,thick] (1.4,\y) -- (2.4,\y);
+        }
+        \draw[fill=gray!30,draw=black] plot[smooth cycle] coordinates {(-1.2,-0.8) (-1.35,0.75) (-0.2,1.25) (1.2,0.65) (1.05,-0.9) (-0.25,-1.2)};
+        \draw[fill=white,draw=black] (0,0) ellipse (0.5 and 0.32);
+        \foreach \x/\y in {-0.95/0.6,-1.05/0.1,-0.75/-0.55}{
+            \node[blue] at (\x,\y) {\(-\)};
+        }
+        \foreach \x/\y in {0.9/0.45,0.95/-0.1,0.65/-0.7}{
+            \node[red] at (\x,\y) {\(+\)};
+        }
+        \node at (0,0) {\(E=0\)};
+        \node at (0,-1.55) {electrostatic shield};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-cavity-charge}{A charged body inside a conducting cavity}
+    Place a body \(C_1\) of charge \(q_1\) in the cavity of an isolated
+    conductor \(C_2\) of total charge \(Q\), without contact. For a single
+    cavity the induced totals are
+    \[
+        Q_{\rm inner}=-q_1,\qquad Q_{\rm outer}=Q+q_1.
+    \]
+\end{snippetproposition}
+
+\begin{snippet}{em-shield-figure-4287}
+    Here \(C_2\) is initially neutral and \(q_1>0\). Negative charge appears on the inner wall and an equal positive charge appears on the outer surface. The arrows in the cavity show why the empty-cavity conclusion no longer applies.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=gray!30,draw=black] plot[smooth cycle] coordinates {(-1.8,-0.7) (-1.5,1.0) (-0.1,1.35) (1.7,0.65) (1.4,-1.15) (-0.4,-1.3)};
+        \draw[fill=white,draw=black] (0,0) ellipse (0.9 and 0.55);
+        \draw[fill=yellow!25,draw=yellow!60!black] (0,0) circle (0.28);
+        \node at (0,0) {\(+q_1\)};
+        \foreach \a in {0,40,...,320}{
+            \draw[->,red] ({0.38*cos(\a)},{0.38*sin(\a)}) -- ({0.78*cos(\a)},{0.5*sin(\a)});
+        }
+        \foreach \a in {20,70,120,170,220,270,320}{
+            \node[blue] at ({0.95*cos(\a)},{0.58*sin(\a)}) {\scriptsize \(-\)};
+        }
+        \foreach \a in {20,70,120,170,220,270,320}{
+            \node[red] at ({1.65*cos(\a)},{1.08*sin(\a)}) {\scriptsize \(+\)};
+        }
+        \node at (0,-1.75) {\(C_2\) remains neutral overall};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproof}{em-cavity-charge-proof}{em-cavity-charge}{Two Gaussian surfaces}
+    First surround the cavity by a surface entirely in the metal.
+    Its flux vanishes, but it now encloses both \(C_1\) and the inner wall,
+    \[
+        0=\frac{q_1+Q_{\rm inner}}{\epsilon_0}.
+    \]
+    Conservation on the isolated conductor gives
+    \(Q_{\rm outer}=Q-Q_{\rm inner}=Q+q_1\).
+    Next surround the entire system by a surface enclosing no other charge.
+    Its flux is
+    \[
+        \Phi_E=\frac{q_1+Q_{\rm inner}+Q_{\rm outer}}{\epsilon_0}
+        =\frac{Q+q_1}{\epsilon_0}.
+    \]
+    For \(Q=0\) this reduces to \(q_1/\epsilon_0\).
+    Moving the body off centre can change the local induced density
+    while leaving these totals unchanged.
+\end{snippetproof}
+
+\end{document}

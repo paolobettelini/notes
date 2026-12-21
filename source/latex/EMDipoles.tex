@@ -1,0 +1,204 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-dipoles}
+\genpage
+
+\section{Electric Dipoles}
+
+\begin{snippetdefinition}{em-dipole}{Electric dipole moment}
+    An electric dipole consists of two point charges \(-q,+q\), with
+    \(q>0\), separated by a vector \(\vec a=\vec r_+-\vec r_-\).
+    Its electric dipole moment is
+    \[
+        \vec p=q\vec a,\qquad p=qa,\qquad [p]=\mathrm{C\,m}.
+    \]
+    The moment points from the negative charge to the positive charge.
+\end{snippetdefinition}
+
+\begin{snippet}{em-dipole-figure-2668}
+    Place the origin at the midpoint. Let \(r_1\) and \(r_2\) be the distances from \(P\) to \(+q\) and \(-q\), respectively. The dashed segment has length \(r\) and makes an angle \(\theta\) with \(\vec p\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \coordinate (O) at (0,0);
+        \coordinate (M) at (0,-0.65);
+        \coordinate (P) at (3.2,1.4);
+        \fill[red] (0,0.65) circle (1.7pt) node[left] {\(+q\)};
+        \fill[blue] (0,-0.65) circle (1.7pt) node[left] {\(-q\)};
+        \draw[->,green!60!black,thick] (0,-0.65) -- (0,0.65) node[midway,left] {\(\vec{p}\)};
+        \draw[thick] (0,0.65) -- (P) node[midway,above] {\(r_1\)};
+        \draw[thick] (0,-0.65) -- (P) node[midway,below] {\(r_2\)};
+        \draw[dashed] (O) -- (P) node[midway,below] {\(r\)};
+        \draw (0,0.45) arc (90:24:0.45);
+        \node at (0.45,0.4) {\(\theta\)};
+        \fill (P) circle (1.5pt) node[right] {\(P\)};
+        \draw[<->] (-0.95,-0.65) -- (-0.95,0.65) node[midway,left] {\(a\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-dipole-potential}{Exact and far-field potentials}
+    Taking zero potential at infinity and \(k=1/(4\pi\epsilon_0)\),
+    the potential of the pair and its leading term for \(r\gg a\) are
+    \[
+        V(P)=kq\left(\frac1{r_1}-\frac1{r_2}\right),\qquad
+        V(r,\theta)\simeq k\frac{p\cos\theta}{r^2}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-dipole-potential-proof}{em-dipole-potential}{Difference of the two distances}
+    Superposition gives the difference of the two point potentials.
+    Replacing both distances by \(r\) immediately would give zero.
+    Instead, retain their difference in the numerator,
+    \[
+        V=kq\frac{r_2-r_1}{r_1r_2}.
+    \]
+    The cosine rule applied to the two triangles gives
+    \[
+        r_1^2=r^2+\frac{a^2}{4}-ar\cos\theta,\qquad
+        r_2^2=r^2+\frac{a^2}{4}+ar\cos\theta.
+    \]
+    Subtracting and factoring yields the exact identity
+    \[
+        r_2-r_1=\frac{r_2^2-r_1^2}{r_2+r_1}
+        =\frac{2ar\cos\theta}{r_2+r_1}.
+    \]
+    For \(r\gg a\), use \(r_2+r_1\simeq2r\) and \(r_1r_2\simeq r^2\).
+    Thus \(r_2-r_1\simeq a\cos\theta\), and multiplication by \(q\)
+    gives the stated leading term. Since \(\vec p\cdot\hat r=p\cos\theta\),
+    the same result can be written without choosing a polar axis,
+    \[
+        V(\vec r)\simeq k\frac{\vec p\cdot\hat r}{r^2}
+        =k\frac{\vec p\cdot\vec r}{r^3}.
+    \]
+    The \(1/r\) terms cancel because
+    the total charge vanishes.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-dipole-field}{Radial and angular field components}
+    At distances \(r\gg a\) from the centre of a dipole,
+    \[
+        \vec E(r,\theta)\simeq
+        \frac{p}{4\pi\epsilon_0r^3}
+        \left(2\cos\theta\,\hat r+\sin\theta\,\hat\theta\right).
+    \]
+    Here \(\hat\theta\) points towards increasing polar angle measured
+    from the dipole moment.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-dipole-field-proof}{em-dipole-field}{Differentiating the dipole potential}
+    Rotation about the dipole axis leaves the potential unchanged.
+    In a plane through that axis a displacement has radial component
+    \(dr\) and angular arc length \(r\,d\theta\). Consequently
+    \[
+        dV=-E_r\,dr-E_\theta r\,d\theta.
+    \]
+    For the leading potential \(V_d=kp\cos\theta/r^2\), the corresponding
+    components are
+    \[
+        \begin{aligned}
+            E_{d,r}&=-\partial_r V_d
+            =-kp\cos\theta\,\frac{d}{dr}r^{-2}
+            =\frac{2kp\cos\theta}{r^3},\\
+            E_{d,\theta}&=-\frac1r\partial_\theta V_d
+            =-\frac{kp}{r^3}\frac{d}{d\theta}\cos\theta
+            =\frac{kp\sin\theta}{r^3}.
+        \end{aligned}
+    \]
+    The arc length accounts for the extra factor \(1/r\) in the angular
+    derivative. Both components decay as \(r^{-3}\).
+\end{snippetproof}
+
+\begin{snippetexample}{em-dipole-axes}{Axis and equatorial plane}
+    Compare points at the same large distance \(r\) from the centre.
+    \begin{itemize}
+        \item At \(\theta=0\), the angular component vanishes and
+        \(E_r\simeq2kp/r^3\). The field points along \(\vec p\).
+        \item At \(\theta=\pi\), \(E_r\simeq-2kp/r^3\). The radial unit
+        vector also reverses, so the field still points along \(\vec p\).
+        \item At \(\theta=\pi/2\), \(E_r=0\) and \(\hat\theta\) points
+        opposite to \(\vec p\). Thus \(\vec E\simeq-k\vec p/r^3\),
+        half the axial magnitude.
+    \end{itemize}
+    On the equatorial plane \(r_1=r_2\), so the potential is exactly
+    zero. Its normal derivative can still be nonzero, as the field shows.
+\end{snippetexample}
+
+\section{A dipole in an external field}
+
+\begin{snippetproposition}{em-dipole-torque}{Torque in a uniform field}
+    A rigid dipole in a uniform external field experiences zero net force
+    and a torque
+    \[
+        \vec\tau=\vec p\times\vec E,\qquad
+        \|\vec\tau\|=pE\sin\theta,
+    \]
+    where \(\theta\) is now the angle between the dipole and the external field.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-dipole-torque-proof}{em-dipole-torque}{A couple of forces}
+    The two forces \(\vec F_+=q\vec E\) and \(\vec F_-=-q\vec E\)
+    cancel in the force sum. Their points of application differ, so their
+    moments about an arbitrary origin add to
+    \[
+        \begin{aligned}
+            \vec\tau
+            &=\vec r_+\times q\vec E+\vec r_-\times(-q\vec E)\\
+            &=q(\vec r_+-\vec r_-)\times\vec E
+            =\vec p\times\vec E.
+        \end{aligned}
+    \]
+    Only the separation appears. Changing the origin leaves the torque
+    unchanged. The couple tends to align the dipole with the field.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-dipole-energy}{Orientational potential energy}
+    The energy of a rigid dipole in a uniform external field, measured
+    relative to the perpendicular orientation, is
+    \[
+        U=-\vec p\cdot\vec E=-pE\cos\theta.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-dipole-energy-proof}{em-dipole-energy}{Energy of the two charges}
+    Choose \(\vec E=E\hat y\), so \(V(y)=-Ey+C\). For a midpoint at
+    height \(y\), the two heights are
+    \[
+        y_+=y+\frac a2\cos\theta,\qquad y_-=y-\frac a2\cos\theta.
+    \]
+    The mutual energy of the charges is constant since their separation
+    is fixed. Their interaction with the external field is
+    \[
+        \begin{aligned}
+            U&=qV(y_+)-qV(y_-)\\
+             &=q[-E(y+\tfrac a2\cos\theta)+C]
+              -q[-E(y-\tfrac a2\cos\theta)+C]\\
+             &=-qEa\cos\theta=-pE\cos\theta.
+        \end{aligned}
+    \]
+    The midpoint coordinate and the arbitrary potential offset both cancel.
+\end{snippetproof}
+
+\begin{snippet}{em-dipole-torque-figure-2977}
+    With the rotation angle extended to signed values, the restoring torque is \(-dU/d\theta=-pE\sin\theta\). At alignment \(U=-pE\) is minimal and a small rotation produces a restoring torque. At \(\theta=\pi\) the torque also vanishes, but the energy is maximal, \(U=pE\). A small perturbation drives the dipole away from this unstable orientation.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (-3.3,0) -- (3.3,0) node[right] {\(\theta\)};
+        \draw[->] (0,-1.6) -- (0,1.7) node[above] {\(U_e\)};
+        \draw[red,thick,domain=-3.14:3.14,samples=160] plot (\x,{-1.1*cos(57.2958*\x)});
+        \draw[dashed] (-3.14,0) -- (-3.14,1.1);
+        \draw[dashed] (3.14,0) -- (3.14,1.1);
+        \draw[dashed] (0,0) -- (0,-1.1);
+        \node[below] at (0,0) {\(0\)};
+        \node[below] at (1.57,0) {\(\frac{\pi}{2}\)};
+        \node[below] at (3.14,0) {\(\pi\)};
+        \node[below] at (-1.57,0) {\(-\frac{\pi}{2}\)};
+        \node[below] at (-3.14,0) {\(-\pi\)};
+        \node[right] at (0,-1.1) {\(-pE\)};
+        \node[right] at (3.14,1.1) {\(pE\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\end{document}

@@ -1,0 +1,248 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-gauss}
+\genpage
+
+\section{Gauss's Law}
+
+\includesnpt{surface-flux-definition}
+
+\begin{snippetexample}{em-plane-flux}{Electric flux through a plane patch}
+    For a uniform field and a plane patch of area \(A\), the normal
+    component \(E_n=E\cos\theta\) is constant. The surface integral reduces to
+    \[
+        \Phi_E=\int_\Sigma E\cos\theta\,d\Sigma=EA\cos\theta,
+        \qquad [\Phi_E]=\mathrm{N\,m^2/C}.
+    \]
+    The angle is measured from the chosen normal. Reversing the normal
+    changes the sign of the flux.
+\end{snippetexample}
+
+\begin{snippet}{em-plane-flux-figure-3025}
+    A field along the normal gives \(EA\), a tangential field gives zero, and a field opposite the normal gives \(-EA\). In the sketch \(\theta>\pi/2\), so the flux is negative.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=gray!15,draw=black] (0,0) -- (2.1,0.35) -- (2.6,1.55) -- (0.5,1.2) -- cycle;
+        \draw[->,green!60!black,thick] (1.25,0.75) -- (1.25,1.85) node[above] {\(\hat{n}\)};
+        \draw[->,red,thick] (1.25,0.75) -- (2.15,0.25) node[right] {\(\vec{E}\)};
+        \draw (1.25,1.13) arc (90:-29:0.38);
+        \node at (1.72,0.9) {\(\theta\)};
+        \node at (1.3,-0.35) {\(\Sigma\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-plane-flux-figure-3057}
+    When the surface bends or the field varies, use the local normal at each patch. The highlighted patch contributes \(d\Phi_E=\vec E(P)\cdot\hat n(P)\,d\Sigma\). Adding these signed contributions accounts for both the changing field and the changing orientation.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[blue!60!black,thick] plot[smooth cycle] coordinates {(0,0) (1.1,0.35) (2.0,0.05) (2.8,0.85) (2.2,1.7) (1.0,1.45) (-0.25,1.1)};
+        \foreach \x in {0.4,0.9,1.4,1.9,2.4}{
+            \draw[blue!40] (\x,0.1) .. controls (\x-0.25,0.7) and (\x+0.15,1.1) .. (\x-0.1,1.55);
+        }
+        \foreach \y in {0.35,0.75,1.15}{
+            \draw[blue!40] (0.0,\y) .. controls (0.9,\y+0.25) and (1.8,\y-0.15) .. (2.7,\y+0.15);
+        }
+        \draw[fill=yellow!35,draw=yellow!60!black] (1.15,0.65) -- (1.55,0.72) -- (1.5,1.05) -- (1.08,0.98) -- cycle;
+        \draw[->,green!60!black,thick] (1.32,0.84) -- (1.32,1.55) node[above] {\(\hat{n}\)};
+        \draw[->,red,thick] (1.32,0.84) -- (2.0,1.08) node[right] {\(\vec{E}\)};
+        \node at (1.3,0.35) {\(d\Sigma\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippettheorem}{em-gauss-law}{Gauss's law}
+    The electric flux through a closed surface \(\Sigma=\partial\Omega\)
+    with outward normal \(\hat n\) is
+    \[
+        \oint_\Sigma\vec E\cdot\hat n\,d\Sigma
+        =\frac{Q_{\rm enc}}{\epsilon_0}.
+    \]
+    Here \(Q_{\rm enc}\) is the algebraic sum of all charges in \(\Omega\).
+    Choose the surface so it avoids point charges and charged sheets.
+\end{snippettheorem}
+
+\begin{snippetproof}{em-gauss-law-proof}{em-gauss-law}{Flux of a point source}
+    For a stationary point charge \(q\), let \(r\) be the distance from
+    the source to a surface element and \(\hat r\) the direction from
+    the source to that element. Coulomb's law gives
+    \[
+        d\Phi_E=\frac{q}{4\pi\epsilon_0}
+        \frac{\hat r\cdot\hat n}{r^2}\,d\Sigma
+        =\frac{q}{4\pi\epsilon_0}\,d\omega.
+    \]
+    The signed solid angle \(d\omega\) is the projected area on the unit
+    sphere centred at the source. It is positive where a ray exits the
+    volume and negative where it enters. For an exterior charge each
+    entrance pairs with an exit, even if a ray crosses the surface several
+    times. For an interior charge there is one extra exit in each direction.
+    Thus
+    \[
+        \oint_\Sigma d\omega=
+        \begin{cases}4\pi & q\text{ inside},\\0 & q\text{ outside}.\end{cases}
+    \]
+    Multiplication by \(q/(4\pi\epsilon_0)\) gives the single-charge
+    result. Superposition adds the contributions of all sources, with
+    integration replacing summation for a continuous distribution.
+\end{snippetproof}
+
+\begin{snippetexample}{em-enclosed-charge}{Which charges contribute?}
+    Let \(q_1,q_2,q_3\) denote positive magnitudes. The green surface
+    contains \(+q_1\) and \(-q_2\), while \(+q_3\) is outside.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[green!60!black,thick] plot[smooth cycle] coordinates {(-1.6,-0.3) (-1.2,0.9) (0.0,1.25) (1.2,0.85) (1.45,-0.45) (0.3,-1.15) (-1.1,-0.9)};
+        \node at (-0.6,0.35) {\(+q_1\)};
+        \node at (0.55,0.1) {\(-q_2\)};
+        \node at (2.2,0.55) {\(+q_3\)};
+        \draw[->,red] (2.2,0.45) -- (1.65,0.25);
+        \node[green!50!black] at (0,-1.55) {\(\Sigma\)};
+    \end{tikzpicture}
+\end{center}
+    Hence \(\Phi_E=(q_1-q_2)/\epsilon_0\). Moving \(q_3\) outside the
+    surface changes the field at individual patches without changing
+    the total flux. Even when \(q_1=q_2\), zero net flux allows a
+    nonzero field on the surface.
+\end{snippetexample}
+
+\section{Choosing a Gaussian surface}
+
+\begin{snippetexample}{em-gauss-symmetry}{Using symmetry before integrating}
+    First identify which transformations leave the charge distribution
+    unchanged. Use them to determine the direction of the field and
+    which points have equal field magnitude. Then choose a closed surface
+    made of patches on which the normal component is constant or zero.
+    For such a surface,
+    \[
+        \Phi_E=\sum_j\int_{\Sigma_j}\vec E\cdot\hat n_j\,d\Sigma
+        =\sum_j E_{n,j}A_j.
+    \]
+    Tangential fields contribute nothing. A field pointing inward on a
+    face contributes a negative term. Without enough symmetry the total
+    flux alone cannot determine the field at a point.
+\end{snippetexample}
+
+\begin{snippetproposition}{em-gauss-plane}{An infinite sheet by Gauss's law}
+    For a sheet of uniform density \(\sigma\) at \(x=0\) in vacuum,
+    the field on either side is
+    \[
+        \vec E(x)=\frac{\sigma}{2\epsilon_0}\operatorname{sgn}(x)\hat x,
+        \qquad x\ne0.
+    \]
+\end{snippetproposition}
+
+\begin{snippet}{em-gauss-symmetry-figure-3183}
+    Centre a short cylinder on the sheet with its axis normal to the sheet. Each circular face has area \(A\). For positive charge both arrows point outwards, even though their directions in space are opposite.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=gray!15,draw=black] (-1.7,0) -- (1.7,0.25) -- (2.0,1.15) -- (-1.4,0.9) -- cycle;
+        \draw[blue,thick] (0,0.55) ellipse (0.45 and 0.13);
+        \draw[blue,thick] (0,-0.75) ellipse (0.45 and 0.13);
+        \draw[blue,thick] (-0.45,-0.75) -- (-0.45,0.55);
+        \draw[blue,thick] (0.45,-0.75) -- (0.45,0.55);
+        \draw[->,red,thick] (0,0.55) -- (0,1.35) node[above] {\(\vec{E}\)};
+        \draw[->,red,thick] (0,-0.75) -- (0,-1.55) node[below] {\(\vec{E}\)};
+        \node[blue] at (0.75,-0.1) {\(\Sigma\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproof}{em-gauss-plane-proof}{em-gauss-plane}{Flux through both faces}
+    Planar symmetry rules out tangential components. Reflection in the
+    sheet reverses the field and the outward normal together, so the
+    signed component \(E_n\) is the same on the two caps. The field
+    is tangent to the curved side. Consequently
+    \[
+        \Phi_E=E_nA+E_nA+0,\qquad Q_{\rm enc}=\sigma A.
+    \]
+    Gauss's law gives \(2AE_n=\sigma A/\epsilon_0\).
+    The area cancels and the height never enters. The result therefore
+    holds at every distance from the sheet, agreeing with the disk limit.
+\end{snippetproof}
+
+\begin{snippet}{em-gauss-symmetry-figure-3227}
+    For an isolated point charge \(q\), rotations about the source leave the distribution unchanged. On a concentric sphere of radius \(r\) the field is radial with the same signed component \(E_r\) everywhere. The arrows show the case \(q>0\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \fill (0,0) circle (1.5pt) node[below] {\(q\)};
+        \foreach \a in {0,30,...,330}{
+            \draw[->,red] ({0.25*cos(\a)},{0.25*sin(\a)}) -- ({1.15*cos(\a)},{1.15*sin(\a)});
+        }
+        \draw[blue,thick] (0,0) circle (1.25);
+        \draw[->,green!60!black] (0,0) -- (1.25,0) node[midway,below] {\(r\)};
+        \node[blue] at (1.55,0.55) {\(\Sigma\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetexample}{em-gauss-coulomb}{Recovering the inverse-square law}
+    On the sphere, \(\hat n=\hat r\), hence
+    \[
+        \oint_\Sigma E_r(r)\,d\Sigma=4\pi r^2 E_r(r)=\frac q{\epsilon_0}.
+    \]
+    Dividing by the area gives \(\vec E=q\hat r/(4\pi\epsilon_0 r^2)\).
+    A test charge \(q_0\) experiences
+    \(\vec F=q_0\vec E=qq_0\hat r/(4\pi\epsilon_0 r^2)\).
+    The inverse square comes from distributing the same flux over
+    spheres whose areas grow as \(r^2\).
+\end{snippetexample}
+
+\section{From flux to a local equation}
+
+\includesnpt{classical-divergence-theorem}
+
+\begin{snippettheorem}{em-gauss-local}{Differential form of Gauss's law}
+    Where the electric field is continuously differentiable and the
+    volume charge density \(\rho\) is continuous,
+    \[
+        \nabla\cdot\vec E=\frac{\rho}{\epsilon_0}.
+    \]
+\end{snippettheorem}
+
+\begin{snippetproof}{em-gauss-local-proof}{em-gauss-local}{Localization of the flux law}
+    For any small regular volume \(\Omega\) in the region, the divergence
+    theorem and Gauss's law give
+    \[
+        \int_\Omega\nabla\cdot\vec E\,dV
+        =\oint_{\partial\Omega}\vec E\cdot\hat n\,d\Sigma
+        =\frac1{\epsilon_0}\int_\Omega\rho\,dV.
+    \]
+    Thus \(\int_\Omega(\nabla\cdot\vec E-\rho/\epsilon_0)\,dV=0\).
+    If the continuous integrand were positive or negative at a point,
+    it would retain that sign on a sufficiently small ball about the
+    point, contradicting the integral identity. The converse follows
+    by integrating the local equation and applying the same theorem.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-poisson}{Electrostatic equations}
+    For a smooth electrostatic field with volume charge density \(\rho\),
+    \[
+        \nabla\cdot\vec E=\rho/\epsilon_0,\qquad
+        \nabla\times\vec E=\vec 0,\qquad
+        \nabla^2 V=-\rho/\epsilon_0.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-poisson-proof}{em-poisson}{Poisson's equation}
+    The first equation is the local flux law. Since \(\vec E=-\nabla V\),
+    the curl vanishes by equality of mixed partial derivatives. Substitution
+    in the divergence gives
+    \[
+        \rho/\epsilon_0=-\nabla\cdot(\nabla V)=-\nabla^2V.
+    \]
+    In a charge-free region this reduces to Laplace's equation
+    \(\nabla^2V=0\). Boundary values can still produce a nonzero field there.
+\end{snippetproof}
+
+\begin{plainhtml}
+    The planar counterpart of the divergence theorem relates the outward
+    flux across a closed curve to an area integral. In three-dimensional
+    electrostatics the Gaussian boundary is a surface, even when we draw
+    only a cross-section.
+\end{plainhtml}
+
+\includesnpt{classical-green-gauss-theorem}
+
+\end{document}

@@ -1,0 +1,393 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-dielectrics}
+\genpage
+
+\section{Dielectrics}
+
+\begin{snippetdefinition}{em-dielectric}{Dielectric}
+    A dielectric is an insulating material whose bound charges respond
+    to an electric field by small relative displacements or changes of
+    molecular orientation. These changes can produce a macroscopic
+    electric dipole moment without transporting charge across the sample.
+\end{snippetdefinition}
+
+\begin{snippetdefinition}{em-permittivity}{Relative permittivity}
+    In a linear isotropic medium the relative permittivity is the
+    dimensionless ratio
+    \[
+        \epsilon_r=\frac{\epsilon}{\epsilon_0},\qquad
+        [\epsilon]=[\epsilon_0]=\mathrm{F/m}.
+    \]
+    Vacuum has \(\epsilon_r=1\). The ordinary electrostatic dielectrics
+    considered here have \(\epsilon_r>1\).
+\end{snippetdefinition}
+
+\section{Microscopic origin of polarization}
+
+\begin{snippet}{em-polarization-figure-5131}
+    In a nonpolar atom the centres of positive and negative charge coincide in zero field. The field distorts the electron cloud, shifting its centre against the field relative to the nucleus. The induced moment points from the negative centre to the positive centre.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=blue!15,draw=blue!50] (0,0) ellipse (0.85 and 0.55);
+        \fill[red] (0,0) circle (1.5pt) node[above] {\(+\)};
+        \node at (0,-0.85) {\(\vec{E}=\vec{0}\)};
+        \draw[->,red,thick] (2.1,0.75) -- (3.1,0.75) node[midway,above] {\(\vec{E}\)};
+        \draw[fill=blue!15,draw=blue!50] (3.1,0) ellipse (0.95 and 0.5);
+        \fill[red] (3.45,0) circle (1.5pt) node[above] {\(+\)};
+        \node[blue] at (2.75,0) {\(-\)};
+        \draw[->,green!60!black,thick] (2.75,-0.45) -- (3.45,-0.45) node[midway,below] {\(\vec{p}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetexample}{em-induced-moment}{Induced atomic dipole}
+    Model the two charge centres by \(+e\) and \(-e\). A displacement
+    of magnitude \(x\) gives \(p=ex\). For instance, a separation of
+    \(10^{-15}\,\mathrm m\) gives \(p\simeq1.6\times10^{-34}\,\mathrm{C\,m}\).
+    This separation is tiny compared with atomic dimensions. The collective
+    effect becomes appreciable because a macroscopic sample contains
+    many atoms with induced moments in the same direction.
+\end{snippetexample}
+
+\begin{snippet}{em-polarization-figure-5172}
+    A polar molecule such as water already has a permanent dipole moment. With random orientations the vector average vanishes. The torque \(\vec p\times\vec E\) favours alignment because \(U=-pE\cos\theta\) is lowest at \(\theta=0\). Thermal agitation keeps the individual directions spread out, even when the average points along the field.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=blue!10,draw=blue!40] (0,0) ellipse (1.25 and 0.8);
+        \foreach \a/\x/\y in {20/-0.6/0.2,130/0.2/0.45,250/0.55/-0.2,310/-0.25/-0.35}{
+            \draw[->,green!60!black,rotate around={\a:(\x,\y)}] (\x-0.2,\y) -- (\x+0.2,\y);
+        }
+        \node at (0,-1.05) {\(\vec{E}=\vec{0}\)};
+        \draw[fill=blue!10,draw=blue!40] (3.4,0) ellipse (1.25 and 0.8);
+        \foreach \a/\x/\y in {25/2.75/0.35,-35/3.05/-0.25,12/3.55/0.2,-8/3.95/-0.15}{
+            \draw[->,green!60!black,rotate around={\a:(\x,\y)}] (\x-0.2,\y) -- (\x+0.2,\y);
+        }
+        \draw[->,red,thick] (2.1,1.05) -- (4.7,1.05) node[midway,above] {\(\vec{E}\)};
+        \node at (3.4,-1.05) {partial alignment};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetdefinition}{em-polarization}{Polarization}
+    The electric polarization \(\vec P\) is the electric dipole moment
+    per unit volume. For an element \(d\tau\) large enough to contain
+    many molecules but small on the scale of field variations,
+    \[
+        d\vec p=\sum_{i\text{ in }d\tau}\vec p_i,\qquad
+        \vec P=\frac{d\vec p}{d\tau}=n\langle\vec p\rangle,\qquad
+        [P]=\mathrm{C/m^2},
+    \]
+    where \(n\) is the number of dipoles per unit volume.
+\end{snippetdefinition}
+
+\begin{snippetexample}{em-polarized-element}{Charge on perpendicular faces}
+    Consider a uniformly polarized element of length \(dh\) along
+    \(\vec P\) and end area \(d\Sigma\). The two ends carry opposite
+    charges of magnitude \(dq_P\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=blue!10,draw=blue!50] (0,0) -- (1.2,0.2) -- (1.2,1.0) -- (0,0.8) -- cycle;
+        \draw[fill=blue!20,draw=blue!60] (1.2,0.2) -- (1.65,0.45) -- (1.65,1.25) -- (1.2,1.0) -- cycle;
+        \draw[fill=blue!15,draw=blue!60] (0,0.8) -- (1.2,1.0) -- (1.65,1.25) -- (0.45,1.05) -- cycle;
+        \draw[->,green!60!black,thick] (0.35,0.45) -- (1.15,0.6) node[midway,below] {\(d\vec{p}\)};
+        \draw[<->] (0,-0.25) -- (1.2,-0.05) node[midway,below] {\(dh\)};
+        \node at (1.55,0.2) {\(d\Sigma\)};
+        \node at (0.75,1.35) {\(d\tau\)};
+    \end{tikzpicture}
+\end{center}
+    The element has volume \(d\tau=d\Sigma\,dh\). Its moment is
+    \[
+        \|d\vec p\|=dq_P\,dh
+        =\sigma_P\,d\Sigma\,dh=\sigma_P\,d\tau.
+    \]
+    Dividing by volume gives \(P=\sigma_P\), where \(\sigma_P\)
+    denotes the magnitude of the bound density on either end.
+\end{snippetexample}
+
+\begin{snippetproposition}{em-bound}{Bound surface and volume charges}
+    At a dielectric surface facing vacuum with outward normal \(\hat n\),
+    the signed bound surface density is \(\sigma_b=\vec P\cdot\hat n\).
+    In a smoothly polarized bulk the bound volume density is
+    \(\rho_b=-\nabla\cdot\vec P\).
+\end{snippetproposition}
+
+\begin{snippet}{em-bound-figure-5328}
+    In a uniformly polarized slab the positive end of each microscopic dipole is compensated in the interior by a neighbouring negative end. At the right boundary the outward normal follows \(\vec P\), so the exposed charge is positive. At the left boundary the normal reverses and the charge is negative.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=blue!10,draw=blue!50] (0,0) rectangle (2.7,1.7);
+        \foreach \y in {0.25,0.6,0.95,1.3}{
+            \node[blue] at (0.15,\y) {\(-\)};
+            \node[red] at (2.55,\y) {\(+\)};
+        }
+        \draw[->,green!60!black,thick] (0.6,0.85) -- (2.1,0.85) node[midway,above] {\(\vec{P}\)};
+        \draw[->,black] (2.7,0.85) -- (3.4,0.85) node[right] {\(\hat{n}\)};
+        \node at (0.15,-0.3) {\(-\sigma_P\)};
+        \node at (2.55,-0.3) {\(+\sigma_P\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproof}{em-bound-proof}{em-bound}{Counting the ends of dipoles}
+    Suppose first that the dipoles have charges \(\pm q\), separation
+    \(\vec a\) and number density \(n\). At a surface patch \(d\Sigma\)
+    the signed thickness contributing uncompensated ends is
+    \(\vec a\cdot\hat n\). The exposed charge is therefore
+    \[
+        dq_b=nq(\vec a\cdot\hat n)d\Sigma
+        =\vec P\cdot\hat n\,d\Sigma.
+    \]
+    Adding over orientations gives the same result for the average
+    polarization. A tangential polarization exposes no net charge.
+
+    Now cut an imaginary closed surface through the bulk. A dipole
+    whose positive end crosses outwards leaves its negative end inside.
+    Thus the charge left inside has the opposite sign to the outward flux,
+    \[
+        \int_\Omega\rho_b\,d\tau
+        =-\oint_{\partial\Omega}\vec P\cdot\hat n\,d\Sigma
+        =-\int_\Omega\nabla\cdot\vec P\,d\tau.
+    \]
+    Equality for every such volume gives the local relation.
+    Uniform polarization gives zero bulk charge while allowing surface charge.
+\end{snippetproof}
+
+\section{A dielectric between charged plates}
+
+\begin{snippet}{em-screening-fields}
+    Take fixed free charge densities \(+\sigma\) and \(-\sigma\) on
+    ideal plates. Their field alone is \(E_0=\sigma/\epsilon_0\).
+    The dielectric face next to the positive plate becomes negatively
+    charged, while the other face becomes positive.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick,red] (-0.25,0) -- (-0.25,2.4);
+        \draw[thick,red] (3.2,0) -- (3.2,2.4);
+        \node[red] at (-0.5,2.55) {\(+\sigma\)};
+        \node[red] at (3.45,2.55) {\(-\sigma\)};
+        \draw[fill=blue!10,draw=blue!50] (0.35,0.25) rectangle (2.6,2.15);
+        \foreach \y in {0.55,0.9,1.25,1.6,1.95}{
+            \node[blue] at (0.5,\y) {\(-\)};
+            \node[red] at (2.45,\y) {\(+\)};
+        }
+        \draw[->,red,thick] (-0.05,1.2) -- (2.95,1.2) node[midway,above] {\(\vec{E}_0\)};
+        \draw[->,blue,thick] (2.25,0.65) -- (0.75,0.65) node[midway,below] {\(\vec{E}_P\)};
+    \end{tikzpicture}
+\end{center}
+    The bound sheets produce a field opposite to the original field.
+    The small gaps in the drawing distinguish the bound and free charges.
+    For a completely filled capacitor the field in the dielectric is
+    \[
+        \vec E=\vec E_0+\vec E_P,\qquad
+        E=\frac{\sigma}{\epsilon_0}-\frac{\sigma_P}{\epsilon_0}.
+    \]
+    Here \(\sigma_P=P\) denotes a positive magnitude.
+\end{snippet}
+
+\begin{snippetdefinition}{em-susceptibility}{Electric susceptibility}
+    In a linear isotropic dielectric the dimensionless electric
+    susceptibility \(\chi_e\) relates the polarization to the total
+    macroscopic field inside the material,
+    \[
+        \vec P=\epsilon_0\chi_e\vec E.
+    \]
+    In an anisotropic medium the polarization can point in a different
+    direction. In a nonlinear medium higher powers of the field can
+    contribute, so a single constant no longer describes the response.
+\end{snippetdefinition}
+
+\begin{snippetproposition}{em-linear-dielectric}{Permittivity and susceptibility}
+    For a homogeneous linear isotropic dielectric filling a parallel-plate
+    capacitor, the field at fixed free charge satisfies
+    \[
+        E=\frac{E_0}{\epsilon_r},\qquad
+        \epsilon_r=1+\chi_e,\qquad
+        \sigma_P=\sigma\left(1-\frac1{\epsilon_r}\right).
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-linear-dielectric-proof}{em-linear-dielectric}{Separating free and bound charge}
+    For a given geometry and fixed plate charge, the measured reduction
+    of the field defines the ratio \(E_0/E=\epsilon_r\).
+    Compare the two expressions for the interior field,
+    \[
+        \frac{\sigma-\sigma_P}{\epsilon_0}
+        =\frac{\sigma}{\epsilon_0\epsilon_r}.
+    \]
+    Multiplying by \(\epsilon_0\) and solving gives
+    \[
+        P=\sigma_P=\sigma\left(1-\frac1{\epsilon_r}\right)
+        =\epsilon_0(\epsilon_r-1)E,
+    \]
+    since \(\sigma=\epsilon_0\epsilon_r E\). Comparison with the
+    susceptibility relation gives \(\chi_e=\epsilon_r-1\).
+\end{snippetproof}
+
+\section{Gauss's law in matter}
+
+\begin{snippetdefinition}{em-displacement-definition}{Electric displacement}
+    The electric displacement field is
+    \[
+        \vec D=\epsilon_0\vec E+\vec P,\qquad [D]=\mathrm{C/m^2}.
+    \]
+    Free charge includes charge deposited on the plates by an external
+    circuit. Bound charge arises from polarization of the material.
+    Both contribute to the electric field \(\vec E\).
+\end{snippetdefinition}
+
+\begin{snippet}{em-displacement-figure-5444}
+    The green surface encloses the negative bound charge on the left dielectric face and excludes the free plate charge. On its right cut the outward normal points along \(\vec P\). For a cut of area \(A\), the outward polarization flux is \(PA\), while the enclosed bound charge is \(-PA\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick,red] (-0.2,0) -- (-0.2,2.4);
+        \draw[thick,red] (3.2,0) -- (3.2,2.4);
+        \node[red] at (-0.45,2.6) {\(+\sigma\)};
+        \node[red] at (3.45,2.6) {\(-\sigma\)};
+        \draw[fill=blue!10,draw=blue!50] (0.5,0.35) rectangle (2.7,2.05);
+        \foreach \y in {0.6,0.95,1.3,1.65}{
+            \node[blue] at (0.65,\y) {\(-\)};
+            \node[red] at (2.55,\y) {\(+\)};
+        }
+        \draw[green!60!black,thick] (0.15,0.2) rectangle (1.55,2.2);
+        \node[green!50!black] at (0.85,2.45) {\(\Sigma\)};
+        \draw[->,green!60!black] (1.55,1.2) -- (2.15,1.2) node[midway,above] {\(\hat{n}\)};
+        \draw[->,blue,thick] (0.9,1.2) -- (1.45,1.2) node[midway,below] {\(\vec{P}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippettheorem}{em-displacement}{Gauss's law for electric displacement}
+    The flux of \(\vec D\) through a closed surface equals the enclosed
+    free charge. In smooth regions the corresponding local equation is
+    \[
+        \oint_{\partial\Omega}\vec D\cdot\hat n\,d\Sigma=Q_f,\qquad
+        \nabla\cdot\vec D=\rho_f.
+    \]
+\end{snippettheorem}
+
+\begin{snippetproof}{em-displacement-proof}{em-displacement}{Eliminating bound charge from the flux law}
+    Gauss's law for \(\vec E\) includes all charge. Using the polarization
+    flux to count the bound charge inside gives
+    \[
+        \begin{aligned}
+            \epsilon_0\oint_{\partial\Omega}\vec E\cdot\hat n\,d\Sigma
+            &=Q_f+Q_b\\
+            &=Q_f-\oint_{\partial\Omega}\vec P\cdot\hat n\,d\Sigma.
+        \end{aligned}
+    \]
+    Moving the last integral to the left gives the flux of
+    \(\epsilon_0\vec E+\vec P\). Applying the divergence theorem in a
+    smooth region yields
+    \[
+        \int_\Omega\nabla\cdot\vec D\,d\tau
+        =Q_f=\int_\Omega\rho_f\,d\tau.
+    \]
+    Since this holds for every such volume, the integrands agree.
+    In vacuum \(\vec P=\vec 0\) and the original flux law is recovered.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-constitutive}{Displacement in a linear isotropic medium}
+    In a linear isotropic dielectric,
+    \(\vec D=\epsilon\vec E\) with \(\epsilon=\epsilon_0\epsilon_r\).
+    Between ideal plates filled by a homogeneous medium,
+    \(\vec D=\sigma\hat n\), where \(\hat n\) points from the positive
+    plate to the negative plate.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-constitutive-proof}{em-constitutive}{Using the material response and symmetry}
+    Substitute the polarization law,
+    \[
+        \vec D=\epsilon_0\vec E+\epsilon_0\chi_e\vec E
+        =\epsilon_0(1+\chi_e)\vec E=\epsilon\vec E.
+    \]
+    A pillbox straddling the positive plate has only one contributing
+    face in the dielectric. By planar symmetry \(DA=\sigma A\), giving
+    \(D=\sigma\). In general the free charge fixes the flux of \(\vec D\).
+    Determining the field itself also requires the geometry, material
+    relations and boundary conditions.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-dielectric-point}{A point charge in a dielectric}
+    A free point charge \(q\) in an infinite homogeneous linear isotropic
+    dielectric produces the macroscopic field
+    \[
+        \vec E(r)=\frac{q}{4\pi\epsilon r^2}\hat r
+        =\frac{\vec E_{\rm vacuum}(r)}{\epsilon_r}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-dielectric-point-proof}{em-dielectric-point}{Spherical displacement flux}
+    Spherical symmetry gives \(4\pi r^2D_r=q\). Dividing by the
+    permittivity gives \(E_r=D_r/\epsilon\). The same free charge in
+    vacuum has \(E_r=q/(4\pi\epsilon_0r^2)\), giving the stated ratio.
+\end{snippetproof}
+
+\section{Capacitance and energy}
+
+\begin{snippet}{em-linear-dielectric-figure-5098}
+    The plate area \(\Sigma\) and separation \(d\) are identical in both capacitors. Completely filling the gap changes the relation between free charge and voltage, even though the geometry remains fixed.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick] (0,0) -- (0,2.1);
+        \draw[thick] (1.8,0) -- (1.8,2.1);
+        \node at (0.9,-0.35) {vacuum};
+        \node at (0.9,2.35) {\(C_0=\varepsilon_0\frac{\Sigma}{d}\)};
+        \draw[thick] (3.2,0) -- (3.2,2.1);
+        \draw[thick] (5.0,0) -- (5.0,2.1);
+        \draw[fill=blue!15,draw=blue!50] (3.35,0.15) rectangle (4.85,1.95);
+        \node at (4.1,-0.35) {dielectric};
+        \node at (4.1,2.35) {\(C=\varepsilon_r C_0\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-filled-capacitor}{Capacitance and energy density}
+    For a homogeneous linear isotropic dielectric filling an ideal
+    parallel-plate capacitor,
+    \[
+        C=\epsilon\frac{\Sigma}{d}=\epsilon_r C_0,\qquad
+        u_E=\frac12\epsilon E^2=\frac12\vec E\cdot\vec D,
+    \]
+    where \(C_0\) is the vacuum capacitance.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-filled-capacitor-proof}{em-filled-capacitor}{From voltage to energy per volume}
+    The plate charge gives \(D=q/\Sigma\). The voltage drop is
+    \(V=Ed=qd/(\epsilon\Sigma)\), so \(q/V=\epsilon\Sigma/d\).
+    Substituting in the charging work gives
+    \[
+        U=\frac12CV^2=\frac12\frac{\epsilon\Sigma}{d}(Ed)^2
+        =\frac12\epsilon E^2\Sigma d.
+    \]
+    Divide by \(\Sigma d\) and use \(\vec D=\epsilon\vec E\).
+    Setting \(\epsilon=\epsilon_0\) recovers the vacuum density.
+\end{snippetproof}
+
+\begin{snippetexample}{em-fixed-conditions}{Isolated plates and plates connected to a source}
+    Start with the same vacuum capacitor in each experiment, with
+    \(q_0=C_0V_0\), \(E_0=V_0/d\) and \(U_0=C_0V_0^2/2\).
+    Insert the same dielectric while holding the plates fixed.
+    \begin{itemize}
+        \item Disconnect the source first. The charge stays at \(q_0\).
+        Since \(C=\epsilon_r C_0\),
+        \[
+            V=\frac{q_0}{C}=\frac{V_0}{\epsilon_r},\qquad
+            E=\frac{E_0}{\epsilon_r},\qquad
+            U=\frac{q_0^2}{2C}=\frac{U_0}{\epsilon_r}.
+        \]
+        \item Leave the source connected. It maintains \(V=V_0\), so
+        \(E=V_0/d=E_0\). Additional free charge flows onto the plates,
+        \[
+            q=CV_0=\epsilon_r q_0,\qquad
+            U=\frac12CV_0^2=\epsilon_r U_0.
+        \]
+    \end{itemize}
+    The field reduction in the first experiment assumes a fixed amount
+    of free charge. In the second the source compensates for polarization
+    by supplying the extra charge \((\epsilon_r-1)q_0\).
+\end{snippetexample}
+
+\end{document}

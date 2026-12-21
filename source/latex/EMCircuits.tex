@@ -1,0 +1,346 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-circuits}
+\genpage
+
+\section{Resistive and RC Circuits}
+
+\begin{snippetdefinition}{em-emf}{Electromotive force}
+    A source uses nonelectrostatic forces to transport charge internally
+    from lower to higher potential. Its electromotive force is the work
+    supplied per unit positive charge,
+    \[
+        \mathcal E=\frac{W_{\rm source}}{q}
+        =\int_{-}^{+}\vec E^{\,*}\cdot d\vec s,\qquad
+        \vec E^{\,*}=\frac{\vec F_{\rm source}}{q}.
+    \]
+    The integral follows the path inside the source. The unit of emf
+    is the volt, since it measures energy per charge.
+\end{snippetdefinition}
+
+\begin{snippet}{em-battery}
+    In a battery, chemical processes supply the work. The longer line
+    marks the positive terminal. In the external resistive circuit
+    conventional current flows from the positive terminal to the negative one.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,0) -- (0,2.0);
+        \draw (0.6,0.35) -- (0.6,1.65);
+        \node at (-0.25,1.7) {\(+\)};
+        \node at (0.85,0.3) {\(-\)};
+        \draw (0,1.0) -- (-1.2,1.0);
+        \draw (0.6,1.0) -- (1.8,1.0);
+        \node at (0.3,-0.35) {Battery};
+    \end{tikzpicture}
+\end{center}
+    The electrostatic field has zero circulation. It can release energy
+    along the external path only at the cost of an equal rise in potential
+    energy along the return path. The battery supplies this energy on each
+    trip. If \(\vec E^{\,*}\) vanishes outside the source, then
+    \(\mathcal E=\oint\vec E^{\,*}\cdot d\vec s\).
+\end{snippet}
+
+\begin{snippetexample}{em-source-resistor}{One source and one resistor}
+    For an ideal source the terminal voltage is \(V=\mathcal E\).
+    The voltage rise across the source equals the drop across the
+    resistor, so \(Ri=\mathcal E\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,1.6) -- (0,2.0) -- (1.0,2.0);
+        \draw (1.0,2.0) -- (1.15,2.25) -- (1.45,1.75) -- (1.75,2.25) -- (2.05,1.75) -- (2.2,2.0) -- (3.5,2.0) -- (3.5,0) -- (0,0);
+        \draw (0,0) -- (0,0.85) (0,1.15) -- (0,1.6);
+        \draw (-0.35,0.85) -- (0.35,0.85);
+        \draw (-0.18,1.15) -- (0.18,1.15);
+        \node[left] at (-0.35,1.0) {\(V\)};
+        \draw[->,blue,thick] (0.55,1.55) -- (0.55,0.65) node[midway,right] {\(i\)};
+        \node at (1.6,2.55) {\(R\)};
+    \end{tikzpicture}
+\end{center}
+    During \(dt\) the source supplies \(\mathcal E i\,dt\), exactly
+    the heat \(Ri^2\,dt\) released by the resistor. Without a source
+    a steady current would continually dissipate energy with no supply.
+\end{snippetexample}
+
+\section{Equivalent resistance and dividers}
+
+\begin{snippetdefinition}{em-equivalent-resistance}{Equivalent resistance}
+    A network between two terminals has equivalent resistance \(R_{\rm eq}\)
+    if applying voltage \(V\) draws total current \(i=V/R_{\rm eq}\).
+    The following combinations assume positive, finite resistances and
+    negligible wire resistance.
+\end{snippetdefinition}
+
+\begin{snippet}{em-resistors-figure-6197}
+    The two resistors lie on a single path. No other branch meets their common node, so charge conservation forces the same current through each resistor. A voltmeter across the pair measures the sum of the two drops.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,1.6) -- (0,2.0) -- (0.8,2.0);
+        \draw (0.8,2.0) -- (0.95,2.25) -- (1.25,1.75) -- (1.55,2.25) -- (1.85,1.75) -- (2.0,2.0) -- (2.8,2.0);
+        \draw (2.8,2.0) -- (2.95,2.25) -- (3.25,1.75) -- (3.55,2.25) -- (3.85,1.75) -- (4.0,2.0) -- (4.8,2.0) -- (4.8,0) -- (0,0);
+        \draw (0,0) -- (0,0.85) (0,1.15) -- (0,1.6);
+        \draw (-0.35,0.85) -- (0.35,0.85);
+        \draw (-0.18,1.15) -- (0.18,1.15);
+        \node[left] at (-0.35,1.0) {\(V\)};
+        \node at (1.4,2.55) {\(R_1\)};
+        \node at (3.4,2.55) {\(R_2\)};
+        \draw[->,blue,thick] (0.5,1.65) -- (0.5,0.75) node[midway,right] {\(i\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-resistors}{Series resistance and the voltage divider}
+    For \(N\) resistors connected in series across voltage \(V\),
+    \[
+        R_{\rm eq}=\sum_{j=1}^N R_j,\qquad
+        V_k=\frac{R_k}{R_{\rm eq}}V.
+    \]
+    For \(N\ge2\) the equivalent resistance exceeds each individual resistance.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-resistors-proof}{em-resistors}{Adding drops along one path}
+    For two resistors, Ohm's law gives \(V_1=R_1i\) and \(V_2=R_2i\).
+    The intermediate potential cancels when adding the drops,
+    \[
+        V=V_1+V_2=(R_1+R_2)i=R_{\rm eq}i.
+    \]
+    Thus \(i=V/(R_1+R_2)\). Substitution gives
+    \[
+        V_1=\frac{R_1}{R_1+R_2}V,\qquad
+        V_2=\frac{R_2}{R_1+R_2}V.
+    \]
+    Every additional resistor contributes another \(R_ji\) to the
+    total drop. The same current therefore produces the largest voltage
+    drop across the largest resistance.
+\end{snippetproof}
+
+\begin{snippet}{em-resistors-figure-6272}
+    Both ends of each resistor connect to the same pair of nodes. The branches share the voltage \(V\). The current indicated next to the source is the total current before it splits or after it recombines.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,1.6) -- (0,2.4) -- (0.8,2.4);
+        \draw (0.8,2.4) -- (0.95,2.65) -- (1.25,2.15) -- (1.55,2.65) -- (1.85,2.15) -- (2.0,2.4) -- (3.0,2.4);
+        \draw (0.8,1.2) -- (0.95,1.45) -- (1.25,0.95) -- (1.55,1.45) -- (1.85,0.95) -- (2.0,1.2) -- (3.0,1.2);
+        \draw (0.8,2.4) -- (0.8,1.2);
+        \draw (3.0,2.4) -- (3.0,1.2);
+        \draw (3.0,1.8) -- (4.0,1.8) -- (4.0,0) -- (0,0);
+        \draw (0,0) -- (0,0.85) (0,1.15) -- (0,1.6);
+        \draw (-0.35,0.85) -- (0.35,0.85);
+        \draw (-0.18,1.15) -- (0.18,1.15);
+        \node[left] at (-0.35,1.0) {\(V\)};
+        \node at (1.4,2.95) {\(R_1\)};
+        \node at (1.4,0.78) {\(R_2\)};
+        \draw[->,blue,thick] (0.5,0.35) -- (1.5,0.35) node[midway,below] {\(i\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-parallel-resistance}{Parallel resistance and the current divider}
+    For \(N\) resistors in parallel carrying total current \(i\),
+    \[
+        \frac1{R_{\rm eq}}=\sum_{j=1}^N\frac1{R_j},\qquad
+        i_k=\frac{R_{\rm eq}}{R_k}i.
+    \]
+    For \(N\ge2\) the equivalent resistance is smaller than every branch
+    resistance.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-parallel-resistance-proof}{em-parallel-resistance}{Adding currents at a junction}
+    The current in branch \(j\) is \(V/R_j\). Charge conservation gives
+    \[
+        \frac{V}{R_{\rm eq}}=i=\sum_j i_j=V\sum_j\frac1{R_j}.
+    \]
+    Thus the total conductance exceeds any one branch conductance for
+    two or more branches. For two resistors,
+    \[
+        R_{\rm eq}=\frac{R_1R_2}{R_1+R_2},\qquad
+        V=\frac{R_1R_2}{R_1+R_2}i.
+    \]
+    Dividing by the respective branch resistances yields
+    \[
+        i_1=\frac{R_2}{R_1+R_2}i,\qquad
+        i_2=\frac{R_1}{R_1+R_2}i.
+    \]
+    The lower resistance carries the larger current. The two fractions
+    add to one, as required at the junction.
+\end{snippetproof}
+
+\section{Charging a capacitor}
+
+\begin{snippet}{em-rc-figure-6405}
+    With the switch open the capacitor is initially uncharged. At \(t=0\) close the switch. Take \(q\) to be the charge on the left plate connected to the positive terminal. During charging the current enters this plate, so \(i=dq/dt\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,1.6) -- (0,2.2) -- (1.1,2.2);
+        \draw (1.1,2.2) -- (1.25,2.45) -- (1.55,1.95) -- (1.85,2.45) -- (2.15,1.95) -- (2.3,2.2) -- (3.4,2.2) -- (3.4,0);
+        \draw (1.75,-0.35) -- (1.75,0.35);
+        \draw (2.0,-0.35) -- (2.0,0.35);
+        \draw (1.75,0) -- (0,0);
+        \draw (2.0,0) -- (2.25,0);
+        \draw (2.25,0) -- (2.85,0.35);
+        \draw (3.1,0) -- (3.4,0);
+        \draw (0,0) -- (0,0.85) (0,1.15) -- (0,1.6);
+        \draw (-0.35,0.85) -- (0.35,0.85);
+        \draw (-0.18,1.15) -- (0.18,1.15);
+        \node[left] at (-0.35,1.0) {\(\mathcal{E}\)};
+        \node at (1.9,-0.7) {\(C\)};
+        \node at (1.75,2.75) {\(R\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetdefinition}{em-rc-time}{RC time constant}
+    The time constant of a series resistor and capacitor is
+    \[
+        \tau=RC,\qquad [RC]=\frac{\mathrm V}{\mathrm A}
+        \frac{\mathrm C}{\mathrm V}=\mathrm s.
+    \]
+    In one time constant the difference between the capacitor voltage
+    and its steady value decreases by a factor of \(e\).
+\end{snippetdefinition}
+
+\begin{snippettheorem}{em-rc}{Charging from an ideal voltage source}
+    Connect an initially uncharged capacitor \(C\) through a resistance
+    \(R\) to a constant source \(\mathcal E>0\) at \(t=0\).
+    With \(\tau=RC\), the charge and charging current are
+    \[
+        q(t)=C\mathcal E(1-e^{-t/\tau}),\qquad
+        i(t)=\frac{\mathcal E}{R}e^{-t/\tau}.
+    \]
+\end{snippettheorem}
+
+\begin{snippetproof}{em-rc-proof}{em-rc}{Separating the charging equation}
+    The source voltage is shared between the capacitor and resistor,
+    \[
+        \mathcal E=V_C+V_R=\frac qC+R\frac{dq}{dt},
+        \qquad RC\frac{dq}{dt}=C\mathcal E-q.
+    \]
+    Separate variables and integrate starting with \(q(0)=0\),
+    \[
+        \begin{aligned}
+            \int_0^{q(t)}\frac{dq'}{C\mathcal E-q'}
+            &=\int_0^t\frac{dt'}{\tau},\\
+            \ln\left(\frac{C\mathcal E}{C\mathcal E-q(t)}\right)
+            &=\frac{t}{\tau}.
+        \end{aligned}
+    \]
+    Exponentiation gives \(C\mathcal E-q(t)=C\mathcal E e^{-t/\tau}\).
+    Solving for \(q\) and differentiating gives
+    \(i=(C\mathcal E/\tau)e^{-t/\tau}\), as claimed.
+\end{snippetproof}
+
+\begin{snippet}{em-rc-figure-6502}
+    The initial slope is \(i(0^+)=\mathcal E/R\). At \(t=\tau\) the charge reaches \(1-e^{-1}\simeq63.2\%\) of \(C\mathcal E\). At \(5\tau\) it reaches \(1-e^{-5}\simeq99.3\%\). The horizontal asymptote is approached continuously.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (0,0) -- (5.4,0) node[right] {\(t\)};
+        \draw[->] (0,0) -- (0,2.4) node[above] {\(q(t)\)};
+        \draw[dashed,blue] (0,2) -- (5.0,2) node[right] {\(C\mathcal{E}\)};
+        \draw[red,thick,domain=0:5,samples=100] plot (\x,{2*(1-exp(-\x))});
+        \draw[dashed] (1,0) -- (1,{2*(1-exp(-1))});
+        \node[below] at (1,0) {\(\tau\)};
+        \draw[dashed] (5,0) -- (5,{2*(1-exp(-5))});
+        \node[below] at (5,0) {\(5\tau\)};
+        \node[left] at (0,1.26) {\(63\%\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetnote}{em-rc-voltage}{How the voltage shifts during charging}
+    Immediately after closing the switch the capacitor voltage is zero,
+    so the whole source voltage appears across the resistor. At later times
+    \[
+        V_C=\mathcal E(1-e^{-t/\tau}),\qquad
+        V_R=\mathcal E e^{-t/\tau}.
+    \]
+    Their sum remains constant. As \(V_C\) rises, the driving voltage
+    across the resistor decreases. In the steady limit \(V_C=\mathcal E\)
+    and \(i=0\).
+\end{snippetnote}
+
+\section{Discharging a capacitor}
+
+\begin{snippet}{em-rc-figure-6533}
+    Remove the source and close the switch at \(t=0\). The right plate initially carries \(+q_0\). The arrow follows the current leaving that plate, so the positive discharge current is \(i=-dq/dt\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,0) -- (0,2.0) -- (1.2,2.0);
+        \draw (1.2,2.0) -- (1.35,2.25) -- (1.65,1.75) -- (1.95,2.25) -- (2.25,1.75) -- (2.4,2.0) -- (3.6,2.0) -- (3.6,0);
+        \draw (1.7,-0.35) -- (1.7,0.35);
+        \draw (2.0,-0.35) -- (2.0,0.35);
+        \draw (1.7,0) -- (0,0);
+        \draw (2.0,0) -- (2.3,0);
+        \draw (2.3,0) -- (2.85,0.35);
+        \draw (3.15,0) -- (3.6,0);
+        \node at (1.85,-0.7) {\(C\)};
+        \node at (1.8,2.55) {\(R\)};
+        \node[left] at (1.55,0.28) {\(-q\)};
+        \node[right] at (2.1,0.28) {\(+q\)};
+        \draw[->,blue,thick] (3.25,0.35) -- (3.25,1.2) node[midway,right] {\(i\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippettheorem}{em-rc-discharge}{Discharge through a resistor}
+    An isolated capacitor of initial charge \(q_0>0\) discharging
+    through \(R\) obeys
+    \[
+        q(t)=q_0e^{-t/(RC)},\qquad
+        i(t)=\frac{q_0}{RC}e^{-t/(RC)}
+    \]
+    with current measured out of the positive plate.
+\end{snippettheorem}
+
+\begin{snippetproof}{em-rc-discharge-proof}{em-rc-discharge}{Separating the discharge equation}
+    The capacitor provides the voltage drop across the resistor.
+    Following the arrow around the loop gives
+    \[
+        \frac qC-Ri=0,\qquad
+        \frac qC+R\frac{dq}{dt}=0.
+    \]
+    Hence the instantaneous rate of charge loss is proportional to
+    the remaining charge. With \(\tau=RC\),
+    \[
+        \int_{q_0}^{q(t)}\frac{dq'}{q'}
+        =-\int_0^t\frac{dt'}{\tau},
+        \qquad \ln\frac{q(t)}{q_0}=-\frac t\tau.
+    \]
+    Exponentiate and use \(i=-dq/dt\) to recover the current.
+\end{snippetproof}
+
+\begin{snippet}{em-rc-figure-6613}
+    At \(t=\tau\) the remaining charge is \(q_0/e\simeq0.368q_0\). At \(5\tau\) only \(e^{-5}\simeq0.00674\) of the initial charge remains. The initial discharge current is \(q_0/(RC)\), and it tends to zero with the charge.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (0,0) -- (5.2,0) node[right] {\(t\)};
+        \draw[->] (0,0) -- (0,2.4) node[above] {\(q(t)\)};
+        \draw[red,thick,domain=0:5,samples=100] plot (\x,{2*exp(-\x)});
+        \node[left] at (0,2) {\(q_0\)};
+        \draw[dashed] (1,0) -- (1,{2*exp(-1)});
+        \node[below] at (1,0) {\(\tau\)};
+        \draw[dashed] (5,0) -- (5,{2*exp(-5)});
+        \node[below] at (5,0) {\(5\tau\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-rc-general}{An arbitrary initial charge}
+    With a constant source \(\mathcal E\) and \(q(0)=q_0\), the charge
+    and signed current measured into the reference plate satisfy
+    \[
+        q=C\mathcal E+(q_0-C\mathcal E)e^{-t/(RC)},\qquad
+        i_{\rm in}=\frac{\mathcal E-q_0/C}{R}e^{-t/(RC)}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-rc-general-proof}{em-rc-general}{Deviation from equilibrium}
+    Set \(y=q-C\mathcal E\). The loop equation becomes
+    \(RC\,\dot y=-y\), so \(y(t)=y(0)e^{-t/(RC)}\).
+    Substitute \(y(0)=q_0-C\mathcal E\) and differentiate to get
+    \(i_{\rm in}=\dot q\). Setting \(q_0=0\) gives charging.
+    Setting \(\mathcal E=0\) gives discharge, with
+    \(i_{\rm in}=-i\) for the outward arrow in the discharge diagram.
+\end{snippetproof}
+
+\end{document}

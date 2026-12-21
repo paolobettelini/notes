@@ -1,0 +1,347 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-sources}
+\genpage
+
+\section{Magnetostatic Fields}
+
+\begin{snippetproposition}{em-biot}{Biot--Savart law}
+    For a thin closed wire carrying steady current \(i\) in vacuum,
+    an element \(d\vec s\) contributes at \(P\)
+    \[
+        d\vec B=\frac{\mu_0 i}{4\pi}\frac{d\vec s\times\hat u}{r^2},
+        \qquad \vec B(P)=\frac{\mu_0 i}{4\pi}
+        \oint\frac{d\vec s\times\hat u}{r^2}.
+    \]
+    Here \(r\hat u\) points from the current element to \(P\).
+    This source law is also called the first elementary law of Laplace.
+\end{snippetproposition}
+
+\begin{snippet}{em-biot-figure-7902}
+    The element points along the current. For the orientation shown, \(d\vec s\times\hat u\) points into the page. In contrast to the radial electric contribution \(d\vec E=dq\,\hat u/(4\pi\epsilon_0r^2)\), the magnetic contribution is perpendicular to both the tangent and the displacement.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick] (0,0) .. controls (0.2,0.8) and (0.8,1.1) .. (0.7,2.0);
+        \draw[->,red,thick] (0.08,0.2) -- (0.22,0.55) node[left] {\(i\)};
+        \coordinate (S) at (0.55,1.25);
+        \coordinate (P) at (3.2,1.75);
+        \fill[blue] (S) circle (1.5pt) node[above left=4pt] {\(d\vec{s}\)};
+        \draw[->,blue,thick] (S) -- ++(0.25,0.35);
+        \draw[->] (S) -- (P) node[midway,below] {\(r\)};
+        \node[red] at (P) {\(\otimes\)};
+        \node[above right] at (P) {\(d\vec B\)};
+        \node[below right] at (P) {\(P\)};
+        \node at (2.4,1.25) {\(\hat{u}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetnote}{em-mu-zero}{Vacuum permeability}
+    For angle \(\alpha\) between the element and displacement,
+    \(dB=\mu_0 i\,ds\sin\alpha/(4\pi r^2)\). A collinear element
+    contributes zero. The units of the proportionality constant follow from
+    \[
+        [\mu_0]=\frac{\mathrm{T\,m}}{\mathrm A}
+        =\frac{\mathrm N}{\mathrm A^2},\qquad
+        \mu_0\simeq4\pi\times10^{-7}\,\mathrm{N/A^2}.
+    \]
+\end{snippetnote}
+
+\section{A circular current loop}
+
+\begin{snippet}{em-loop-figure-7921}
+    Take the positive \(y\)-axis along the right-hand normal to a loop of radius \(R\). Every element is at distance \(r=\sqrt{R^2+y^2}\) from the axial point \(P\). Each tangent is perpendicular to the plane containing that radius and the axis.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,0) ellipse (1.6 and 0.45);
+        \draw[dashed] (0,0) -- (0,2.6) node[above] {\(P\)};
+        \draw[->] (0,0) -- (1.25,-0.25) node[midway,below] {\(R\)};
+        \draw[->,red,thick] (0.1,-0.45) -- (0.9,-0.44) node[midway,below] {\(i\)};
+        \draw[green!60!black,thick] (0,2.6) -- (1.25,-0.25) node[midway,right] {\(r\)};
+        \draw (0.35,0) arc (0:63:0.35);
+        \node at (0.55,0.35) {\(\theta\)};
+        \node[left] at (0,1.35) {\(y\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippettheorem}{em-loop}{Field on the axis of a circular loop}
+    A loop of radius \(R\) carrying current \(i\) in vacuum produces
+    \[
+        \vec B(y)=\frac{\mu_0 iR^2}{2(R^2+y^2)^{3/2}}\hat y.
+    \]
+\end{snippettheorem}
+
+\begin{snippetproof}{em-loop-proof}{em-loop}{Projection of paired contributions}
+    Since \(d\vec s\perp\hat u\), the full contribution has magnitude
+    \(dB=\mu_0 i\,ds/(4\pi r^2)\). Diametrically opposite elements
+    give equal axial projections and opposite transverse projections.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,0) ellipse (1.6 and 0.45);
+        \draw[dashed] (0,-0.2) -- (0,2.4);
+        \coordinate (P) at (0,2.4);
+        \coordinate (A) at (1.2,-0.3);
+        \coordinate (B) at (-1.2,0.3);
+        \fill (P) circle (1.3pt) node[below right] {\(P\)};
+        \draw[->,orange,thick] (A) -- ++(0.5,0.1) node[right] {\(d\vec{s}_1\)};
+        \draw[->,orange,thick] (B) -- ++(-0.5,-0.1) node[left] {\(d\vec{s}_2\)};
+        \draw[->,green!60!black] (A) -- (P) node[midway,right] {\(\hat{u}_1\)};
+        \draw[->,green!60!black] (B) -- (P) node[midway,left] {\(\hat{u}_2\)};
+        \draw[->,red,thick] (P) -- ++(0.65,0.35) node[right] {\(d\vec{B}_1\)};
+        \draw[->,red,thick] (P) -- ++(-0.65,0.35) node[left] {\(d\vec{B}_2\)};
+        \draw[->,green!50!black,thick] (P) -- ++(0,0.75) node[right] {\(d\vec{B}_1+d\vec{B}_2\)};
+    \end{tikzpicture}
+\end{center}
+    The angle between \(d\vec B\) and the axis equals the acute angle
+    between the displacement and the plane of the loop. Its cosine is
+    \(R/r\). The projection factor and distance are constant, hence
+    \[
+        \begin{aligned}
+            B_y&=\oint dB\frac Rr
+            =\frac{\mu_0 iR}{4\pi r^3}\oint ds\\
+            &=\frac{\mu_0 iR}{4\pi(R^2+y^2)^{3/2}}\,2\pi R.
+        \end{aligned}
+    \]
+    The axial component has the same sign on both sides of the loop.
+\end{snippetproof}
+
+\begin{snippetexample}{em-loop-limits}{Centre and far field}
+    At the centre the contributions are all axial, giving
+    \(B(0)=\mu_0 iR^2/(2R^3)=\mu_0 i/(2R)\).
+    Far away, \(\lvert y\rvert\gg R\) and
+    \((R^2+y^2)^{3/2}\simeq\lvert y\rvert^3\). Using
+    \(\vec m=i\pi R^2\hat y\),
+    \[
+        \vec B(y)\simeq\frac{\mu_0 iR^2}{2\lvert y\rvert^3}\hat y
+        =\frac{\mu_0}{4\pi}\frac{2\vec m}{\lvert y\rvert^3}.
+    \]
+    The area and current enter through their product, the loop moment.
+\end{snippetexample}
+
+\begin{snippet}{em-comparing-dipoles}
+    On its axis an electric dipole has far field
+    \(\vec E\simeq 2\vec p/(4\pi\epsilon_0r^3)\). The magnetic loop
+    has the same axial decay and the same factor of two.
+    Electric lines can begin and end on opposite charges.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \fill[blue] (0,0.8) circle (2pt) node[right] {\(+\)};
+        \fill[blue] (0,-0.8) circle (2pt) node[right] {\(-\)};
+        \draw[->,blue,thick] (0,-0.8) -- (0,0.8) node[midway,left] {\(\vec{p}\)};
+        \draw[->] (0,0.8) .. controls (1.2,1.3) and (1.2,-1.3) .. (0,-0.8);
+        \draw[->] (0,0.8) .. controls (-1.2,1.3) and (-1.2,-1.3) .. (0,-0.8);
+        \draw[->] (0,0.8) .. controls (0.65,0.95) and (0.65,-0.95) .. (0,-0.8);
+        \draw[->] (0,0.8) .. controls (-0.65,0.95) and (-0.65,-0.95) .. (0,-0.8);
+    \end{tikzpicture}
+\end{center}
+    Magnetic lines return through the loop. The similar exterior patterns
+    arise from different sources, charge separation and circulating current.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw (0,0) ellipse (0.75 and 0.25);
+        \draw[->,red,thick] (-0.2,-0.25) -- (0.35,-0.24) node[midway,below] {\(i\)};
+        \draw[->,blue,thick] (0,-1.25) -- (0,1.25) node[above] {\(\vec{m}\)};
+        \draw[->] (0,1.0) .. controls (1.4,1.4) and (1.4,-1.4) .. (0,-1.0);
+        \draw[->] (0,1.0) .. controls (-1.4,1.4) and (-1.4,-1.4) .. (0,-1.0);
+        \draw[->] (0,-1.0) .. controls (0.5,-0.5) and (0.5,0.5) .. (0,1.0);
+        \draw[->] (0,-1.0) .. controls (-0.5,-0.5) and (-0.5,0.5) .. (0,1.0);
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\section{Circulation and linked current}
+
+\begin{snippetdefinition}{em-circulation}{Magnetic circulation}
+    For an oriented closed curve \(C=\partial S\), define
+    \[
+        \Gamma_C(\vec B)=\oint_C\vec B\cdot d\vec s,\qquad
+        i_C=\int_S\vec J\cdot\hat n\,d\Sigma.
+    \]
+    The right-hand rule pairs the direction of traversal with the normal
+    to the spanning surface. A current crossing along the normal counts
+    positively, one crossing against it negatively.
+\end{snippetdefinition}
+
+\begin{snippet}{em-ampere-figure-8242}
+    Traversing \(C\) counterclockwise selects the normal out of the page. The dot contributes \(+i_1\), the cross \(-i_2\). Thus \(i_C=i_1-i_2\). A wire entering and leaving the surface contributes twice with opposite signs.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick] plot[smooth cycle] coordinates {(0,0) (1.5,0.2) (1.8,1.2) (0.8,1.8) (-0.4,1.2)};
+        \draw[->,green!60!black,thick] (-0.1,0.4) .. controls (0.5,-0.2) and (1.5,0.1) .. (1.7,0.9);
+        \node at (1.85,0.95) {\(C\)};
+        \node[red] at (0.45,0.75) {\(\odot\, i_1\)};
+        \node[red] at (1.15,1.05) {\(\otimes\, i_2\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-ampere-figure-8256}
+    The external current \(i_3\) changes the field along the curve but contributes no net circulation around it. Reversing the orientation changes the signs of both \(i_C\) and the circulation.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[thick] plot[smooth cycle] coordinates {(0,0) (1.8,0.1) (2.0,1.2) (0.9,1.8) (-0.5,1.1)};
+        \node at (2.15,1.2) {\(C\)};
+        \node[red] at (0.55,0.7) {\(\odot i_1\)};
+        \node[red] at (1.35,0.95) {\(\otimes i_2\)};
+        \node[red] at (-0.8,1.6) {\(\odot i_3\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\includesnpt{classical-stokes-theorem-statement}
+
+\begin{snippettheorem}{em-ampere}{Ampère's circuital law}
+    For steady currents in vacuum, the integral law and its local
+    form in smooth regions are
+    \[
+        \oint_C\vec B\cdot d\vec s=\mu_0i_C,\qquad
+        \nabla\times\vec B=\mu_0\vec J.
+    \]
+\end{snippettheorem}
+
+\begin{snippetproof}{em-ampere-proof}{em-ampere}{Equivalence by Stokes' theorem}
+    Take the circulation law and express both sides using the same surface,
+    \[
+        \int_S(\nabla\times\vec B)\cdot\hat n\,d\Sigma
+        =\oint_{\partial S}\vec B\cdot d\vec s
+        =\mu_0\int_S\vec J\cdot\hat n\,d\Sigma.
+    \]
+    The flux of \(\nabla\times\vec B-\mu_0\vec J\) vanishes through
+    every small oriented patch. Varying its normal shows each component
+    is zero. Conversely integrating the local equation and applying
+    Stokes' theorem gives the circulation law.
+\end{snippetproof}
+
+\begin{snippetnote}{em-ampere-path}{Choosing the path}
+    Tangential field contributes to circulation, while a perpendicular
+    field gives zero. If the signed tangential component is constant
+    on a segment of length \(\ell\) and all other segments contribute
+    zero, then \(B_t\ell=\mu_0 i_C\). The symmetry of the sources must
+    justify these simplifications before using the law.
+\end{snippetnote}
+
+\section{Straight wires and solenoids}
+
+\begin{snippet}{em-parallel-wires-figure-8295}
+    Around an infinite wire choose a circle of radius \(r\) in a plane perpendicular to the current. The right-hand rule fixes the direction along that circle. The field of an electrically charged line is radial, whereas the magnetic field of a current encircles the wire.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[dashed] (0,-1.8) -- (0,1.8);
+        \draw[->,red,thick] (0,-1.2) -- (0,1.2) node[midway,left] {\(i\)};
+        \draw (0,0) ellipse (1.4 and 0.45);
+        \draw[->,blue,thick] (1.4,0) -- (1.4,0.45) node[right] {\(\vec{B}\)};
+        \draw[->] (0,0) -- (1.4,0) node[midway,below] {\(r\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-long-wire}{Field of an infinite straight current}
+    For a straight wire in vacuum carrying current \(i\),
+    \(\vec B=\mu_0 i\,\hat\phi/(2\pi r)\) at distance \(r>0\),
+    with \(\hat\phi\) oriented by the right-hand rule.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-long-wire-proof}{em-long-wire}{Circular integration path}
+    Each Biot--Savart contribution is azimuthal. Rotation about the
+    wire leaves its field magnitude unchanged, so
+    \[
+        \mu_0i=\oint_C B\,ds=B\oint_C ds=2\pi r B.
+    \]
+    Division gives the field, which decreases as \(1/r\).
+\end{snippetproof}
+
+\begin{snippetproposition}{em-parallel-wires}{Force per length between parallel wires}
+    Two long straight parallel wires separated by \(r\), carrying
+    currents of magnitudes \(i_1,i_2\), experience
+    \[
+        \frac FL=\frac{\mu_0 i_1i_2}{2\pi r}.
+    \]
+    Parallel currents attract and opposite currents repel.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-parallel-wires-proof}{em-parallel-wires}{Field of one wire acting on the other}
+    Wire 1 produces \(B_1=\mu_0 i_1/(2\pi r)\) perpendicular to wire 2.
+    For a length \(L\) of wire 2,
+    \[
+        \vec F_2=i_2\vec L_2\times\vec B_1,\qquad
+        F_2=i_2LB_1=\frac{\mu_0i_1i_2L}{2\pi r}.
+    \]
+    For two upward currents the left wire produces an inward field at
+    the right wire, so the latter is pushed left. Exchanging the wires
+    gives an equal opposite force on an equal length. Reversing either
+    current reverses the forces.
+\end{snippetproof}
+
+\begin{snippet}{em-solenoid-figure-8344}
+    A solenoid consists of \(N\) closely spaced turns over length \(L\). The turn density is \(n=N/L\). In the ideal model the winding is a continuous cylindrical sheet of azimuthal current.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[decorate,decoration={coil,aspect=0.55,segment length=7pt,amplitude=8pt}] (0,0) -- (0,3.0);
+        \draw[->,red,thick] (0.1,3.05) -- (0.8,3.05) node[right] {\(i\)};
+        \draw[<->] (-0.8,0) -- (-0.8,3.0) node[midway,left] {\(L\)};
+        \node at (0.85,1.5) {\(N\) turns};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippettheorem}{em-solenoid}{Field of an infinite solenoid}
+    An ideal infinite solenoid in vacuum has uniform axial field
+    \(B_{\rm in}=\mu_0ni\) and \(B_{\rm out}=0\), assuming no applied field.
+\end{snippettheorem}
+
+\begin{snippet}{em-solenoid-figure-8362}
+    The orange path has one axial side inside the winding and one outside. Its two transverse sides are perpendicular to the field. The current crosses the enclosed strip once for each turn in the length \(h\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \foreach \y in {0,0.35,...,3.15}{
+            \node[red] at (0,\y) {\(\odot\)};
+            \node[red] at (2.4,\y) {\(\otimes\)};
+        }
+        \foreach \x in {0.45,0.9,1.35,1.8}{
+            \draw[->,blue,thick] (\x,0.35) -- (\x,2.8);
+        }
+        \draw[orange,thick] (-0.8,0.525) rectangle (1.125,2.275);
+        \node[orange] at (-1.1,1.4) {\(C\)};
+        \node[blue] at (1.25,3.05) {\(\vec{B}\)};
+        \draw[<->] (2.8,0.525) -- (2.8,2.275) node[midway,right] {\(h\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproof}{em-solenoid-proof}{em-solenoid}{Rectangular integration path}
+    Superposing coaxial loops symmetrically above and below any point
+    cancels radial components. The remaining field is axial and invariant
+    under axial translations. For a rectangle with both long sides in the
+    same region, no net current is linked, so
+    \([B(r_1)-B(r_2)]h=0\). The axial field is therefore constant in
+    each region. The exterior constant is zero by the condition at infinity.
+    For a rectangle straddling the winding, choose the orientation along
+    the interior field. The \(nh\) turns carry linked current \(nhi\),
+    so
+    \[
+        B_{\rm in}h-B_{\rm out}h=\mu_0nhi,\qquad
+        B_{\rm in}=\mu_0ni.
+    \]
+    In a long finite solenoid this approximates the central field.
+    Near the ends the lines spread and return through the exterior.
+\end{snippetproof}
+
+\begin{snippettheorem}{em-static-vacuum}{Static Maxwell equations in vacuum}
+    For time-independent sources and fields in vacuum,
+    \[
+        \begin{aligned}
+            \nabla\cdot\vec E&=\rho/\epsilon_0,&
+            \nabla\times\vec E&=\vec0,\\
+            \nabla\cdot\vec B&=0,&
+            \nabla\times\vec B&=\mu_0\vec J.
+        \end{aligned}
+    \]
+    Charge determines electric flux and steady current determines
+    magnetic circulation. The static circulation law requires modification
+    when the electric field varies with time.
+\end{snippettheorem}
+
+\end{document}

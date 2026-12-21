@@ -1,0 +1,458 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-waves}
+\genpage
+
+\section{Electromagnetic Waves}
+
+\begin{snippet}{em-wave-introduction}
+    A wave carries a disturbance through space. Energy can travel even when
+    the material supporting the wave has no net motion. For example, a pulse
+    travels along a string while each point of the string moves transversely.
+    Sound and surface waves on water also require a material medium.
+    Electromagnetic waves can travel through vacuum. The quantities that vary
+    from point to point are the electric and magnetic fields.
+\end{snippet}
+
+\begin{snippetdefinition}{em-travelling}{Travelling waves}
+    A \emph{plane wave} along the \(x\)-axis has the same field values
+    throughout each plane \(x=\text{constant}\) at a given time.
+    A profile travelling without distortion at speed \(v>0\) has the form
+    \[
+        u(x,t)=f(x-vt)\quad\text{or}\quad u(x,t)=g(x+vt)
+    \]
+    for propagation towards increasing or decreasing \(x\), respectively.
+\end{snippetdefinition}
+
+\begin{snippet}{em-travelling-figure-10891}
+    Follow the peak of a pulse. At time \(t_0\) it is at \(x_0\).
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (5.5,0) node[right] {\(x\)};
+    \draw[->] (0,0) -- (0,2.1) node[above] {\(E(x,t)\)};
+    \draw[red,thick,domain=0.6:2.4,samples=80] plot (\x,{1.5*exp(-4*(\x-1.5)^2)});
+    \draw[dashed] (1.5,0) -- (1.5,1.5);
+    \node[below] at (1.5,0) {\(x_0\)};
+    \draw[->,blue,thick] (1.7,1.55) -- (2.4,1.55) node[midway,above] {\(v\)};
+    \node at (2.6,1.0) {\(t=t_0\)};
+\end{tikzpicture}
+\end{center}
+    At \(t_1=t_0+\Delta t\) it reaches \(x_1=x_0+v\Delta t\).
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (5.5,0) node[right] {\(x\)};
+    \draw[->] (0,0) -- (0,2.1) node[above] {\(E(x,t)\)};
+    \draw[red,thick,domain=2.2:4.0,samples=80] plot (\x,{1.5*exp(-4*(\x-3.1)^2)});
+    \draw[dashed] (3.1,0) -- (3.1,1.5);
+    \node[below] at (3.1,0) {\(x_1\)};
+    \node at (4.3,1.0) {\(t=t_1\)};
+\end{tikzpicture}
+\end{center}
+    In fact every point on the profile has undergone the same translation,
+    since
+    \[
+        x_1-vt_1=x_0+v\Delta t-v(t_0+\Delta t)=x_0-vt_0.
+    \]
+    Thus \(f(x_1-vt_1)=f(x_0-vt_0)\). Keeping \(x+vt\) constant
+    instead gives \(x_1=x_0-v\Delta t\).
+\end{snippet}
+
+\begin{snippetproposition}{em-wave-profile-equation}{The one-dimensional wave equation}
+    If \(f,g\) are twice continuously differentiable and \(v>0\) is constant,
+    then \(u(x,t)=f(x-vt)+g(x+vt)\) satisfies d'Alembert's equation
+    \[
+        \partial_x^2 u-\frac{1}{v^2}\partial_t^2 u=0.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-wave-profile-equation-proof}{em-wave-profile-equation}{The one-dimensional wave equation}
+    Write \(w=F(\xi)\) with \(\xi=x\mp vt\). The chain rule gives
+    \[
+        \begin{aligned}
+            \partial_x w&=F'(\xi),&\partial_x^2 w&=F''(\xi),\\
+            \partial_t w&=\mp vF'(\xi),&\partial_t^2 w&=v^2F''(\xi).
+        \end{aligned}
+    \]
+    Either sign gives \(F''(\xi)-v^{-2}v^2F''(\xi)=0\).
+    By linearity the sum of the two profiles also solves the equation.
+\end{snippetproof}
+
+\subsection{Propagation from Maxwell's equations}
+
+\includesnpt{em-maxwell-system}
+
+\begin{snippet}{em-wave-source-free}
+    Assume a homogeneous, isotropic, linear medium with constant positive
+    \(\epsilon,\mu\), instantaneous response and no free charges or currents.
+    Substituting \(\vec D=\epsilon\vec E\) and \(\vec H=\vec B/\mu\) gives
+    \[
+        \begin{aligned}
+            \nabla\cdot\vec E&=0,&\nabla\cdot\vec B&=0,\\
+            \nabla\times\vec E&=-\partial_t\vec B,&
+            \nabla\times\vec B&=\mu\epsilon\,\partial_t\vec E.
+        \end{aligned}
+    \]
+    If the fields depend only on \(x,t\), the divergence equations give
+    \(\partial_x E_x=\partial_x B_x=0\). Both curls have zero \(x\)-component,
+    so \(\partial_t E_x=\partial_t B_x=0\) as well. Removing these constant
+    background components leaves transverse fields.
+\end{snippet}
+
+\begin{snippet}{em-wave-equation-figure-11046}
+    Choose a linear polarization with \(\vec E=E(x,t)\hat y\) and
+    \(\vec B=B(x,t)\hat z\). The divergence conditions hold automatically
+    because \(\partial_y E=\partial_z B=0\).
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (4.4,0) node[right] {\(x\)};
+    \draw[->] (0,0) -- (0,2.4) node[above] {\(y\)};
+    \draw[->] (0,0) -- (-1.2,-1.0) node[left] {\(z\)};
+    \draw[->,red,thick] (1.3,0) -- (1.3,1.6) node[above] {\(\vec{E}\)};
+    \draw[->,blue,thick] (2.2,0) -- (1.45,-0.65) node[left] {\(\vec{B}\)};
+    \node at (3.1,0.3) {propagation};
+\end{tikzpicture}
+\end{center}
+    With the signs shown, \(\hat y\times\hat z=\hat x\) points along
+    the direction of propagation.
+\end{snippet}
+
+\begin{snippetproposition}{em-wave-curl-pair}{Coupled field equations}
+    In a source-free medium with constant scalar \(\epsilon,\mu>0\),
+    the fields \(E(x,t)\hat y\) and \(B(x,t)\hat z\) obey
+    \[
+        \partial_x E=-\partial_t B,\qquad
+        \partial_x B=-\mu\epsilon\,\partial_t E.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-wave-curl-pair-proof}{em-wave-curl-pair}{Coupled field equations}
+    For Faraday's law, expansion along the last row gives
+    \[
+        \nabla\times\vec E=
+        \begin{vmatrix}
+            \hat x&\hat y&\hat z\\
+            \partial_x&\partial_y&\partial_z\\
+            0&E&0
+        \end{vmatrix}
+        =(\partial_x E)\hat z=-(\partial_t B)\hat z.
+    \]
+    For the Ampère–Maxwell law the surviving component has the opposite sign,
+    \[
+        \nabla\times\vec B=
+        \begin{vmatrix}
+            \hat x&\hat y&\hat z\\
+            \partial_x&\partial_y&\partial_z\\
+            0&0&B
+        \end{vmatrix}
+        =-(\partial_x B)\hat y=\mu\epsilon(\partial_t E)\hat y.
+    \]
+    Equating components gives the two relations.
+\end{snippetproof}
+
+\begin{snippettheorem}{em-wave-equation}{Plane electromagnetic waves}
+    In a source-free medium with constant scalar \(\epsilon,\mu>0\),
+    twice continuously differentiable plane fields \(E(x,t)\hat y\)
+    and \(B(x,t)\hat z\) satisfying Maxwell's equations obey
+    \[
+        \partial_x^2 E=\mu\epsilon\,\partial_t^2 E,\qquad
+        \partial_x^2 B=\mu\epsilon\,\partial_t^2 B.
+    \]
+    Both propagate at \(v=1/\sqrt{\mu\epsilon}\).
+\end{snippettheorem}
+
+\begin{snippetproof}{em-wave-equation-proof}{em-wave-equation}{Plane electromagnetic waves}
+    Differentiate Faraday's equation in \(x\), commute the mixed derivatives
+    and eliminate \(\partial_x B\) using the Ampère–Maxwell equation,
+    \[
+        \partial_x^2 E=-\partial_t(\partial_x B)
+        =-\partial_t(-\mu\epsilon\,\partial_t E)
+        =\mu\epsilon\,\partial_t^2 E.
+    \]
+    Starting with the second equation instead gives
+    \[
+        \partial_x^2 B=-\mu\epsilon\,\partial_t(\partial_x E)
+        =\mu\epsilon\,\partial_t^2 B.
+    \]
+    Comparing either equation with d'Alembert's equation gives
+    \(1/v^2=\mu\epsilon\). Conversely, for any smooth profile \(F\),
+    \(E=F(x-vt)\) and \(B=F(x-vt)/v\) satisfy both first-order equations,
+    since \(\mu\epsilon v=1/v\).
+\end{snippetproof}
+
+\begin{snippetexample}{em-wave-vacuum-speed}{The speed of light}
+    In vacuum the approximate values
+    \[
+        \epsilon_0\simeq8.85\times10^{-12}\,\mathrm{F/m},\qquad
+        \mu_0\simeq4\pi\times10^{-7}\,\mathrm{H/m}
+    \]
+    give \(\epsilon_0\mu_0\simeq1.11\times10^{-17}\,\mathrm{s^2/m^2}\).
+    The predicted speed
+    \[
+        c=\frac{1}{\sqrt{\epsilon_0\mu_0}}\simeq3.00\times10^8\,\mathrm{m/s}
+    \]
+    agrees with the speed of light.
+\end{snippetexample}
+
+\begin{snippetdefinition}{em-wave-index-definition}{Refractive index}
+    The \emph{refractive index} \(n=c/v\) compares the speed of light
+    in vacuum with the phase speed in a medium.
+\end{snippetdefinition}
+
+\begin{snippet}{em-wave-relative-constants}
+    Put \(\epsilon=\epsilon_0\epsilon_r\) and \(\mu=\mu_0\mu_r\).
+    In the constant-coefficient model,
+    \[
+        v=\frac{1}{\sqrt{\mu_0\epsilon_0}}\frac{1}{\sqrt{\mu_r\epsilon_r}}
+        =\frac{c}{\sqrt{\mu_r\epsilon_r}},\qquad n=\sqrt{\mu_r\epsilon_r}.
+    \]
+    In vacuum both relative constants equal one, so \(n=1\).
+\end{snippet}
+
+\subsection{Monochromatic plane waves}
+
+\begin{snippetdefinition}{em-monochromatic}{Monochromatic plane wave}
+    A linearly polarized \emph{monochromatic plane wave} has a sinusoidal
+    electric field of a single frequency,
+    \[
+        \vec E(x,t)=E_0\cos(kx\mp\omega t+\phi)\hat y.
+    \]
+    Here \(E_0\) is the amplitude, \(\phi\) the initial phase,
+    \(k>0\) the angular wavenumber in \(\mathrm{rad/m}\) and
+    \(\omega>0\) the angular frequency in \(\mathrm{rad/s}\).
+    The minus sign gives propagation along \(+\hat x\), the plus sign along \(-\hat x\).
+\end{snippetdefinition}
+
+\begin{snippet}{em-monochromatic-figure-11301}
+    Take \(\phi=0\) and freeze the wave at \(t=0\).
+    The distance between consecutive crests of \(E(x,0)=E_0\cos(kx)\)
+    is the wavelength \(\lambda\). A full cycle requires \(k\lambda=2\pi\).
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (6.2,0) node[right] {\(x\)};
+    \draw[->] (0,-1.5) -- (0,1.7) node[above] {\(E(x,0)\)};
+    \draw[red,thick,domain=0:5.8,samples=180] plot (\x,{1.1*cos(120*\x)});
+    \draw[<->] (0,1.35) -- (3,1.35) node[midway,above] {\(\lambda\)};
+    \node[left] at (0,1.1) {\(E_0\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-wave-time-period}
+    Now keep the detector at \(x=0\). It records \(E(0,t)=E_0\cos(\omega t)\).
+    The time between consecutive maxima is the period \(T\), so
+    \(\omega T=2\pi\). The frequency \(\nu=1/T\) counts cycles per second.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (6.2,0) node[right] {\(t\)};
+    \draw[->] (0,-1.5) -- (0,1.7) node[above] {\(E(0,t)\)};
+    \draw[red,thick,domain=0:5.8,samples=180] plot (\x,{1.1*cos(120*\x)});
+    \draw[<->] (0,1.35) -- (3,1.35) node[midway,above] {\(T\)};
+    \node[left] at (0,1.1) {\(E_0\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-wave-dispersion}{Phase speed and frequency}
+    A sinusoidal profile travelling at speed \(v\) satisfies
+    \(\omega=kv\) and \(v=\lambda\nu\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-wave-dispersion-proof}{em-wave-dispersion}{Phase speed and frequency}
+    Expanding the phase \(k(x\mp vt)+\phi\) gives \(kx\mp kvt+\phi\).
+    Comparing the time coefficients yields \(\omega=kv\). Thus
+    \[
+        v=\frac{\omega}{k}=\frac{2\pi/T}{2\pi/\lambda}
+        =\frac{\lambda}{T}=\lambda\nu.
+    \]
+    In particular the wave travels one wavelength during one period.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-wave-field-ratio}{Field amplitudes and orientation}
+    For a single travelling plane wave in a source-free medium with
+    constant scalar \(\epsilon,\mu>0\), with direction \(\hat s\)
+    and no static background,
+    \[
+        \vec B=\frac{\hat s\times\vec E}{v},\qquad E_0=vB_0
+    \]
+    where the amplitude relation applies to a sinusoidal wave.
+    In vacuum \(E_0=cB_0\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-wave-field-ratio-proof}{em-wave-field-ratio}{Field amplitudes and orientation}
+    Write \(\xi=\hat s\cdot\vec r-vt\). Faraday's law becomes
+    \(\hat s\times\vec E'(\xi)=v\vec B'(\xi)\).
+    Integration gives the vector relation after removing the constant field.
+    For propagation along \(+\hat x\), put \(\theta=kx-\omega t+\phi\).
+    The \(y\)-polarized wave has \(E=E_0\cos\theta\) and
+    \(B=B_0\cos\theta\) along \(z\). In components,
+    \[
+        \partial_x E=-kE_0\sin\theta,\qquad
+        -\partial_t B=-\omega B_0\sin\theta.
+    \]
+    Equality at every phase gives \(kE_0=\omega B_0\), hence \(E_0=vB_0\).
+\end{snippetproof}
+
+\begin{snippet}{em-monochromatic-figure-11374}
+    The red and blue arrows show the electric and magnetic fields at the
+    same positions, with separate scales. Both vanish at the same points
+    and reverse together. Consequently \(\vec E\times\vec B\) continues
+    to point along \(+\hat x\) on either side of a zero.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (6.2,0) node[right] {\(x\)};
+    \draw[->] (0,0) -- (0,2.2) node[above] {\(y\)};
+    \draw[->] (0,0) -- (-1.2,-1.0) node[left] {\(z\)};
+    \draw[red,thick,domain=0:6,samples=160] plot (\x,{1.0*sin(120*\x)});
+    \foreach \x in {0.4,1.0,...,5.8}{
+        \draw[->,red] (\x,0) -- (\x,{1.0*sin(120*\x)});
+    }
+    \foreach \x in {0.4,1.0,...,5.8}{
+        \draw[->,blue] (\x,0) -- ++({-0.35*sin(120*\x)},{-0.28*sin(120*\x)});
+    }
+    \node[red] at (5.4,1.35) {\(\vec{E}\)};
+    \node[blue] at (4.7,-1.0) {\(\vec{B}\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\subsection{Energy and intensity}
+
+\begin{snippetproposition}{em-wave-energy-density}{Energy in a travelling plane wave}
+    In a lossless, nondispersive medium with constant scalar \(\epsilon,\mu>0\),
+    a single travelling plane wave without a static background has equal
+    electric and magnetic energy densities at every instant,
+    \[
+        u_E=u_B,\qquad u=u_E+u_B=\epsilon E^2=\frac{B^2}{\mu}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-wave-energy-density-proof}{em-wave-energy-density}{Energy in a travelling plane wave}
+    The electric field stores \(u_E=\epsilon E^2/2\). Since the fields
+    are transverse, \(B^2=E^2/v^2=\mu\epsilon E^2\), giving
+    \[
+        u_B=\frac{B^2}{2\mu}=\frac{\mu\epsilon E^2}{2\mu}
+        =\frac{\epsilon E^2}{2}.
+    \]
+    Adding the two contributions gives the total density.
+\end{snippetproof}
+
+\begin{snippet}{em-wave-energy-comparison}
+    In an ideal LC circuit the electric energy peaks when the magnetic
+    energy vanishes. In a travelling plane wave the two fields reach
+    their maxima together. At a fixed point both energy densities
+    oscillate at twice the field frequency.
+\end{snippet}
+
+\begin{snippetproposition}{em-wave-period-average}{Mean energy density}
+    For a travelling plane wave \(E=E_0\cos(kx-\omega t+\phi)\)
+    in a lossless, nondispersive medium of constant scalar permittivity
+    and permeability, the mean energy per unit volume is
+    \(\overline u=\epsilon E_0^2/2\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-wave-period-average-proof}{em-wave-period-average}{Mean energy density}
+    At fixed \(x\), write \(\theta=kx-\omega t+\phi\). Over one period
+    \(T=2\pi/\omega\) the phase decreases by \(2\pi\), so
+    \[
+        \overline u
+        =\frac{\epsilon E_0^2}{T}\int_t^{t+T}\cos^2(kx-\omega t'+\phi)\,dt'
+        =\frac{\epsilon E_0^2}{2\pi}
+        \int_{\theta-2\pi}^{\theta}\frac{1+\cos(2s)}{2}\,ds.
+    \]
+    The oscillatory term integrates to zero and the constant term gives
+    \(\pi\). In vacuum the result is \(\epsilon_0 E_0^2/2\).
+\end{snippetproof}
+
+\begin{snippetdefinition}{em-wave-intensity-definition}{Intensity}
+    The \emph{intensity} of a periodic plane wave is the mean power
+    crossing a unit area perpendicular to its direction of propagation.
+    If energy \(U\) crosses area \(A\) in one period \(T\), then
+    \[
+        I=\frac{U}{AT},\qquad [I]=\frac{\mathrm J}{\mathrm{s\,m^2}}
+        =\frac{\mathrm W}{\mathrm{m^2}}.
+    \]
+\end{snippetdefinition}
+
+\begin{snippetproposition}{em-intensity}{Energy transport by a plane wave}
+    A linearly polarized sinusoidal travelling plane wave in a lossless,
+    nondispersive medium with constant scalar \(\epsilon,\mu>0\) has intensity
+    \[
+        I=v\overline u=\frac{\epsilon vE_0^2}{2}.
+    \]
+    In vacuum \(I=\epsilon_0 c E_0^2/2\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-intensity-proof}{em-intensity}{Energy transport by a plane wave}
+    During \(dt\) a slice of thickness \(v\,dt\) passes through a normal
+    surface of area \(A\). Its volume is \(Av\,dt\), so the energy crossing
+    the surface is \(dU=u(x,t)Av\,dt\). Over a whole period the slice
+    sweeps out a cylinder of length \(vT=\lambda\), giving
+    \[
+        U=Av\int_t^{t+T}u(x,t')\,dt'=AvT\overline u.
+    \]
+    Divide by \(AT\) and substitute the mean energy density.
+\end{snippetproof}
+
+\begin{snippet}{em-wave-poynting}
+    The Poynting vector gives the direction as well as the magnitude
+    of the instantaneous energy flux. For a travelling plane wave,
+    \[
+        \vec S=\vec E\times\vec H
+        =\frac{\vec E\times(\hat s\times\vec E)}{\mu v}
+        =\frac{E^2}{\mu v}\hat s=uv\hat s,
+    \]
+    since \(\vec E\cdot\hat s=0\) and \(1/(\mu v)=\epsilon v\).
+    Thus \(I\) is the time average of \(\vec S\cdot\hat s\).
+\end{snippet}
+
+\subsection{Spectrum and photons}
+
+\begin{snippetnote}{em-spectrum}{Electromagnetic spectrum}
+    In vacuum \(\lambda=c/\nu\), so doubling the frequency halves the
+    wavelength. In order of increasing frequency the spectrum runs from
+    radio waves through microwaves, infrared, visible light, ultraviolet
+    and X-rays to gamma rays.
+\end{snippetnote}
+
+\begin{snippet}{em-spectrum-figure-11599}
+    Visible light occupies a small part of the spectrum. Red lies near
+    the long-wavelength end at about \(700\,\mathrm{nm}\), violet near
+    the short-wavelength end at about \(400\,\mathrm{nm}\).
+    The spacing of the bands is schematic.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw[->] (0,0) -- (8.2,0) node[right] {increasing frequency};
+    \draw[<-] (0,-0.5) -- (8.2,-0.5) node[right] {increasing wavelength};
+    \foreach \x/\label in {0.6/radio,1.9/microwaves,3.1/infrared,4.2/visible,5.3/ultraviolet,6.4/X-rays,7.5/gamma rays}{
+        \draw (\x,0.15) -- (\x,-0.15);
+        \node[rotate=45,anchor=west] at (\x,0.25) {\label};
+    }
+    \draw[fill=gray!20] (4.0,-0.25) rectangle (4.55,0.25);
+    \node at (4.28,-0.85) {\(400\text{--}700\,\mathrm{nm}\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetdefinition}{em-photon-definition}{Photon}
+    A \emph{photon} is a quantum of electromagnetic radiation.
+    At frequency \(\nu\) its energy is
+    \[
+        E_\gamma=h\nu=\frac{hc}{\lambda_0},
+    \]
+    where \(h\) is Planck's constant and \(\lambda_0\) is the vacuum wavelength.
+\end{snippetdefinition}
+
+\begin{snippet}{em-wave-photon-count}
+    A pulse containing \(N\) photons of the same frequency carries
+    \(U=Nh\nu\). For a uniform monochromatic beam of intensity \(I\)
+    crossing a normal area \(A\), the mean photon rate is therefore
+    \[
+        \frac{\Delta N}{\Delta t}=\frac{IA}{h\nu}.
+    \]
+    At the same intensity, higher-frequency radiation delivers more energy
+    per photon and fewer photons per second through the same area.
+\end{snippet}
+
+\end{document}

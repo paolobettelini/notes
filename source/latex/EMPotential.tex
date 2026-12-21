@@ -1,0 +1,228 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-potential}
+\genpage
+
+\section{Electrostatic Potential}
+
+\begin{snippetproposition}{em-electrostatic-work}{Work in an electrostatic field}
+    For a charge \(q_0\) moving from \(A\) to \(B\) in the field of fixed
+    point charges, the work done by the field depends only on the endpoints,
+    \[
+        W_{A\to B}=q_0\int_A^B\vec E\cdot d\vec s,\qquad
+        \oint\vec E\cdot d\vec s=0.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-electrostatic-work-proof}{em-electrostatic-work}{Radial contribution to the work}
+    Start with a single source \(q\) at the origin. Write \(k=1/(4\pi\epsilon_0)\).
+    Along any path avoiding the source, the radial projection of a displacement
+    is \(\hat r\cdot d\vec s=dr\). The transverse part does no work. Thus
+    \[
+        W_{A\to B}=\int_A^B q_0\vec E\cdot d\vec s
+        =kqq_0\int_{r_A}^{r_B}\frac{dr}{r^2}
+        =kqq_0\left(\frac1{r_A}-\frac1{r_B}\right).
+    \]
+    Each source contributes a term of this form measured from its own position.
+    Their sum still depends only on the endpoints. For a closed path each
+    difference vanishes, so the circulation is zero.
+\end{snippetproof}
+
+\begin{snippet}{em-point-potential-figure-1647}
+    The drawing shows a radial path with \(r_B>r_A\). For \(q>0\) a positive probe gains kinetic energy as it moves outwards. A detour around a circular arc centred on \(q\) changes neither the radius nor the work.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \fill[red] (0,0) circle (1.8pt) node[left] {\(q\)};
+        \draw[->] (0,0) -- (4,0) node[right] {\(r\)};
+        \fill (1.4,0) circle (1.4pt) node[below] {\(A\)};
+        \fill (3.0,0) circle (1.4pt) node[below] {\(B\)};
+        \draw[->,blue,thick] (1.4,0.25) -- (2.1,0.25) node[midway,above] {\(\vec{E}\)};
+        \draw[->,black] (2.25,0.25) -- (2.75,0.25) node[midway,above] {\(d\vec{s}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetdefinition}{em-voltage}{Electrostatic potential and voltage}
+    Choose a reference point \(P_0\). The electrostatic potential is the
+    potential energy per unit test charge, with a common choice of zero,
+    \[
+        V(P)-V(P_0)=\frac{U(P)-U(P_0)}{q_0}
+        =-\int_{P_0}^P\vec E\cdot d\vec s.
+    \]
+    The voltage between two points is a potential difference.
+    One volt is one joule per coulomb, so
+    \(1\,\mathrm{V/m}=1\,\mathrm{N/C}\).
+\end{snippetdefinition}
+
+\begin{snippetnote}{em-potential-sign}{Work and the sign of the probe}
+    Since \(W_{A\to B}=-\Delta U=q_0[V(A)-V(B)]\), motion towards
+    lower potential releases potential energy for a positive charge.
+    A negative charge loses potential energy when it moves towards higher
+    potential. Adding a constant to \(V\) leaves both predictions unchanged.
+\end{snippetnote}
+
+\begin{snippetproposition}{em-point-potential}{Potential of point charges}
+    With \(V(\infty)=0\) the potential of finitely many fixed point charges is
+    \[
+        V(P)=k\sum_i\frac{q_i}{r_i},\qquad
+        r_i=\|\vec r_P-\vec r_i\|,\qquad k=\frac1{4\pi\epsilon_0}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{em-point-potential-proof}{em-point-potential}{Potential of point charges}
+    Divide the negative of the radial work by the test charge to obtain
+    \[
+        V(B)-V(A)=kq\left(\frac1{r_B}-\frac1{r_A}\right).
+    \]
+    Send \(r_A\) to infinity. The remaining term is \(kq/r_B\).
+    The integral of the sum of the fields is the sum of their integrals,
+    so the signed scalar contributions add directly. For one source we
+    recover the radial field by differentiating,
+    \[
+        -\frac{d}{dr}\frac{kq}{r}=\frac{kq}{r^2}.
+    \]
+\end{snippetproof}
+
+\section{Recovering the field}
+
+\begin{snippetproposition}{em-gradient}{Field and equipotential surfaces}
+    Wherever \(V\) is differentiable, \(\vec E=-\nabla V\).
+    At points with nonzero field the field is normal to the equipotential
+    surface and points in the direction of steepest decrease of \(V\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-gradient-proof}{em-gradient}{Resolving the potential difference}
+    For arbitrary infinitesimal displacements, compare
+    \[
+        dV=-E_x\,dx-E_y\,dy-E_z\,dz
+        =\frac{\partial V}{\partial x}dx+
+         \frac{\partial V}{\partial y}dy+
+         \frac{\partial V}{\partial z}dz.
+    \]
+    The three displacements vary independently, so
+    \(E_x=-\partial_xV,\ E_y=-\partial_yV,\ E_z=-\partial_zV\).
+    Along a unit tangent \(\hat t\), \(dV/ds=-\vec E\cdot\hat t\).
+    This vanishes along an equipotential and reaches its minimum
+    \(-\|\vec E\|\) along an oriented field line.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-electrostatic-curl}{Local condition on the electric field}
+    Wherever the electrostatic potential is twice continuously differentiable,
+    \(\nabla\times\vec E=\vec 0\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-electrostatic-curl-proof}{em-electrostatic-curl}{Cancellation of mixed derivatives}
+    Substitution of \(\vec E=-\nabla V\) gives, for instance,
+    \[
+        (\nabla\times\vec E)_z
+        =\partial_x E_y-\partial_y E_x
+        =-\partial_x\partial_y V+\partial_y\partial_x V=0.
+    \]
+    Equality of mixed derivatives gives the same cancellation for
+    the other two components by cyclic permutation.
+\end{snippetproof}
+
+\begin{snippetnote}{em-potential-domain}{Local and global potentials}
+    Conversely, a continuously differentiable field with zero curl admits
+    a potential on every open ball inside its domain. On a simply connected
+    open domain this potential can be chosen globally. For the point charges
+    considered here the explicit sum of potentials already gives a single
+    value at every point away from the sources.
+\end{snippetnote}
+
+\begin{snippetproposition}{em-uniform-voltage}{Voltage in a uniform field}
+    In a constant field,
+    \(V(B)-V(A)=-\vec E\cdot(\vec r_B-\vec r_A)\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-uniform-voltage-proof}{em-uniform-voltage}{Voltage in a uniform field}
+    Pull the constant vector outside the integral,
+    \[
+        -\int_A^B\vec E\cdot d\vec s
+        =-\vec E\cdot\int_A^B d\vec s
+        =-\vec E\cdot(\vec r_B-\vec r_A).
+    \]
+    Only the displacement parallel to the field contributes.
+\end{snippetproof}
+
+\begin{snippet}{em-gradient-figure-1809}
+    Here \(B\) is a distance \(d\) downstream from \(A\). Thus \(V(B)=V(A)-Ed\). Between ideal parallel plates the field magnitude is the voltage drop divided by the plate separation, \(E=[V(A)-V(B)]/d\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \draw[->] (0,0) -- (4.5,0) node[right] {\(x\)};
+        \fill (0.8,0) circle (1.4pt) node[below] {\(A\)};
+        \fill (3.4,0) circle (1.4pt) node[below] {\(B\)};
+        \draw[<->] (0.8,-0.45) -- (3.4,-0.45) node[midway,below] {\(d\)};
+        \foreach \y in {0.35,0.75,1.15}{
+            \draw[->,blue,thick] (0.4,\y) -- (4.0,\y);
+        }
+        \node[blue] at (4.25,1.15) {\(\vec{E}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\section{Energy of a configuration}
+
+\begin{snippetproposition}{em-assembly}{Electrostatic interaction energy}
+    The external work required to assemble \(N\) distinct point charges
+    quasistatically from infinite separation is
+    \[
+        U=k\sum_{i<j}\frac{q_iq_j}{r_{ij}}
+        =\frac12\sum_i q_i V_{\rm others}(\vec r_i),
+        \qquad k=\frac1{4\pi\epsilon_0}.
+    \]
+    Here \(r_{ij}\) is the distance between charges \(i,j\), and
+    \(V_{\rm others}\) excludes the charge at the evaluation point.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-assembly-proof}{em-assembly}{Assembly one charge at a time}
+    Move each new charge slowly while holding the previous ones fixed.
+    With no change in kinetic energy the external work is the negative
+    of the field's work. The first charge costs no work. The second
+    enters the potential \(V_1=kq_1/r_{12}\), giving
+    \[
+        U_2=q_2[V_1(\vec r_2)-V_1(\infty)]=k\frac{q_1q_2}{r_{12}}.
+    \]
+    The third sees both earlier sources, so
+    \[
+        \begin{aligned}
+            W_3&=q_3\left(\frac{kq_1}{r_{13}}+\frac{kq_2}{r_{23}}\right),\\
+            U_3&=U_2+W_3
+            =k\left(\frac{q_1q_2}{r_{12}}+\frac{q_1q_3}{r_{13}}
+            +\frac{q_2q_3}{r_{23}}\right).
+        \end{aligned}
+    \]
+    At step \(j\) the work is \(kq_j\sum_{i<j}q_i/r_{ij}\).
+    Summing counts every pair once, independently of assembly order.
+    In \(\sum_i q_iV_{\rm others}(\vec r_i)\) the same pair occurs
+    twice, once at each endpoint. This accounts for the factor \(1/2\).
+\end{snippetproof}
+
+\begin{snippet}{em-assembly-figure-1731}
+    For two charges at distance \(r\), the sign of \(U_2=kq_1q_2/r\) has a direct meaning. Like charges require positive work to bring together. Unlike charges release energy, and separating them again requires work \(-U_2\).
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \fill[red] (0,0) circle (1.5pt) node[below] {\(q_1\)};
+        \fill[blue] (2.8,0.5) circle (1.5pt) node[above] {\(q_2\)};
+        \draw[<->] (0,0.2) -- (2.8,0.7) node[midway,above] {\(r\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippet}{em-assembly-figure-1757}
+    The three sides correspond to the three pair energies in \(U_3\). Moving only \(q_3\) changes the terms involving \(r_{13}\) and \(r_{23}\). The interaction between the two fixed charges cancels from the energy difference.
+\begin{center}
+    \begin{tikzpicture}[scale=1]
+        \fill[red] (0,0) circle (1.5pt) node[left] {\(q_1\)};
+        \fill[blue] (2.2,1.1) circle (1.5pt) node[above] {\(q_2\)};
+        \fill[green!60!black] (2.8,-0.6) circle (1.5pt) node[right] {\(q_3\)};
+        \draw[dashed] (0,0) -- (2.2,1.1) node[midway,above] {\(r_{12}\)};
+        \draw[dashed] (0,0) -- (2.8,-0.6) node[midway,below] {\(r_{13}\)};
+        \draw[dashed] (2.2,1.1) -- (2.8,-0.6) node[midway,right] {\(r_{23}\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\end{document}

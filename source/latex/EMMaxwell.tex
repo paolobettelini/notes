@@ -1,0 +1,128 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-maxwell}
+\genpage
+
+\section{Maxwell's Equations}
+
+\begin{snippet}{em-ampere-obstruction}
+    Extending the magnetostatic equation \(\nabla\times\vec H=\vec J_f\)
+    unchanged to varying fields would force
+    \[
+        \nabla\cdot\vec J_f=\nabla\cdot(\nabla\times\vec H)=0.
+    \]
+    Consider a wire feeding a capacitor plate. Charge accumulates on the plate,
+    so a volume surrounding it has more current entering than leaving.
+\end{snippet}
+
+\begin{snippet}{em-ampere-maxwell-figure-9893}
+    Take a segment of wire with insulated sides and uniform axial current
+    density at each end. The outward normal points against the current at the
+    entrance and along it at the exit. In time \(dt\) the charge in the wire changes by
+    \[
+        dQ=dq_1-dq_2=(J_1\Sigma_1-J_2\Sigma_2)\,dt.
+    \]
+    Thus the outward flux is \(J_2\Sigma_2-J_1\Sigma_1\).
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \draw (0,0) ellipse (0.35 and 0.8);
+    \draw (4,0) ellipse (0.35 and 0.8);
+    \draw (0,0.8) -- (4,0.8);
+    \draw (0,-0.8) -- (4,-0.8);
+    \draw[->,red,thick] (-0.9,0) -- (-0.2,0) node[midway,above] {\(dq_1\)};
+    \draw[->,red,thick] (4.2,0) -- (4.9,0) node[midway,above] {\(dq_2\)};
+    \draw[->,green!60!black] (0,-0.45) -- (-0.7,-0.45) node[left] {\(\hat{n}_1\)};
+    \draw[->,green!60!black] (4,-0.45) -- (4.7,-0.45) node[right] {\(\hat{n}_2\)};
+    \node at (0,-1.1) {\(\Sigma_1\)};
+    \node at (4,-1.1) {\(\Sigma_2\)};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\includesnpt{classical-divergence-theorem}
+
+\begin{snippetproposition}{em-continuity}{Charge conservation}
+    For a fixed volume \(\Omega\) with outward normal \(\hat n\),
+    \[
+        \frac d{dt}\int_\Omega\rho\,dV
+        =-\oint_{\partial\Omega}\vec J\cdot\hat n\,dA,
+        \qquad \partial_t\rho+\nabla\cdot\vec J=0.
+    \]
+    The same balance holds for free charge and its current \((\rho_f,\vec J_f)\).
+\end{snippetproposition}
+
+\begin{snippetproof}{em-continuity-proof}{em-continuity}{Charge conservation}
+    Conservation identifies the rate of loss of enclosed charge with the net
+    outward current, giving the integral identity. Moving the derivative inside
+    the fixed volume and applying the divergence theorem yields
+    \[
+        \int_\Omega(\partial_t\rho+\nabla\cdot\vec J)\,dV=0.
+    \]
+    For continuous integrands the identity on all volumes implies pointwise
+    equality. In particular a time-independent charge density requires
+    \(\nabla\cdot\vec J=0\).
+\end{snippetproof}
+
+\begin{snippetdefinition}{em-displacement-density-definition}{Displacement current density}
+    The \emph{displacement current density} is \(\vec J_d=\partial_t\vec D\).
+    Its flux through a fixed oriented surface \(S\) is the displacement current
+    \(I_d=d\Phi_D/dt\).
+\end{snippetdefinition}
+
+\begin{snippetproposition}{em-ampere-maxwell}{Displacement current}
+    The corrected circulation law is
+    \[\oint_{\partial S}\vec H\cdot d\vec s=I_f+\frac d{dt}\int_S\vec D\cdot\hat n\,dA\]
+    for fixed surfaces. Its right side is independent of the spanning surface.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-ampere-maxwell-proof}{em-ampere-maxwell}{Displacement current}
+    Start from the local Ampère–Maxwell law
+    \(\nabla\times\vec H=\vec J_f+\partial_t\vec D\).
+    Integrating over \(S\) and applying Stokes' theorem gives the circulation
+    formula with \(I_f=\int_S\vec J_f\cdot\hat n\,dA\).
+    By Gauss's law and charge conservation,
+    \[
+        \nabla\cdot(\vec J_f+\partial_t\vec D)
+        =\nabla\cdot\vec J_f+\partial_t\rho_f=0.
+    \]
+    Two surfaces with the same oriented rim form a closed surface when the second
+    orientation is reversed. The divergence theorem makes the difference of
+    their total currents zero.
+\end{snippetproof}
+
+\begin{snippetexample}{em-displacement-gap}{A charging capacitor}
+    Span a loop around the supply wire first by a disk cutting the wire,
+    then by a surface passing between the plates. In the ideal circuit model
+    the first measures conduction current \(I_f=\dot Q\). No free charge
+    crosses the insulating gap. Neglecting fringing, the normal displacement
+    there is \(D=Q/A\), so the second surface gives
+    \[
+        I_d=\frac{d}{dt}(DA)=\frac{dQ}{dt}.
+    \]
+    Both surfaces predict the same magnetic circulation.
+\end{snippetexample}
+
+\begin{snippettheorem}{em-maxwell-system}{Macroscopic Maxwell equations}
+    The four local laws are
+    \[\begin{aligned}\nabla\cdot\vec D&=\rho_f,&\nabla\cdot\vec B&=0,\\\nabla\times\vec E&=-\partial_t\vec B,&\nabla\times\vec H&=\vec J_f+\partial_t\vec D.\end{aligned}\]
+    In vacuum use \(\vec D=\epsilon_0\vec E\) and \(\vec H=\vec B/\mu_0\). Setting both time derivatives to zero recovers the static laws.
+\end{snippettheorem}
+
+\begin{snippet}{em-maxwell-vacuum-system}
+    For an isotropic, linear, homogeneous medium with instantaneous response
+    use \(\vec D=\epsilon\vec E\) and \(\vec B=\mu\vec H\).
+    In vacuum polarization and magnetization vanish, giving
+    \[
+        \begin{aligned}
+            \nabla\cdot\vec E&=\rho/\epsilon_0,&\nabla\cdot\vec B&=0,\\
+            \nabla\times\vec E&=-\partial_t\vec B,&
+            \nabla\times\vec B&=\mu_0\vec J+\mu_0\epsilon_0\partial_t\vec E.
+        \end{aligned}
+    \]
+    Even where \(\rho=0\) and \(\vec J=0\), the two curl equations still
+    couple the fields. This allows electromagnetic waves to propagate in vacuum.
+\end{snippet}
+
+\end{document}

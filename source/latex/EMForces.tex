@@ -1,0 +1,204 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,circuitikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds,arrows,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing}
+\begin{document}
+\id{em-forces}
+\genpage
+
+\section{Forces on Currents}
+
+\begin{snippettheorem}{em-laplace}{Force on a current element}
+    A thin wire carrying steady current \(i\) in an external magnetic
+    field experiences the force
+    \[
+        d\vec F=i\,d\vec s\times\vec B,\qquad
+        \vec F=i\int_P^Q d\vec s\times\vec B.
+    \]
+    The tangent element \(d\vec s\) follows conventional current.
+    This is the second elementary law of Laplace.
+\end{snippettheorem}
+
+\begin{snippet}{em-laplace-figure-7048}
+    The magnetic field points out of the page. At each marked element the red arrow follows the wire and the green arrow is the local magnetic force. Different parts of a curved wire can experience forces in different directions.
+\begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        \foreach \x in {-2,-1,0,1,2}{
+            \foreach \y in {-1,0,1}{
+                \fill[blue] (\x,\y) circle (1.4pt);
+            }
+        }
+        \draw[thick] plot[smooth] coordinates {(-2,-0.7) (-1.1,-0.25) (0,0) (1.1,0.25) (2,0.8)};
+        \draw[->,thick,red] (-1.4,-0.45) -- (-0.9,-0.2) node[below right] {\(d\vec{s}\)};
+        \draw[->,thick,green!60!black] (-0.9,-0.2) -- (-0.55,-0.9) node[right] {\(d\vec{F}\)};
+        \draw[->,thick,red] (0.8,0.2) -- (1.3,0.45) node[below right] {\(d\vec{s}\)};
+        \draw[->,thick,green!60!black] (1.3,0.45) -- (1.65,-0.25) node[right] {\(d\vec{F}\)};
+        \node at (-1.6,1.35) {\(\vec{B}\) out of the page};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproof}{em-laplace-proof}{em-laplace}{From the Lorentz force to a force on the wire}
+    Take an element of length \(ds\) and cross-section \(A\) containing
+    \(nA\,ds\) carriers of charge \(q_c\). Their random velocities
+    cancel in the mean. Summing the magnetic forces leaves
+    \[
+        d\vec F=nA\,ds\,q_c\vec v_d\times\vec B
+        =A\,ds\,\vec J\times\vec B.
+    \]
+    For electrons both \(q_c=-e\) and the direction of drift reverse
+    relative to positive carriers. In either case \(A\vec J=i\hat t\)
+    for uniform current density along the conventional tangent.
+    As \(d\vec s=\hat t\,ds\), the formula follows. The carriers transfer
+    this force to the material of the wire.
+\end{snippetproof}
+
+\begin{snippetproposition}{em-wire-endpoints}{A wire in a uniform field}
+    For a steady current from \(P\) to \(Q\) in a uniform magnetic field,
+    \[
+        \vec F=i\,\overrightarrow{PQ}\times\vec B.
+    \]
+    In particular, the net force on a closed circuit is zero.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-wire-endpoints-proof}{em-wire-endpoints}{Integrating along the conductor}
+    The constant magnetic field can be taken outside the integral,
+    \[
+        \vec F=i\left(\int_P^Q d\vec s\right)\times\vec B
+        =i(\vec r_Q-\vec r_P)\times\vec B.
+    \]
+    For a closed curve the displacement vanishes. In a nonuniform
+    field the integral generally depends on the entire path.
+\end{snippetproof}
+
+\begin{snippetexample}{em-straight-segment}{A straight segment at an angle}
+    A segment of length \(L\) oriented along \(\hat u\) carries
+    current \(i\). If \(\theta\) is the angle to the field,
+    \[
+        \vec F=iL\hat u\times\vec B,\qquad F=iLB\sin\theta.
+    \]
+\begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        \foreach \y in {-1,0,1}{
+            \draw[->,blue] (-2.2,\y) -- (2.2,\y) node[right] {\(\vec{B}\)};
+        }
+        \draw[thick,->] (-0.9,-1.1) -- (0.9,1.1) node[above] {\(\hat{u}\)};
+        \draw (0.9,0) arc[start angle=0,end angle=50.7,radius=0.9];
+        \node at (0.53,0.25) {\(\theta\)};
+    \end{tikzpicture}
+\end{center}
+    Parallel segments experience no force. Perpendicular segments
+    experience the largest force for a fixed current, length and field.
+\end{snippetexample}
+
+\begin{snippet}{em-laplace-figure-7119}
+    The green displacement joins the endpoints of the curved wire. Its length is generally shorter than the length of wire. Replacing the wire by this straight segment preserves the resultant force in the uniform field.
+\begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        \foreach \y in {-1,0,1}{
+            \draw[->,blue] (-2.5,\y) -- (2.5,\y) node[right] {\(\vec{B}\)};
+        }
+        \coordinate (P) at (-1.7,-1.1);
+        \coordinate (Q) at (1.25,1.1);
+        \draw[thick] plot[smooth] coordinates {(-1.7,-1.1) (-1.3,-0.2) (-0.2,0) (0.55,0.35) (1.25,1.1)};
+        \draw[->,green!60!black,thick] (P) -- (Q) node[pos=0.73,above left=8pt] {\(\overrightarrow{PQ}\)};
+        \node[below] at (P) {\(P\)};
+        \node[above] at (Q) {\(Q\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\section{Torque and magnetic moment}
+
+\begin{snippetdefinition}{em-magnetic-moment}{Magnetic dipole moment of a planar coil}
+    A planar coil of \(N\) turns, each of area \(\Sigma\), carrying current
+    \(i\) has magnetic moment
+    \[
+        \vec m=Ni\Sigma\hat n,\qquad [m]=\mathrm{A\,m^2}.
+    \]
+    Curl the fingers of the right hand along the current. The thumb
+    gives the oriented normal \(\hat n\).
+\end{snippetdefinition}
+
+\begin{snippet}{em-loop-torque-figure-7141}
+    The clockwise current gives a normal into the page. The horizontal sides run parallel or antiparallel to the field and feel no force. The right side is pushed out of the page and the left side into it. Their resultant vanishes, yet the two forces turn the loop.
+\begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        \draw[thick] (-1.7,-0.8) rectangle (1.7,0.8);
+        \draw[->,red,thick] (-1.7,0.8) -- (0,0.8) node[midway,above] {\(i\)};
+        \draw[->,red,thick] (1.7,0.8) -- (1.7,0) node[midway,right] {\(i\)};
+        \draw[->,red,thick] (1.7,-0.8) -- (0,-0.8) node[midway,below] {\(i\)};
+        \draw[->,red,thick] (-1.7,-0.8) -- (-1.7,0) node[midway,left] {\(i\)};
+        \draw[->,blue,thick] (-2.6,1.65) -- (2.6,1.65) node[right] {\(\vec B\)};
+        \node at (0,0) {\(\otimes\,\hat u_n\)};
+        \node[right] at (1.85,-0.45) {\(\odot\,\vec F_2\)};
+        \node[left] at (-1.85,0.45) {\(\otimes\,\vec F_4\)};
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproposition}{em-couple}{Moment of a couple}
+    Opposite forces \(\vec F_1=-\vec F_2\) applied at positions
+    \(\vec r_1,\vec r_2\) have torque
+    \(\vec\tau=(\vec r_2-\vec r_1)\times\vec F_2\) about any origin.
+\end{snippetproposition}
+
+\begin{snippetproof}{em-couple-proof}{em-couple}{Cancellation of the origin}
+    With positions measured from \(O\), the moments add to
+    \[
+        \vec\tau=\vec r_1\times(-\vec F_2)+\vec r_2\times\vec F_2
+        =\vec b\times\vec F_2,\qquad \vec b=\vec r_2-\vec r_1.
+    \]
+\begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (-1.4,0.45);
+        \coordinate (B) at (1.4,0.9);
+        \draw[->,thick] (O) -- (A) node[midway,below] {\(\vec{r}_1\)};
+        \draw[->,thick] (O) -- (B) node[midway,right] {\(\vec{r}_2\)};
+        \draw[->,green!60!black,thick] (A) -- ++(0,-1.0) node[below] {\(\vec{F}_1\)};
+        \draw[->,green!60!black,thick] (B) -- ++(0,1.0) node[above] {\(\vec{F}_2\)};
+        \draw[->,blue,thick] (A) -- (B) node[midway,above] {\(\vec{b}=\vec{r}_2-\vec{r}_1\)};
+        \node[below] at (O) {\(O\)};
+    \end{tikzpicture}
+\end{center}
+    A change of origin subtracts the same vector from both positions
+    and therefore leaves \(\vec b\) unchanged.
+\end{snippetproof}
+
+\begin{snippettheorem}{em-loop-torque}{Torque on a planar coil}
+    In a uniform external field a planar coil experiences torque
+    \[
+        \vec\tau=\vec m\times\vec B,\qquad
+        \|\vec\tau\|=Ni\Sigma B\sin\theta,
+    \]
+    where \(\theta\) is the angle between the coil normal and the field.
+\end{snippettheorem}
+
+\begin{snippetproof}{em-loop-torque-proof}{em-loop-torque}{Torque on a rectangle and a general loop}
+    First take a rectangle with two sides of length \(a\) perpendicular
+    to the field, separated by \(b\). The other two sides lie in the
+    plane spanned by \(\hat n\) and \(\vec B\). Their forces act along
+    the same line through their midpoints and cancel. Each side of
+    length \(a\) experiences force \(iaB\). The separation perpendicular
+    to these forces is \(b\sin\theta\), giving
+    \[
+        \|\vec\tau\|=iaB\,b\sin\theta=i\Sigma B\sin\theta.
+    \]
+    The right-hand rule gives direction \(\hat n\times\vec B\).
+    Tile a planar region with small rectangles oriented this way.
+    Currents on shared edges cancel, leaving the boundary current.
+    The torques add in proportion to area, yielding the same formula
+    in the limit for a general planar loop. Sum over the \(N\) turns.
+\end{snippetproof}
+
+\begin{snippetexample}{em-dipole-analogy}{Electric and magnetic dipoles}
+    An electric dipole has \(\vec p=q\vec a\) and torque
+    \(\vec p\times\vec E\). A current loop has \(\vec m=i\Sigma\hat n\)
+    and torque \(\vec m\times\vec B\). In either case the torque tends
+    to align the moment with the field. A small rotation away from
+    alignment produces a restoring torque. At opposite alignment the
+    torque also vanishes, but a small rotation grows, giving unstable
+    equilibrium.
+\end{snippetexample}
+
+\end{document}
