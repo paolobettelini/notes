@@ -1,0 +1,107 @@
+\documentclass[preview]{standalone}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{stellar}
+\usepackage{definitions}
+\usepackage{bettelini}
+\usepackage{tikz}
+
+\begin{document}
+
+\id{curve-regularity-exercises}
+\genpage
+
+\section{Exercises}
+
+\begin{snippetexercise}{descartes-folium-ex}{The folium of Descartes}
+    Study the parametrization
+    \[
+        \sigma(t)=\left(\frac{3t}{1+t^3},\frac{3t^2}{1+t^3}\right),
+        \qquad -1<t<+\infty.
+    \]
+    Prove that it is \regularcurve and \injective. Find the asymptote
+    and explain in what sense a second branch reaches the origin at infinity.
+    \begin{center}
+\begin{tikzpicture}[scale=0.75]
+            \clip (-4,-4) rectangle (4,4);
+            \draw[->] (-4,0) -- (4,0);
+            \draw[->] (0,-4) -- (0,4);
+            \draw[dashed] (-4,3) -- (3,-4);
+
+            \draw[red, thick, smooth, samples=300, domain=0:25, variable=\t]
+                plot ({3*\t/(1+\t*\t*\t)}, {3*\t*\t/(1+\t*\t*\t)});
+
+            \draw[gray, dashed, smooth, samples=300, domain=-12:-1.05, variable=\t]
+                plot ({3*\t/(1+\t*\t*\t)}, {3*\t*\t/(1+\t*\t*\t)});
+
+            \draw[red, thick, smooth, samples=300, domain=-0.95:0, variable=\t]
+                plot ({3*\t/(1+\t*\t*\t)}, {3*\t*\t/(1+\t*\t*\t)});
+        \end{tikzpicture}
+\end{center}
+    The red curve is the given branch. The grey dashed branch corresponds
+    to \(t<-1\) and is shown for comparison. The dashed line is the asymptote.
+\end{snippetexercise}
+
+\begin{snippetsolution}{descartes-folium-ex-sol}{The folium of Descartes}
+    Write \(\sigma=(x,y)\). The quotient rule gives
+    \[
+        \begin{aligned}
+            \sigma'(t)
+            &=\frac{(3(1+t^3)-9t^3,\,6t(1+t^3)-9t^4)}{(1+t^3)^2}\\
+            &=\frac{(3-6t^3,\,6t-3t^4)}{(1+t^3)^2}.
+        \end{aligned}
+    \]
+    The first component vanishes for \(t^3=1/2\), the second for
+    \(t=0\) or \(t^3=2\). These conditions are incompatible.
+    For \(x\ne0\) we recover \(t=y/x\). Only \(t=0\) gives \(x=0\),
+    proving injectivity.
+    As \(t\to-1^+\), both coordinates are unbounded, whereas
+    \[
+        x+y+1=\frac{3t(1+t)}{1+t^3}+1
+        =\frac{(t+1)^2}{1-t+t^2}\longrightarrow0.
+    \]
+    The asymptote is \(x+y+1=0\). At the other end
+    \(\lim_{t\to+\infty}\sigma(t)=(0,0)=\sigma(0)\).
+    The velocity at \(t=0\) is \((3,0)\). For the returning arc put \(u=1/t\).
+    Then
+    \[
+        \sigma(1/u)=\left(\frac{3u^2}{1+u^3},\frac{3u}{1+u^3}\right).
+    \]
+    Its extension through \(u=0\) has derivative \((0,3)\).
+    Adjoining the limiting endpoint gives a second preimage of the origin.
+    Extending through \(u=0\) to negative \(u\) supplies the other half
+    of the vertical branch and gives an ordinary node of the full folium.
+\end{snippetsolution}
+
+\begin{snippetexercise}{ordinary-node-ex}{An ordinary node}
+    Study \(\sigma(t)=(t^3-t,t^2-t)\) for \(t\in\realnumbers\).
+    Check regularity, find all self-intersections and determine the
+    tangent lines at the double point.
+    \begin{center}
+\begin{tikzpicture}[scale=0.5]
+            \draw[->] (-3,0) -- (6,0);
+            \draw[->] (0,-1.3) -- (0,3.3);
+
+            \draw[red, thick, smooth, samples=200, domain=-0.62:1.48, variable=\t]
+                plot ({3*(\t*\t*\t-\t)}, {3*(\t*\t-\t)});
+        \end{tikzpicture}
+\end{center}
+\end{snippetexercise}
+
+\begin{snippetsolution}{ordinary-node-ex-sol}{An ordinary node}
+    We have \(\sigma'(t)=(3t^2-1,2t-1)\). At \(t=1/2\) the first
+    component is \(-1/4\), so the curve is regular.
+    For \(t_1<t_2\), divide the two coordinate differences by \(t_1-t_2\).
+    Equality of the images becomes
+    \[
+        t_1^2+t_1t_2+t_2^2=1,\qquad t_1+t_2=1.
+    \]
+    The first left-hand side is \((t_1+t_2)^2-t_1t_2=1-t_1t_2\),
+    so the product is zero. Thus \(t_1=0,t_2=1\) and the unique
+    double point is \(\sigma(0)=\sigma(1)=(0,0)\).
+    The velocities \((-1,-1)\) and \((2,1)\) give the distinct lines
+    \(y=x\) and \(y=x/2\). The two branches cross transversely.
+\end{snippetsolution}
+
+\end{document}

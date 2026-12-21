@@ -1,0 +1,82 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{calc,arrows.meta,angles,positioning}
+\begin{document}
+\id{involutes}
+\genpage
+
+\section{Involutes}
+
+\begin{snippetdefinition}{plane-involute}{Involute}
+    Unwind a taut string from a cylinder. As the contact point moves along
+    the circumference, the free end traces an \emph{involute}.
+    More generally, for a unit-speed plane curve and constant \(c\), put
+    \[
+        I_c(s)=\sigma(s)+(c-s)T(s).
+    \]
+    The straight part has length \(|s-c|\). When \(s>c\) it points back along
+    the tangent. With an arbitrary parameter \(t\), use \(\sigma(t)+(c-s(t))T(t)\).
+    Differentiation gives \(\dot I_c=(c-s)\kappa N\), perpendicular to the string.
+\end{snippetdefinition}
+
+\begin{snippetcorollary}{recover-from-evolute}{Recovering a curve from its evolute}
+    On an interval where \(\dot\rho\ne0\), the original curve is an involute of its evolute.
+\end{snippetcorollary}
+
+\begin{snippetproof}{recover-from-evolute-proof}{recover-from-evolute}{Choosing the origin of arc length}
+    Write \(\varepsilon=\operatorname{sgn}(\dot\rho)\). Then \(s_C=\varepsilon\rho+c\)
+    and \(T_C=\varepsilon N\), so
+    \[
+        \sigma_C+(c-s_C)T_C=\sigma_C-\rho N=\sigma.
+    \]
+    For increasing radius choose \(c=0\). The arc coordinate \(s_C=\rho\)
+    then equals the distance from \(P_C\) to \(P\).
+\end{snippetproof}
+
+\begin{snippetexample}{unit-circle-involute}{Unwinding the unit circle}
+    Take \(\sigma(\theta)=(\cos\theta,\sin\theta)\) and release the string at \((1,0)\).
+    Since \(s=\theta\), its free end is
+    \[
+        I_0(\theta)=\sigma(\theta)-\theta T(\theta)
+        =(\cos\theta+\theta\sin\theta,\sin\theta-\theta\cos\theta).
+    \]
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[thick] (0,0) circle (1);
+
+\draw[thick, blue, domain=0:180, samples=100]
+    plot ({cos(\x) + \x*pi/180*sin(\x)}, {sin(\x) - \x*pi/180*cos(\x)});
+
+\draw[dashed] (0,1) -- ({pi/2}, 1);
+\draw[dashed] (-1,0) -- (-1, {pi});
+
+\draw[thin] (0,0) -- (0,1);
+\draw[thin] (0,0) -- (-1,0);
+
+\fill (1,0) circle (1.5pt);
+\fill ({pi/2}, 1) circle (1.5pt);
+\fill (-1, {pi}) circle (1.5pt);
+
+\fill (0,1) circle (1pt);
+\fill (-1,0) circle (1pt);
+            \end{tikzpicture}
+\end{center}
+    The radius and tangent are orthogonal unit vectors, so
+    \(\|I_0(\theta)\|=\sqrt{1+\theta^2}\sim|\theta|\) as \(|\theta|\to\infty\).
+\end{snippetexample}
+
+\begin{snippetexample}{logarithmic-spiral-involute}{A rotated spiral}
+    For \(\sigma(t)=e^t(\cos t,\sin t)\), measure arc length from the limiting pole.
+    \[
+        s(t)=\int_{-\infty}^t\sqrt2 e^u\,du=\sqrt2 e^t,\qquad
+        T(t)=\frac1{\sqrt2}(\cos t-\sin t,\sin t+\cos t).
+    \]
+    Subtract the unwound length along the tangent to obtain
+    \begin{align*}
+        I_0(t)&=e^t[(\cos t,\sin t)-(\cos t-\sin t,\sin t+\cos t)]\\
+        &=e^t(\sin t,-\cos t)=e^t(\cos(t-\pi/2),\sin(t-\pi/2)).
+    \end{align*}
+    This rotates the spiral clockwise through a quarter turn.
+\end{snippetexample}
+
+\end{document}

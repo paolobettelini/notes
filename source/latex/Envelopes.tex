@@ -15,6 +15,13 @@
 
 \section{Envelope curves}
 
+\begin{snippet}{envelope-regular-levels}
+    Suppose \(F\) is \(\continuityclass^1\) and \(\nabla_{x,y}F\ne0\) on its zero set.
+    For fixed \(t\), the implicit function theorem gives a local graph
+    \(y=y(x)\) if \(F_y\ne0\), or \(x=x(y)\) if \(F_x\ne0\).
+    Thus each level curve is regular and inherits the smoothness of \(F\).
+\end{snippet}
+
 \begin{snippetdefinition}{envelope-definition}{Envelope}
     A differentiable curve \(\sigma \colon I \fromto \realnumbers^2\)
     with non-zero derivative
@@ -28,7 +35,7 @@
 
 \begin{snippetproposition}{envelope-curve-equation}{Envelope curve equation}
     If \(\sigma(t) = (x(t), y(t))\) is the envelope of \(F(t,x,y)\),
-    then the points \((t,x(t), y(t))\) are solutions to the system 
+    then the points \((t,x(t), y(t))\) are solutions to the system
     \[
         \begin{cases}
             F(t,x(t), y(t)) = 0 \\
@@ -44,7 +51,7 @@
     \]
     Subsequently, the tangent condition tells us that
     \begin{align*}
-        0 &= \langle \gradient F(t,x(t), y(t)), \sigma'(t) \rangle \\
+        0 &= \langle \nabla_{x,y} F(t,x(t), y(t)), \sigma'(t) \rangle \\
         0 &= \frac{\partial F}{\partial x}(t, x(t), y(t))x'(t) + \frac{\partial F}{\partial y}(t, x(t), y(t))y'(t)
     \end{align*}
     which is orthogonality to the gradient.
@@ -56,7 +63,9 @@
         + \frac{\partial F}{\partial y}(t, x(t), y(t))y'(t)
     \end{align*}
     Thus, putting the two expressions together, the two partial derivative terms cancel out, leaving
-    the condition of the thesis.
+    the required equation \(F_t=0\).
+    Conversely, if a \regularcurve \curve solves both equations, the same identity
+    makes its velocity orthogonal to the spatial gradient, hence tangent to \(C_t\).
 \end{snippetproof}
 
 \begin{snippetexample}{envelope-curve-example1}{Envelope}
@@ -65,7 +74,7 @@
             \begin{tikzpicture}[scale=2]
                 \draw[->, thick] (-0.2, 0) -- (2.3, 0) node[right] {$x$};
                 \draw[->, thick] (0, -0.2) -- (0, 2.3) node[above] {$y$};
-                
+
                 \clip (-0.2, -0.2) rectangle (2.2, 2.2);
 
                 \foreach \t in {0.6, 1.0, 1.8, 3.0} {
@@ -98,7 +107,7 @@
     \]
     We derive \(t = 2x\) and substitute it
     to obtain \[4x^2y + x - 2x = 0\]
-    Simplifying, we conclude that the Cartesian equation of the envelope is \(4xy = 1\).
+    For \(t\ne0\) we obtain the regular parametrization \((t/2,1/(2t))\). We conclude that the Cartesian equation of the envelope is \(4xy = 1\).
     \wrapfill
 \end{snippetexample}
 
@@ -134,19 +143,57 @@
     where there is no solution.
 \end{snippetexample}
 
-\begin{snippetproposition}{envelope-curve-characterization1}{}
-    Let \(F(t, x,y) = 0\)
-    be a family of lines.
-    Then the envelope curve exists, and is non-constant, if and only if
-    \(F\) does not express a pencil of lines.
+\begin{snippetproposition}{envelope-curve-characterization1}{Envelopes of lines}
+    Let \(F=a(t)x+b(t)y+c(t)\) have \(\continuityclass^2\) coefficients on an interval
+    with \(\Delta=ab'-a'b\ne0\). The unique candidate is
+    \[
+        \gamma=\frac1\Delta(bc'-b'c,ca'-ac').
+    \]
+    It is constant \ifandonlyif the lines are concurrent.
+    It parametrizes an envelope on every interval where \(\gamma'\ne0\).
 \end{snippetproposition}
 
-\begin{snippetproof}{envelope-curve-characterization1-proof}{envelope-curve-characterization1}{}
-    \todo
+\begin{snippetproof}{envelope-curve-characterization1-proof}{envelope-curve-characterization1}{Solving the envelope equations}
+    The two equations read \(ax+by=-c\) and \(a'x+b'y=-c'\).
+    Cramer's rule gives the stated pair. If all lines pass through \(P\),
+    differentiating \(F(t,P)=0\) gives \(F_t(t,P)=0\), hence \(\gamma=P\) by uniqueness.
+    Conversely a constant solution belongs to every line.
+    A nonconstant solution has nonzero derivative somewhere and hence on an open
+    subinterval. There the converse of the envelope criterion applies.
 \end{snippetproof}
 
-\begin{snippetproposition}{curve-as-envelope-of-its-tangents}{}
+\begin{snippetexample}{line-envelope-singularities}{Degenerate families and singular points}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (-2,0)--(0,2);
+\draw (-1.5,0)--(0.5,2);
+\draw (-1,0)--(1,2);
+
+\begin{scope}[xshift=4cm]
+    \foreach \a in {0,35,70,110,145} {
+        \draw (0,0)--({1.5*cos(\a)},{1.5*sin(\a)});
+        \draw (0,0)--({-1.5*cos(\a)},{-1.5*sin(\a)});
+    }
+    \fill (0,0) circle (1.5pt);
+\end{scope}
+        \end{tikzpicture}
+\end{center}
+    For parallel lines the direction of \((a,b)\) is fixed, hence \(\Delta=0\).
+    Normalize the equation to \(Ax+By=h(t)\) with constant \(A,B\).
+    The derivative equation requires \(h'=0\) throughout the interval,
+    forcing all the lines to coincide. A pencil through a point
+    gives a constant candidate when \(\Delta\ne0\). Even without a common point,
+    \(y=tx+t^3\) gives \(x=-3t^2\) and \(y=-2t^3\).
+    The two regular branches meet in a cusp at \(t=0\).
+\end{snippetexample}
+
+\begin{snippetproposition}{curve-as-envelope-of-its-tangents}{Tangent lines}
     Every regular planar curve is the envelope of its family of tangent lines.
 \end{snippetproposition}
+
+\begin{snippetproof}{curve-as-envelope-of-its-tangents-proof}{curve-as-envelope-of-its-tangents}{Contact}
+    The line \(\sigma(t)+u\sigma'(t)\) passes through \(\sigma(t)\) at \(u=0\)
+    and its direction is precisely the velocity required by the definition.
+\end{snippetproof}
 
 \end{document}

@@ -1,0 +1,287 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{calc,arrows.meta,angles,positioning}
+\begin{document}
+\id{self-evolute-spirals}
+\genpage
+
+\section{Self-evolute logarithmic spirals}
+
+\begin{snippetproposition}{spiral-equiangular}{The equiangular property}
+    Write \(e_r(t)=(\cos t,\sin t)\) and \(e_\theta(t)=(-\sin t,\cos t)\).
+    For \(a>0\) the logarithmic spiral \(\sigma(t)=e^{at}e_r(t)\)
+    makes a constant angle \(\theta\in(0,\pi/2)\) with the radial direction.
+\begin{center}
+\begin{tikzpicture}[
+    scale=2.4,
+    line cap=round,
+    line join=round,
+    >={Latex[length=2mm,width=1.4mm]}
+]
+
+% parameters of the logarithmic spiral r = a e^{b\theta}
+\def\a{0.78}
+\def\b{0.20}
+
+% chosen points on the spiral
+\def\thP{50}
+\def\thQ{-50}
+
+% constant angle between radius and tangent
+\pgfmathsetmacro{\delta}{atan(1/\b)}
+
+% radii of the two points
+\pgfmathsetmacro{\rP}{\a*exp(\b*\thP*pi/180)}
+\pgfmathsetmacro{\rQ}{\a*exp(\b*\thQ*pi/180)}
+
+% tangent directions
+\pgfmathsetmacro{\tanP}{\thP+\delta}
+\pgfmathsetmacro{\tanQ}{\thQ+\delta}
+
+% mid angles for alpha labels
+\pgfmathsetmacro{\midP}{(\thP+\tanP)/2}
+\pgfmathsetmacro{\midQ}{(\thQ+\tanQ)/2}
+
+% key points
+\coordinate (O) at (0,0);
+\coordinate (P) at ({\rP*cos(\thP)},{\rP*sin(\thP)});
+\coordinate (Q) at ({\rQ*cos(\thQ)},{\rQ*sin(\thQ)});
+
+% axes
+\draw[thick,->] (-0.70,0) -- (1.55,0);
+\draw[thick,->] (0,-1.15) -- (0,1.25);
+
+% logarithmic spiral
+\draw[cyan!85!blue, line width=1pt, smooth, samples=260, variable=\t, domain=-280:95]
+    plot ({\a*exp(\b*\t*pi/180)*cos(\t)},
+        {\a*exp(\b*\t*pi/180)*sin(\t)});
+
+% red radii
+\draw[red, line width=1pt] (O) -- (P);
+\draw[red, line width=1pt] (O) -- (Q);
+
+% black continuations of the red radii
+\draw[black, line width=0.9pt] (P) -- ++(\thP:0.52);
+\draw[black, line width=0.9pt] (Q) -- ++(\thQ:0.52);
+
+% green tangents to the spiral
+\draw[green!70!black, line width=0.9pt] (P) -- ++(\tanP:0.48);
+\draw[green!70!black, line width=0.9pt] (Q) -- ++(\tanQ:0.48);
+
+% points
+\fill (P) circle (0.85pt);
+\fill (Q) circle (0.85pt);
+
+% labels
+\node[below left=1pt] at (O) {\(O\)};
+\node[right=2pt] at (P) {\(P\)};
+
+% equal-angle markers at P
+\draw[black, line width=0.6pt]
+    (P) ++(\thP:0.12)
+    arc[start angle=\thP,end angle=\tanP,radius=0.12];
+\draw[black, line width=0.6pt]
+    (P) ++(\thP:0.17)
+    arc[start angle=\thP,end angle=\tanP,radius=0.17];
+\node at ($(P)+(\midP:0.28)$) {\(\theta\)};
+
+% equal-angle markers at Q
+\draw[black, line width=0.6pt]
+    (Q) ++(\thQ:0.12)
+    arc[start angle=\thQ,end angle=\tanQ,radius=0.12];
+\draw[black, line width=0.6pt]
+    (Q) ++(\thQ:0.17)
+    arc[start angle=\thQ,end angle=\tanQ,radius=0.17];
+\node at ($(Q)+(\midQ:0.28)$) {\(\theta\)};
+
+        \end{tikzpicture}
+\end{center}
+\end{snippetproposition}
+
+\begin{snippetproof}{spiral-equiangular-proof}{spiral-equiangular}{Radial and transverse velocity}
+    Differentiating gives
+    \[
+        \sigma'=e^{at}(a\cos t-\sin t,a\sin t+\cos t)
+        =e^{at}(ae_r+e_\theta).
+    \]
+    Since the two directions are orthonormal, \(\|\sigma'\|=e^{at}\sqrt{1+a^2}\).
+    Thus
+    \[
+        \cos\theta=\frac{\langle\sigma,\sigma'\rangle}{\|\sigma\|\|\sigma'\|}
+        =\frac{ae^{2at}}{e^{2at}\sqrt{1+a^2}}=\frac a{\sqrt{1+a^2}}.
+    \]
+    The transverse component is positive, so \(\sin\theta=1/\sqrt{1+a^2}\).
+    The addition formulas now give \(T=\cos\theta\,e_r+\sin\theta\,e_\theta=e_r(t+\theta)\).
+\end{snippetproof}
+
+\begin{snippettheorem}{spiral-self-evolute}{Spirals that coincide with their evolutes}
+    For each integer \(n\ge1\) there is a unique \(a\in(0,1)\) satisfying
+    \[
+        \ln a=a(\pi/2-2n\pi).
+    \]
+    For that value, \(\sigma_C(t)=\sigma(t+\pi/2-2n\pi)\) on \(\realnumbers\).
+\end{snippettheorem}
+
+\begin{snippetproof}{spiral-self-evolute-proof}{spiral-self-evolute}{Enveloping the normals}
+    Put \(b=t+\theta\). The normal at \(\sigma(t)\) consists of points
+    \((X,Y)\) satisfying \(\langle(X,Y)-\sigma(t),T(t)\rangle=0\).
+    Its equation and its derivative at fixed \(X,Y\) give
+    \[
+        \begin{cases}
+            X\cos b+Y\sin b=e^{at}\cos\theta,\\
+            -X\sin b+Y\cos b=ae^{at}\cos\theta.
+        \end{cases}
+    \]
+    Resolve the point in the rotated orthonormal basis to obtain
+    \begin{align*}
+        \sigma_C(t)&=e^{at}\cos\theta\,[e_r(b)+ae_\theta(b)]\\
+        &=e^{at}\cos\theta\,[(\cos\theta-a\sin\theta)e_r(t)
+           +(\sin\theta+a\cos\theta)e_\theta(t)]\\
+        &=ae^{at}e_r(t+\pi/2).
+    \end{align*}
+    The candidate is regular. To reach the same direction on the original spiral
+    take \(t+\pi/2-2n\pi\). Equality of radii requires
+    \(e^{at+\ln a}=e^{a(t+\pi/2-2n\pi)}\), giving the stated equation.
+    For \(n\ge1\), \(\ln a+(2n\pi-\pi/2)a\) increases strictly from
+    \(-\infty\) to a positive value as \(a\) increases from zero to one.
+\end{snippetproof}
+
+\begin{snippetexample}{spiral-first-self-evolute}{The first intersection}
+    With \(n=1\), the graphs of \(y=\ln a\) and \(y=-3\pi a/2\)
+    intersect at \(\bar a\approx0.274411\).
+\begin{center}
+\begin{tikzpicture}[
+    scale=2.2,
+    line cap=round,
+    line join=round,
+    >={Latex[length=2mm,width=1.4mm]}
+]
+
+% intersection approximately solving ln(a)=-(3/2)pi a
+\def\abar{0.274411}
+\pgfmathsetmacro{\ybar}{ln(\abar)}
+
+% axes
+\draw[black, thick, ->] (-0.7,0) -- (2.7,0) node[right] {\(a\)};
+\draw[black, thick, ->] (0,-1.8) -- (0,1.7);
+
+% logarithm
+\draw[cyan!90!blue, line width=1pt, samples=200, smooth, domain=0.22:2.1]
+    plot (\x,{ln(\x)});
+\node[cyan!90!blue] at (2.10,1.42) {\(y=\ln(a)\)};
+
+% line y = -(3/2) pi a
+\draw[orange!90!red, line width=1pt, domain=-0.2:0.4]
+    plot (\x,{-1.5*pi*\x});
+\node[orange!90!red] at (1.40,-1.52) {\(y=-\frac{3}{2}\pi a\)};
+
+% dashed guides
+\draw[dashed] (\abar,0) -- (\abar,\ybar);
+\draw[dashed] (0,\ybar) -- (\abar,\ybar);
+
+% small ticks on x-axis
+\draw (1,0.03) -- (1,-0.03);
+\draw (\abar,0.03) -- (\abar,-0.03);
+
+% labels on axis
+\node[above right] at (0,0) {\(0\)};
+\node[above] at (\abar,0) {\(\bar a\)};
+\node[above] at (1,0) {\(1\)};
+
+\end{tikzpicture}
+\end{center}
+    Each normal at \(\sigma(t)\) is tangent to the same spiral at
+    \(\sigma(t-3\pi/2)\). The orange segments show the two directions at three points.
+\begin{center}
+\begin{tikzpicture}[
+    scale=2.2,
+    line cap=round,
+    line join=round,
+    >={Latex[length=2mm,width=1.4mm]}
+]
+
+% assi
+\draw[black, thick, ->] (-1.45,0) -- (2.55,0);
+\draw[black, thick, ->] (0,-1.65) -- (0,1.80);
+
+% spirale approssimativa per n=1: r = exp(a t)
+\def\spiralC{0.274411}
+
+\draw[cyan!90!blue, line width=1pt, smooth, samples=400, variable=\ang, domain=-950:130]
+    plot ({exp(\spiralC*\ang*pi/180)*cos(\ang)},
+          {exp(\spiralC*\ang*pi/180)*sin(\ang)});
+
+% piccoli riferimenti sugli assi
+\draw[black, line width=0.45pt] (-0.98,0.03) -- (-0.98,-0.03);
+\draw[black, line width=0.45pt] (1.88,0.03) -- (1.88,-0.03);
+\draw[black, line width=0.45pt] (-0.03,-0.98) -- (0.03,-0.98);
+
+% =========================
+% punto A
+% =========================
+\def\angA{-260}
+\pgfmathsetmacro{\thetaA}{\angA*pi/180}
+\pgfmathsetmacro{\radA}{exp(\spiralC*\thetaA)}
+\pgfmathsetmacro{\xA}{\radA*cos(\angA)}
+\pgfmathsetmacro{\yA}{\radA*sin(\angA)}
+\pgfmathsetmacro{\dxA}{\radA*(\spiralC*cos(\angA)-sin(\angA))}
+\pgfmathsetmacro{\dyA}{\radA*(\spiralC*sin(\angA)+cos(\angA))}
+\pgfmathsetmacro{\phiA}{atan2(\dyA,\dxA)}
+\coordinate (A) at (\xA,\yA);
+
+% =========================
+% punto B
+% =========================
+\def\angB{-110}
+\pgfmathsetmacro{\thetaB}{\angB*pi/180}
+\pgfmathsetmacro{\radB}{exp(\spiralC*\thetaB)}
+\pgfmathsetmacro{\xB}{\radB*cos(\angB)}
+\pgfmathsetmacro{\yB}{\radB*sin(\angB)}
+\pgfmathsetmacro{\dxB}{\radB*(\spiralC*cos(\angB)-sin(\angB))}
+\pgfmathsetmacro{\dyB}{\radB*(\spiralC*sin(\angB)+cos(\angB))}
+\pgfmathsetmacro{\phiB}{atan2(\dyB,\dxB)}
+\coordinate (B) at (\xB,\yB);
+
+% =========================
+% punto C
+% =========================
+\def\angC{35}
+\pgfmathsetmacro{\thetaC}{\angC*pi/180}
+\pgfmathsetmacro{\radC}{exp(\spiralC*\thetaC)}
+\pgfmathsetmacro{\xC}{\radC*cos(\angC)}
+\pgfmathsetmacro{\yC}{\radC*sin(\angC)}
+\pgfmathsetmacro{\dxC}{\radC*(\spiralC*cos(\angC)-sin(\angC))}
+\pgfmathsetmacro{\dyC}{\radC*(\spiralC*sin(\angC)+cos(\angC))}
+\pgfmathsetmacro{\phiC}{atan2(\dyC,\dxC)}
+\coordinate (C) at (\xC,\yC);
+
+% =========================
+% famiglia 1: tangenti
+% =========================
+\draw[orange!95!red, line width=0.95pt]
+    ($(A)+(\phiA+180:0.65)$) -- ($(A)+(\phiA:0.92)$);
+\draw[orange!95!red, line width=0.95pt]
+    ($(B)+(\phiB+180:0.82)$) -- ($(B)+(\phiB:1.00)$);
+\draw[orange!95!red, line width=0.95pt]
+    ($(C)+(\phiC+180:0.98)$) -- ($(C)+(\phiC:1.05)$);
+
+% =========================
+% famiglia 2: normali
+% =========================
+\draw[orange!95!red, line width=0.95pt]
+    ($(A)+(\phiA-90:0.28)$) -- ($(A)+(\phiA+90:0.56)$);
+\draw[orange!95!red, line width=0.95pt]
+    ($(B)+(\phiB-90:0.32)$) -- ($(B)+(\phiB+90:0.72)$);
+\draw[orange!95!red, line width=0.95pt]
+    ($(C)+(\phiC-90:0.36)$) -- ($(C)+(\phiC+90:0.86)$);
+
+% punti di incidenza
+\fill[orange!95!red] (A) circle (1.15pt);
+\fill[orange!95!red] (B) circle (1.15pt);
+\fill[orange!95!red] (C) circle (1.15pt);
+
+\end{tikzpicture}
+\end{center}
+\end{snippetexample}
+
+\end{document}

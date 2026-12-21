@@ -1,0 +1,73 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\begin{document}
+\id{circular-helices}
+\genpage
+
+\section{Circular helices}
+
+\begin{snippetexample}{helix-moving-frame}{The moving frame of a circular helix}
+    Let \(\sigma(t)=(\cos t,\sin t,at)\) with \(a>0\).
+    Its velocity \((-\sin t,\cos t,a)\) has constant norm \(v=\sqrt{1+a^2}\).
+    \begin{center}
+\begin{tikzpicture}
+                \path (-2.5,-2.5) rectangle (2.5,2.5);
+                \foreach \i in {0,1,2,3,4} {
+                    \draw[thick, blue!30!black, domain=\i*360:\i*360+180, variable=\t, samples=30]
+                        plot ({1.2*cos(\t)}, {0.3*sin(\t) + \t/450 - 2});
+                    \draw[ultra thick, blue!80!white, domain=\i*360+180:\i*360+360, variable=\t, samples=30]
+                        plot ({1.2*cos(\t)}, {0.3*sin(\t) + \t/450 - 2});
+                }
+            \end{tikzpicture}
+    \end{center}
+    Choosing \(s(0)=0\) gives \(s=vt\) and \(t=s/v\). The unit-speed curve is
+    \[
+        \widetilde\sigma(s)=(\cos(s/v),\sin(s/v),as/v).
+    \]
+    With \(t=s/v\), differentiation gives
+    \[
+        T(s)=\frac1v(-\sin t,\cos t,a),\qquad
+        \dot T(s)=\frac1{v^2}(-\cos t,-\sin t,0).
+    \]
+    Thus \(\kappa=1/v^2\). The principal normal points towards the axis and
+    the binormal has a constant vertical component.
+    \[
+        N=(-\cos t,-\sin t,0),\qquad B=T\times N=\frac1v(a\sin t,-a\cos t,1).
+    \]
+    Finally \(\dot B=a(\cos t,\sin t,0)/v^2=-aN/v^2\), so
+    \(\tau=a/(1+a^2)\) is constant as well.
+\end{snippetexample}
+
+\begin{snippetproposition}{circular-helix-classification}{Constant positive curvature and constant nonzero torsion}
+    A unit-speed \(\continuityclass^3\) space curve has constant
+    \(\kappa_0>0\) and \(\tau_0\ne0\) \ifandonlyif it is, up to a direct isometry
+    and a shift of arc length, a unit-speed arc of
+    \[
+        \alpha(t)=(A\cos t,A\sin t,Bt),\qquad
+        A=\frac{\kappa_0}{\kappa_0^2+\tau_0^2},\quad
+        B=\frac{\tau_0}{\kappa_0^2+\tau_0^2}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{circular-helix-classification-proof}{circular-helix-classification}{Determining the radius and pitch}
+    Start with any \(A\ne0\), \(B\ne0\). Direct differentiation gives
+    \begin{align*}
+        \alpha'&=(-A\sin t,A\cos t,B),\\
+        \alpha''&=(-A\cos t,-A\sin t,0),\\
+        \alpha^{(3)}&=(A\sin t,-A\cos t,0),\\
+        \alpha'\times\alpha''&=(AB\sin t,-AB\cos t,A^2).
+    \end{align*}
+    Hence \(v=\|\alpha'\|=\sqrt{A^2+B^2}\),
+    \(\|\alpha'\times\alpha''\|=|A|v\), and the scalar triple product is
+    \(A^2B(\sin^2t+\cos^2t)=A^2B\). Thus
+    \[
+        \kappa_\alpha=\frac{|A|v}{v^3}=\frac{|A|}{A^2+B^2},\qquad
+        \tau_\alpha=\frac{A^2B}{A^2v^2}=\frac{B}{A^2+B^2}.
+    \]
+    Conversely choose \(A>0\). Squaring and adding the two equations gives
+    \(A^2+B^2=1/(\kappa_0^2+\tau_0^2)\), yielding the stated parameters.
+    The curve \(s\mapsto\alpha((s-s_0)/v)\) has unit speed and the prescribed
+    invariants, so the classification theorem supplies the direct isometry.
+\end{snippetproof}
+
+\end{document}

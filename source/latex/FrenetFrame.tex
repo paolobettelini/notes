@@ -1,0 +1,99 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\begin{document}
+\id{frenet-frame}
+\genpage
+
+\section{The Frenet frame}
+
+\begin{snippetdefinition}{frenet-frame-definition}{Frenet frame}
+    Let \(\sigma\colon I\fromto\realnumbers^3\) be a biregular unit-speed
+    \(\continuityclass^2\) curve. The \emph{Frenet frame} at \(\sigma(s)\) consists
+    of the unit tangent, principal normal and binormal
+    \[
+        T=\dot\sigma,\qquad N=\ddot\sigma/\kappa,\qquad B=T\times N.
+    \]
+\end{snippetdefinition}
+
+\begin{snippet}{frenet-frame-orientation}
+    Differentiating \(\langle T,T\rangle=1\) gives \(T\perp N\).
+    Hence \(F=(T,N,B)\) is orthogonal with determinant
+    \(\langle T\times N,B\rangle=1\). The osculating plane is
+    \(\sigma(s)+\linearspan(T,N)\), with normal \(B\).
+    Each \(F\in SO(3)\) can be reached continuously from the identity
+    by increasing the angle of a rotation about its axis.
+\end{snippet}
+
+\begin{snippetproposition}{frenet-frame-parameter}{Computing the frame in any parameter}
+    For a biregular \(\continuityclass^2\) space curve with parameter \(t\)
+    and increasing arc coordinate \(s(t)\), the frame at \(s(t)\) is
+
+    \[
+        T=\frac{\sigma'}{\|\sigma'\|},\qquad
+        B=\frac{\sigma'\times\sigma''}{\|\sigma'\times\sigma''\|},\qquad
+        N=B\times T
+        =\frac{(\sigma'\times\sigma'')\times\sigma'}
+        {\|\sigma'\times\sigma''\|\,\|\sigma'\|}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{frenet-frame-parameter-proof}{frenet-frame-parameter}{Removing the speed}
+    Write \(v=ds/dt=\|\sigma'\|\). By the chain rule and \(\dot T=\kappa N\),
+
+    \[
+        \sigma'=vT,\qquad \sigma''=v'T+v^2\kappa N,\qquad
+        \sigma'\times\sigma''=v^3\kappa B.
+    \]
+    Since \(v,\kappa>0\), normalization yields \(T,B\).
+    The positive orientation gives \(B\times T=N\).
+\end{snippetproof}
+
+\begin{snippetdefinition}{space-curve-torsion}{Torsion}
+    For a biregular unit-speed \(\continuityclass^3\) space curve,
+    the \emph{torsion} is the real-valued \function
+    \(\tau(s)=-\langle\dot B(s),N(s)\rangle\).
+\end{snippetdefinition}
+
+\begin{snippettheorem}{frenet-serret-equations}{Frenet--Serret equations}
+    The frame of a biregular unit-speed \(\continuityclass^3\) space curve satisfies
+    \[
+        \dot T=\kappa N,\qquad \dot N=-\kappa T+\tau B,\qquad \dot B=-\tau N.
+    \]
+\end{snippettheorem}
+
+\begin{snippetproof}{frenet-serret-equations-proof}{frenet-serret-equations}{Differentiating the frame}
+    The first equation defines the principal normal. Since \(B\) has unit length,
+    \(\dot B\perp B\). Moreover,
+    \[
+        \dot B=\dot T\times N+T\times\dot N
+        =\kappa N\times N+T\times\dot N=T\times\dot N.
+    \]
+    Thus \(\dot B\perp T\), leaving only the component \(-\tau N\).
+    Finally differentiate \(N=B\times T\) to obtain
+    \[
+        \dot N=(-\tau N)\times T+B\times(\kappa N)=\tau B-\kappa T.
+    \]
+\end{snippetproof}
+
+\begin{snippetproposition}{space-curve-invariants-parameter}{Curvature and torsion in any parameter}
+    For a biregular \(\continuityclass^3\) space curve,
+
+    \[
+        \kappa=\frac{\|\sigma'\times\sigma''\|}{\|\sigma'\|^3},\qquad
+        \tau=\frac{\det(\sigma',\sigma'',\sigma^{(3)})}{\|\sigma'\times\sigma''\|^2}.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{space-curve-invariants-parameter-proof}{space-curve-invariants-parameter}{The binormal component}
+    With speed \(v\), the identity \(\sigma'\times\sigma''=v^3\kappa B\)
+    gives the curvature. Differentiate \(\sigma''=v'T+v^2\kappa N\).
+    Only \(v^2\kappa\,dN/dt\) contributes to the binormal component,
+    so \(\langle\sigma^{(3)},B\rangle=v^3\kappa\tau\). Hence
+    \[
+        \det(\sigma',\sigma'',\sigma^{(3)})
+        =\langle\sigma'\times\sigma'',\sigma^{(3)}\rangle
+        =v^6\kappa^2\tau=\|\sigma'\times\sigma''\|^2\tau.
+    \]
+\end{snippetproof}
+
+\end{document}

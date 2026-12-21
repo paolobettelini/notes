@@ -1,0 +1,212 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{calc,arrows.meta,patterns,patterns.meta}
+\begin{document}
+\id{dg-osculating-circles}
+\genpage
+
+\section{Osculating circles}
+
+\begin{snippetdefinition}{osculating-circle-definition}{Osculating plane and circle}
+    At \(s_0\) on a unit-speed \(\continuityclass^2\) curve with
+    \(\kappa_0=\kappa(s_0)>0\), put \(P=\sigma(s_0)\),
+    \(T=\dot\sigma(s_0)\) and \(N=\ddot\sigma(s_0)/\kappa_0\).
+    The \emph{osculating plane} and its inward half-plane are
+    \[
+        \Pi=P+\operatorname{span}\{T,N\},\qquad
+        \Pi^+=\{X\in\Pi\suchthat\langle X-P,N\rangle>0\}.
+    \]
+    The \emph{osculating circle} in \(\Pi\) has radius \(R=1/\kappa_0\)
+    and centre \(C=P+RN\).
+\end{snippetdefinition}
+
+\begin{snippet}{osculating-circle-half-plane}
+    The tangent at \(P\) divides the plane into two halves.
+    A tangent circle of radius \(R\) could have centre \(P+RN\) or
+    \(P-RN\). The acceleration selects the shaded half-plane \(\Pi^+\).
+    \begin{center}
+\begin{tikzpicture}[
+    scale=1,
+    line cap=round,
+    line join=round,
+    >={Latex[length=2mm,width=1.4mm]}
+]
+
+% colors
+\colorlet{planecol}{green!60!black}
+\colorlet{shadecol}{yellow!70!black}
+\colorlet{velcol}{cyan!90!blue}
+\colorlet{acccol}{red!80!orange}
+
+% angles
+\def\angT{47}   % direction of \dot\sigma
+\def\angN{137}  % normal direction = \angT + 90
+
+% main point
+\coordinate (P) at (0,0);
+
+% vectors
+\coordinate (T) at ($(P)+(\angT:1.75)$);
+\coordinate (A) at ($(P)+(\angN:1.45)$);
+
+% osculating circle center (so that the circle is tangent to the curve at P)
+\coordinate (C) at ($(P)+(\angN:0.88)$);
+
+% tilted plane \pi
+\coordinate (O) at (0.55,0.90);
+\coordinate (V1) at ($(O)+(-35:2.80)+(55:1.65)$);
+\coordinate (V2) at ($(O)+(145:2.80)+(55:1.65)$);
+\coordinate (V3) at ($(O)+(145:2.80)+(-125:1.65)$);
+\coordinate (V4) at ($(O)+(-35:2.80)+(-125:1.65)$);
+
+% shaded region:
+% inside the plane and on the LEFT side of the directed line with direction \dot\sigma(s_0)
+\begin{scope}
+    \clip (V1)--(V2)--(V3)--(V4)--cycle;
+    \coordinate (L1) at ($(P)+(\angT:8)$);
+    \coordinate (L2) at ($(P)+(\angT+180:8)$);
+    \path[
+        fill=yellow!10,
+        pattern={Lines[angle=0,distance=5pt,line width=0.35pt]},
+        pattern color=shadecol
+    ]
+        (L1) --
+        (L2) --
+        ($(L2)+(\angN:8)$) --
+        ($(L1)+(\angN:8)$) -- cycle;
+\end{scope}
+
+% plane boundary
+\draw[planecol, line width=1pt] (V1)--(V2)--(V3)--(V4)--cycle;
+\node[planecol] at ($(O)+(0,-1.68)$) {\(\Pi\)};
+
+% curve, tangent to the blue direction at P
+\draw[black, line width=1pt]
+    (-3.05,-1.60)
+    .. controls (-3.12,-0.70) and ($(P)+(\angT+180:0.75)$) ..
+    (P)
+    .. controls ($(P)+(\angT:0.75)$) and (0.55,1.72) ..
+    (1.05,2.23)
+    .. controls (1.42,2.56) and (2.02,2.88) ..
+    (2.72,3.28);
+
+% osculating circle
+\draw[acccol, line width=0.9pt] (C) circle (0.88);
+
+% vectors
+\draw[->, line width=1pt, velcol] (P) -- (T);
+\draw[->, line width=1pt, acccol] (P) -- (A);
+
+% right-angle marker: smaller
+\coordinate (Rt) at ($(P)!0.10!(T)$);
+\coordinate (Ra) at ($(P)!0.10!(A)$);
+\coordinate (Rq) at ($(Rt)+(Ra)-(P)$);
+\draw[black, line width=0.4pt] (Rt) -- (Rq) -- (Ra);
+
+% base point
+\fill[black] (P) circle (1.1pt);
+
+% labels
+\node[acccol] at (-1.65,1.65) {\(\ddot{\sigma}(s_0)\)};
+\node[velcol] at (1.86,1.03) {\(\dot{\sigma}(s_0)\)};
+\node[black] at (1.03,-0.18) {\(\sigma(s_0)\)};
+
+% yellow label + arrow to the shaded region
+\node[shadecol] at (-4.05,1.10) {\(\Pi^+\)};
+\draw[->, shadecol, line width=0.8pt]
+    (-2.95,0.98) to[out=0,in=180] (-1.45,0.42);
+
+\end{tikzpicture}
+    \end{center}
+\end{snippet}
+
+\begin{snippettheorem}{osculating-circle-contact}{Second-order contact}
+    Let \(\sigma\) be a unit-speed \(\continuityclass^3\) curve with
+    positive curvature at an interior parameter \(s_0\). Its osculating
+    circle is the unique circle admitting a unit-speed parametrization
+    \(\gamma\) for which
+    \[
+        \|\sigma(s)-\gamma(s)\|=\bigO(|s-s_0|^3)
+        \quad\text{as }s\to s_0.
+    \]
+\end{snippettheorem}
+
+\begin{snippetproof}{osculating-circle-contact-proof}{osculating-circle-contact}{Second-order contact}
+    With \(P,T,N,R,C\) as in the definition, put \(u=(s-s_0)/R\).
+    The parametrization
+    \[
+        \gamma(s)=C+R(T\sin u-N\cos u)
+    \]
+    has unit velocity norm. At \(s_0\) its position is \(P\), its
+    velocity is \(T\), and its acceleration points towards \(C\)
+    with magnitude \(1/R\).
+    \begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \draw (0,0) circle (1.35);
+    \fill (0,0) circle (1.2pt);
+    \fill (1.35,0) circle (1.2pt) node[right] {\(\sigma(s_0)\)};
+    \draw[->] (1.35,0) -- (0,0) node[below] {\(\ddot\gamma(s_0)\)};
+\end{tikzpicture}
+    \end{center}
+    Hence \(\ddot\gamma(s_0)=N/R=\ddot\sigma(s_0)\).
+    For \(v=\sigma-\gamma\) we have \(v(s_0)=\dot v(s_0)=\ddot v(s_0)=0\).
+    Taylor's formula gives \(v(s)=(s-s_0)^3w(s)\) with \(w\) locally bounded.
+    Conversely the cubic bound forces all three Taylor coefficients
+    through degree two to vanish. The common acceleration fixes both
+    \(R\) and \(N\), so the centre and the plane spanned by \(T,N\)
+    are uniquely determined.
+\end{snippetproof}
+
+\begin{snippet}{osculating-circle-three-points}
+    A second construction uses three nearby points on the same branch.
+    At a crossing the branch is specified by the parameter \(s_0\).
+    \begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \draw[smooth] (-1.9,-0.2) .. controls (-1.0,-0.8) and (-0.5,-0.49) .. (-0.2,-0.3)
+                  .. controls (-0.1,-0.22) and (0, -0.1) .. (0.1,0)
+                  .. controls (0.23,0.13) and (0.37,0.285) .. (0.5,0.42)
+                  .. controls (0.76,0.63) and (1.0,1.0) .. (1.8,1.25);
+    \draw[smooth] (-1.8,1.1) .. controls (-1.0,0.5) and (-0.1,0.05) .. (0.1,0)
+                  .. controls (0.4,-0.15) and (0.9,-0.1) .. (1.6,0.35);
+    \fill (-0.2,-0.3) circle (1.1pt);
+    \fill (0.1,0) circle (1.1pt);
+    \fill (0.5,0.42) circle (1.1pt);
+    \node[right] at (0.25,-0.55) {\(\sigma(s_0)\)};
+\end{tikzpicture}
+    \end{center}
+    The three parameters must tend to \(s_0\). Convergence of the points
+    alone could mix different branches.
+\end{snippet}
+
+\begin{snippetproposition}{osculating-circle-limit}{Limit of three-point circles}
+    For a unit-speed \(\continuityclass^2\) curve with \(\kappa(s_0)>0\),
+    the circumcircles through three distinct nearby parameters converge
+    to the osculating circle as all three parameters tend to \(s_0\).
+\end{snippetproposition}
+
+\begin{snippetproof}{osculating-circle-limit-proof}{osculating-circle-limit}{Limit of three-point circles}
+    Order the parameters \(s_1<s_2<s_3\), write \(P_i=\sigma(s_i)\),
+    \(h_i=s_i-s_1\) and \(u_i=(P_i-P_1)/h_i\) for \(i=2,3\).
+    Then \(u_2,u_3\to T\) and
+    \[
+        w=\frac{u_3-u_2}{h_3-h_2}\longrightarrow
+        \frac12\ddot\sigma(s_0).
+    \]
+    Indeed \(u_i=\int_0^1\dot\sigma(s_1+rh_i)\,dr\).
+    Taking the difference quotient under the integral gives the limit
+    \(\int_0^1 r\ddot\sigma(s_0)\,dr\) by continuity.
+    Thus \(u_2,w\) approach independent vectors and span the secant plane
+    directions for all sufficiently close triples.
+    For the circumcentre \(P_1+z\), equal distances give
+    \(2\langle z,u_i\rangle=h_i\|u_i\|^2\). Subtracting yields
+    \[
+        2\langle z,w\rangle=\|u_3\|^2+h_2\langle w,u_3+u_2\rangle\to1.
+    \]
+    Since \(z\) lies in the span of \(u_2,w\), these equations determine
+    its coefficients by an invertible Gram matrix with invertible limit.
+    The limiting vector is perpendicular to \(T\) and has inner product
+    one with \(\ddot\sigma(s_0)\), hence equals \(N/\kappa(s_0)\).
+    The centres, radii and planes therefore have the required limits.
+\end{snippetproof}
+
+\end{document}

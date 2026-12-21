@@ -1,0 +1,126 @@
+\documentclass[preview]{standalone}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{stellar}
+\usepackage{definitions}
+\usepackage{bettelini}
+\usepackage{tikz}
+
+\begin{document}
+
+\id{curve-arc-length}
+\genpage
+
+\section{Arc-length parametrization}
+
+\begin{snippetdefinition}{arc-length-parametrization-definition}{Arc-length parametrization}
+    A piecewise \(\continuityclass^1\) curve is \emph{parametrized by arc length}
+    if its speed on every piece is one. At an interior junction this means
+    \[
+        \|\sigma'_-(s)\|=\|\sigma'_+(s)\|=1.
+    \]
+    At an included endpoint only the derivative from within the interval is required.
+\end{snippetdefinition}
+
+\begin{snippet}{arc-length-distance-travelled}
+    For \(s_0<s_1\) in the parameter interval, the distance travelled is
+    \[
+        \curvelength\left(\sigma\big|_{[s_0,s_1]}\right)
+        =\int_{s_0}^{s_1}\|\sigma'(s)\|\,ds
+        =\int_{s_0}^{s_1}1\,ds=s_1-s_0.
+    \]
+    This measures the path followed, even if the endpoints coincide.
+\end{snippet}
+
+\begin{snippetproposition}{arc-length-parameter-uniqueness}{Uniqueness up to origin and orientation}
+    Suppose two unit-speed curves are related by a \(\continuityclass^1\)
+    change of parameter \(\widetilde\sigma(\widetilde s)=\sigma(\eta(\widetilde s))\)
+    between intervals. Then \(\eta(\widetilde s)=\pm\widetilde s+c\)
+    for a constant \(c\in\realnumbers\).
+\end{snippetproposition}
+
+\begin{snippetproof}{arc-length-parameter-uniqueness-proof}{arc-length-parameter-uniqueness}{Uniqueness up to origin and orientation}
+    Away from the breakpoints of either parametrization, the chain rule gives
+    \[
+        1=\|\widetilde\sigma'(\widetilde s)\|
+        =\|\sigma'(\eta(\widetilde s))\|\,|\eta'(\widetilde s)|
+        =|\eta'(\widetilde s)|.
+    \]
+    Continuity extends the identity across the breakpoints.
+    A continuous derivative on an interval taking values in \(\{-1,1\}\)
+    is constant. Integration gives the two possibilities.
+\end{snippetproof}
+
+\begin{snippettheorem}{arc-length-parameter-existence}{Existence of a unit-speed parametrization}
+    For a \regularcurve \(\sigma\colon[a,b]\fromto\realnumbers^n\),
+    the accumulated length
+    \[
+        s(t)=\int_a^t\|\sigma'(\tau)\|\,d\tau
+    \]
+    is a \(\continuityclass^1\) diffeomorphism onto
+    \(J=[0,\curvelength(\sigma)]\). Its inverse \(\eta\colon J\fromto[a,b]\)
+    gives the unit-speed parametrization \(\widetilde\sigma=\sigma\circ\eta\).
+\end{snippettheorem}
+
+\begin{snippetproof}{arc-length-parameter-existence-proof}{arc-length-parameter-existence}{Existence of a unit-speed parametrization}
+    The length formula identifies \(s(t)\) with the length of the restriction
+    to \([a,t]\). By the fundamental theorem of calculus,
+    \(s'(t)=\|\sigma'(t)\|>0\). Thus \(s\) increases strictly from zero
+    to \(\curvelength(\sigma)\), and its inverse is continuously differentiable.
+    Differentiating \(s(\eta(s))=s\) gives
+    \[
+        \widetilde\sigma'(s)
+        =\sigma'(\eta(s))\eta'(s)
+        =\frac{\sigma'(\eta(s))}{s'(\eta(s))}
+        =\frac{\sigma'(\eta(s))}{\|\sigma'(\eta(s))\|}.
+    \]
+    This vector has norm one.
+\end{snippetproof}
+
+\begin{snippet}{arc-length-notation}
+    We write \(t=\eta(s)\) for the inverse change of parameter.
+    Once the change is understood, \(\sigma(s)\) often abbreviates
+    \(\widetilde\sigma(s)=\sigma(\eta(s))\). Derivatives with respect to
+    \(s\) then refer to the unit-speed parametrization.
+\end{snippet}
+
+\subsection{Examples}
+
+\begin{snippetexample}{unit-speed-segment}{A segment}
+    Let \(P\ne Q\). For \(\sigma(t)=P+t(Q-P)\) on \([0,1]\),
+    \(\sigma'(t)=Q-P\), so \(s=t\|Q-P\|\). Consequently
+    \[
+        \widetilde\sigma(s)=P+s\frac{Q-P}{\|Q-P\|},
+        \qquad 0\leq s\leq\|Q-P\|.
+    \]
+    Its derivative is the unit vector from \(P\) to \(Q\).
+\end{snippetexample}
+
+\begin{snippetexample}{unit-speed-circle}{A circle}
+    For \(R>0\) let \(\sigma(t)=P+R(\cos t,\sin t)\) on \([0,2\pi]\).
+    The velocity \(R(-\sin t,\cos t)\) has norm \(R\), so
+    \(s(t)=\int_0^t R\,d\tau=Rt\) and \(\eta(s)=s/R\). Hence
+    \[
+        \widetilde\sigma(s)=P+R(\cos(s/R),\sin(s/R)),\qquad
+        0\leq s\leq2\pi R.
+    \]
+\end{snippetexample}
+
+\begin{snippetexample}{ellipse-arc-length-integral}{An ellipse}
+    For \(a>b>0\), the curve \(\sigma(t)=(a\cos t,b\sin t)\)
+    on \([0,2\pi]\) traces the ellipse
+    \(x^2/a^2+y^2/b^2=\cos^2t+\sin^2t=1\).
+    Its accumulated length is
+    \[
+        \begin{aligned}
+            s(t)&=\int_0^t\|(-a\sin\tau,b\cos\tau)\|\,d\tau\\
+            &=\int_0^t\sqrt{a^2\sin^2\tau+b^2\cos^2\tau}\,d\tau.
+        \end{aligned}
+    \]
+    This is an elliptic integral with no elementary primitive for \(a>b\).
+    Nevertheless \(s'(t)\geq b>0\), so its inverse \(\eta\) exists
+    and \((a\cos\eta(s),b\sin\eta(s))\) is a unit-speed parametrization.
+\end{snippetexample}
+
+\end{document}

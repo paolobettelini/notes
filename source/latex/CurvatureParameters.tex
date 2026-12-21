@@ -1,0 +1,122 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{calc,arrows.meta,patterns,patterns.meta}
+\begin{document}
+\id{dg-curvature-parameters}
+\genpage
+
+\section{Curvature in arbitrary parametrizations}
+
+\begin{snippetdefinition}{biregular-curve-definition}{Biregularity}
+    A \(\continuityclass^2\) curve \(\sigma\colon I\fromto\realnumbers^n\)
+    is \emph{biregular} at \(t_0\) if \(\sigma'(t_0)\) and
+    \(\sigma''(t_0)\) are linearly independent.
+\end{snippetdefinition}
+
+\begin{snippet}{biregular-curve-picture}
+    With a general parameter, the acceleration can change both speed
+    and direction. Biregularity requires a nonzero component transverse
+    to the tangent.
+    \begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \draw[smooth] (-2,0.7) .. controls (-1.0,1.18) and (-0.48,0.932) .. (0.1,1.08)
+                  .. controls (0.68,1.228) and (1.2,1.18) .. (1.8,0.6);
+    \fill (0.1,1.08) circle (1.2pt);
+    \draw[->] (0.1,1.08) -- (1.55,1.45) node[right] {\(\sigma'(t_0)\)};
+    \draw[->] (0.1,1.08) -- (-0.4,0.2) node[left] {\(\sigma''(t_0)\)};
+\end{tikzpicture}
+    \end{center}
+\end{snippet}
+
+\begin{snippettheorem}{curve-curvature-general-parameter}{Curvature from velocity and acceleration}
+    For a \(\continuityclass^2\) regular curve \(\sigma(t)\), let
+    \(\widetilde\sigma(s)=\sigma(\eta(s))\) be its unit-speed parametrization
+    with increasing arc length. At \(t=\eta(s)\), put \(v=\|\sigma'(t)\|\).
+    Then
+    \[
+        \begin{aligned}
+            \ddot{\widetilde\sigma}(s)
+            &=\frac{\sigma''}{v^2}
+             -\frac{\langle\sigma'',\sigma'\rangle}{v^4}\sigma',\\
+            \kappa(s)&=\frac{\sqrt{v^2\|\sigma''\|^2-
+                    \langle\sigma'',\sigma'\rangle^2}}{v^3}.
+        \end{aligned}
+    \]
+\end{snippettheorem}
+
+\begin{snippetproof}{curve-curvature-general-parameter-proof}{curve-curvature-general-parameter}{Differentiating the unit tangent}
+    Since \(ds/dt=v\), we have \(d/ds=v^{-1}d/dt\).
+    Differentiating \(v=\sqrt{\langle\sigma',\sigma'\rangle}\)
+    gives \(v'=\langle\sigma'',\sigma'\rangle/v\). Hence
+    \[
+        \ddot{\widetilde\sigma}
+        =\frac1v\frac d{dt}\left(\frac{\sigma'}v\right)
+        =\frac{v\sigma''-v'\sigma'}{v^3}
+        =\frac{\sigma''}{v^2}-\frac{\langle\sigma'',\sigma'\rangle}{v^4}\sigma'.
+    \]
+    Write \(A=\langle\sigma'',\sigma'\rangle\). Expanding the squared norm,
+    \[
+        \begin{aligned}
+            \kappa^2
+            &=\left\langle\frac{\sigma''}{v^2}-\frac{A\sigma'}{v^4},
+                          \frac{\sigma''}{v^2}-\frac{A\sigma'}{v^4}\right\rangle\\
+            &=\frac{\|\sigma''\|^2}{v^4}-\frac{2A^2}{v^6}
+                +\frac{A^2v^2}{v^8}
+             =\frac{v^2\|\sigma''\|^2-A^2}{v^6}.
+        \end{aligned}
+    \]
+    Taking the nonnegative square root proves the formula.
+\end{snippetproof}
+
+\begin{snippetproof}{curve-curvature-projection-proof}{curve-curvature-general-parameter}{Removing tangential acceleration}
+    First take \(t=as\) with \(a>0\). Then \(v=1/a\),
+    \(\dot{\widetilde\sigma}=a\sigma'(as)\) and
+    \(\ddot{\widetilde\sigma}=a^2\sigma''(as)\).
+    For a general inverse parameter \(t=\eta(s)\) the chain rule gives
+    \[
+        \ddot{\widetilde\sigma}=(\eta')^2\sigma''+\eta''\sigma'
+        =\alpha\sigma''+\beta\sigma',\qquad \alpha=1/v^2.
+    \]
+    Orthogonality to \(\sigma'\) forces
+    \[
+        0=\frac{\langle\sigma'',\sigma'\rangle}{v^2}+\beta v^2,
+        \qquad \beta=-\frac{\langle\sigma'',\sigma'\rangle}{v^4}.
+    \]
+    The resulting vector is the normal projection of \(\sigma''\)
+    divided by \(v^2\). By Pythagoras its squared norm is
+    \(v^{-4}(\|\sigma''\|^2-\langle\sigma'',\sigma'\rangle^2/v^2)\).
+\end{snippetproof}
+
+\begin{snippetcorollary}{curve-osculating-plane-parameters}{The osculating plane in the original parameter}
+    A regular \(\continuityclass^2\) curve is biregular at \(t_0\)
+    \ifandonlyif \(\kappa(s(t_0))>0\). In that case its osculating plane is
+    \[
+        \Pi=\sigma(t_0)+\operatorname{span}\{\sigma'(t_0),\sigma''(t_0)\}.
+    \]
+    Both accelerations point into the same half-plane bounded by the tangent.
+\end{snippetcorollary}
+
+\begin{snippetproof}{curve-osculating-plane-parameters-proof}{curve-osculating-plane-parameters}{The osculating plane in the original parameter}
+    The normal projection vanishes precisely when the velocity and
+    acceleration are dependent. Otherwise the identities
+    \[
+        \sigma'=v\dot{\widetilde\sigma},\qquad
+        \sigma''=v'\dot{\widetilde\sigma}+v^2\ddot{\widetilde\sigma}
+    \]
+    show that both pairs span the same plane of directions.
+    The normal coefficient \(v^2\) is positive.
+    \begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \draw (-1.4,0.2) -- (1.6,0.2) -- (2.9,1.55) -- (-0.1,1.55) -- cycle;
+    \fill[opacity=0.12] (-1.4,0.2) -- (1.6,0.2) -- (2.9,1.55) -- (-0.1,1.55) -- cycle;
+    \draw[smooth] (0.25,-0.35) .. controls (0.3,0.3) and (0.55,0.85) .. (1.05,0.95)
+                  .. controls (1.55,1.05) and (2.15,1.55) .. (2.5,1.4);
+    \fill (1.05,0.95) circle (1.2pt);
+    \draw[->] (1.05,0.95) -- (2.05,1.15) node[right] {\(\sigma'(t_0)\)};
+    \draw[->] (1.05,0.95) -- (0.90,1.70) node[left] {\(\ddot{\widetilde\sigma}\)};
+    \draw[->] (1.05,0.95) -- (1.55,1.65) node[above] {\(\sigma''\)};
+\end{tikzpicture}
+    \end{center}
+\end{snippetproof}
+
+\end{document}

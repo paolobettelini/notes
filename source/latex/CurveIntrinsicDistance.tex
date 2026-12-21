@@ -1,0 +1,81 @@
+\documentclass[preview]{standalone}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{stellar}
+\usepackage{definitions}
+\usepackage{bettelini}
+\usepackage{tikz}
+
+\begin{document}
+
+\id{curve-intrinsic-distance}
+\genpage
+
+\section{Intrinsic distance}
+
+\begin{snippetproposition}{piecewise-curve-length}{Length of a piecewise smooth curve}
+    For a piecewise \(\continuityclass^1\) curve
+    \(\sigma\colon[a,b]\fromto\realnumbers^n\),
+    \[
+        \curvelength(\sigma)=\int_a^b\|\sigma'(t)\|\,dt
+        \geq\|\sigma(b)-\sigma(a)\|.
+    \]
+    The integral adds the contributions of the pieces, with
+    \(\|\sigma'(t)\|=\sqrt{\langle\sigma'(t),\sigma'(t)\rangle}\).
+\end{snippetproposition}
+
+\begin{snippetproof}{piecewise-curve-length-proof}{piecewise-curve-length}{Length of a piecewise smooth curve}
+    Inserting the breakpoints into any partition can only increase the
+    polygonal length by the triangle inequality. Conversely, partitions
+    on the pieces combine into one partition. Taking suprema therefore
+    adds the lengths of the pieces. Applying the length formula on each
+    gives the integral. The fundamental theorem of calculus on the pieces
+    gives a telescoping sum, hence
+    \[
+        \|\sigma(b)-\sigma(a)\|
+        =\left\|\int_a^b\sigma'(t)\,dt\right\|
+        \leq\int_a^b\|\sigma'(t)\|\,dt.
+    \]
+\end{snippetproof}
+
+\begin{snippetexample}{segment-length-euclidean-distance}{A straight segment}
+    For \(\sigma(t)=P+t(Q-P)\) on \([0,1]\), the velocity is \(Q-P\).
+    Thus \(\curvelength(\sigma)=\int_0^1\|Q-P\|\,dt=\|Q-P\|\).
+    The lower bound is attained whenever the whole segment is admissible.
+\end{snippetexample}
+
+\begin{snippetdefinition}{curve-intrinsic-distance-definition}{Intrinsic distance}
+    Let \(X\subseteq\realnumbers^n\) be a \set in which any two points
+    can be joined by a piecewise \(\continuityclass^1\) curve.
+    Write \(\mathcal A_X(P,Q)\) for the family of such curves in \(X\)
+    from \(P\) to \(Q\) on compact intervals. Their \emph{intrinsic distance} is
+    \[
+        d_X(P,Q)=\inf_{\sigma\in\mathcal A_X(P,Q)}\curvelength(\sigma).
+    \]
+\end{snippetdefinition}
+
+\begin{snippetproposition}{curve-intrinsic-metric}{The intrinsic metric}
+    If \(X\subseteq\realnumbers^n\) is connected by piecewise
+    \(\continuityclass^1\) paths, then \((X,d_X)\) is a \metricspace
+    and \(d_X(P,Q)\geq\|P-Q\|\).
+\end{snippetproposition}
+
+\begin{snippetproof}{curve-intrinsic-metric-proof}{curve-intrinsic-metric}{The intrinsic metric}
+    The admissible family is nonempty and each length is finite.
+    Every path has length at least \(\|P-Q\|\), hence the infimum
+    is nonnegative and can vanish only for \(P=Q\). The constant path
+    gives \(d_X(P,P)=0\).
+    Reversal \(\widetilde\sigma(t)=\sigma(a+b-t)\) preserves length
+    and exchanges the two families, proving symmetry.
+    For paths from \(P\) to \(Q\) and from \(Q\) to \(R\), concatenation gives
+    \[
+        d_X(P,R)\leq\curvelength(\sigma_1*\sigma_2)
+        =\curvelength(\sigma_1)+\curvelength(\sigma_2).
+    \]
+    Taking the infimum first over \(\sigma_1\) and then over \(\sigma_2\)
+    gives \(d_X(P,R)\leq d_X(P,Q)+d_X(Q,R)\).
+    No minimizing path is needed for this argument.
+\end{snippetproof}
+
+\end{document}

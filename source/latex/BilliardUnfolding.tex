@@ -1,0 +1,141 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{angles,arrows.meta}
+
+\begin{document}
+\id{dg-billiard-unfolding}
+\genpage
+
+\section{Unfolding and reflection groups}
+
+\begin{snippet}{billiard-unfolding-grid}
+    Instead of reflecting the ray, reflect the table in the side it hits.
+    In the reflected copy the two legs line up, since the second reflection
+    restores the original normal component. Repeating this construction
+    tiles the plane with copies of the rectangle.
+    \begin{center}
+\begin{tikzpicture}[scale=0.85, >=stealth]
+        \def\A{2.4}
+        \def\B{1.3}
+
+        \foreach \i in {0,1,2,3,4} {
+            \draw[thick] ({\i*\A},0) -- ({\i*\A},{3*\B});
+        }
+
+        \foreach \j in {0,1,2,3} {
+            \draw[thick] (0,{\j*\B}) -- ({4*\A},{\j*\B});
+        }
+
+        \draw[very thick, blue] ({0.35*\A},{0.45*\B}) -- ({3.85*\A},{2.65*\B});
+
+        \node at ({0.5*\A},{0.12*\B}) {$a$};
+        \node at ({1.5*\A},{0.12*\B}) {$a$};
+
+        \node at ({-0.18*\A},{0.5*\B}) {$b$};
+        \node at ({-0.18*\A},{1.5*\B}) {$b$};
+        \node at ({-0.18*\A},{2.5*\B}) {$b$};
+    \end{tikzpicture}
+\end{center}
+    Folding the sheet along the grid sends a straight ray back to a broken
+    line on the original table. Conversely, the starting point and oriented
+    initial velocity determine a unique unfolded ray.
+\end{snippet}
+
+\begin{snippetdefinition}{billiard-folding-definition}{Folding map}
+    For \(L>0\) put \(F_L(s)=\min_{j\in\integers}|s-2jL|\).
+    The \emph{folding map} for an \(a\times b\) table is
+    \[
+        \pi\colon\realnumbers^2\fromto S,\qquad
+        \pi(x,y)=(F_a(x),F_b(y)).
+    \]
+\end{snippetdefinition}
+
+\begin{snippet}{billiard-folding-velocity}
+    On \([0,L]\) we have \(F_L(s)=s\), and on \([L,2L]\) we have
+    \(F_L(s)=2L-s\). The pattern repeats with period \(2L\).
+    Its slope changes sign precisely at multiples of \(L\).
+    Thus \(\sigma(t)=\pi(P_0+tv)\) satisfies the reflection rule in
+    physical time. At a grid vertex both slopes change sign.
+\end{snippet}
+
+\begin{snippetproposition}{billiard-periodic}{Commensurable slopes}
+    For the folded trajectory of an interior point with \(v_x\ne0\),
+    suppose \(\mu=v_y/v_x=mb/(na)\), where \(m,n\in\integers\)
+    and \(n>0\). Then \(2na/|v_x|\) is a period.
+\end{snippetproposition}
+
+\begin{snippetproof}{billiard-periodic-proof}{billiard-periodic}{Commensurable slopes}
+    Write \(\delta=\operatorname{sgn}(v_x)\). Rescale time so that the
+    unfolded ray has velocity \(\delta(na,mb)\). Its slope is still
+    \(mb/(na)\). At parameter \(2\),
+    \[
+        X(2)=x_0+\delta n(2a),\qquad
+        Y(2)=y_0+\delta m(2b).
+    \]
+    Both coordinates differ from the initial ones by full folding periods.
+    The position and the signs of the folding derivatives agree with
+    their initial values. Only finitely many grid lines were crossed.
+    In physical time the horizontal distance \(2na\) takes \(2na/|v_x|\).
+    This includes horizontal shots with \(m=0\).
+\end{snippetproof}
+
+\subsection{The reflection group}
+
+\begin{snippetdefinition}{billiard-reflection-group-definition}{Grid reflections}
+    For \(n,m\in\integers\) the reflections in \(x=na\) and \(y=mb\) are
+    \[
+        \iota_{na}(x,y)=(2na-x,y),\qquad
+        \jmath_{mb}(x,y)=(x,2mb-y).
+    \]
+    Let \(\mathcal R\) be the \set of all these reflections and
+    \(G=\langle\mathcal R\rangle\subseteq\operatorname{Isom}(\realnumbers^2)\).
+    \begin{center}
+\begin{tikzpicture}[scale=0.85, >=stealth]
+        \draw[thick] (-0.4,0) -- (5.2,0);
+        \draw[thick] (-0.4,1.6) -- (5.2,1.6);
+        \draw[thick] (0,-0.4) -- (0,2.0);
+        \draw[thick] (2,-0.4) -- (2,2.0);
+        \draw[thick] (4,-0.4) -- (4,2.0);
+        \node[below right] at (0,0) {$0$};
+        \node[below right] at (2,0) {$a$};
+        \node[below right] at (4,0) {$2a$};
+        \node[left] at (0,0) {$0$};
+        \node[left] at (0,1.6) {$b$};
+        \draw[->] (0.6,-0.25) arc[start angle=200,end angle=340,radius=0.35];
+        \draw[->] (2.6,-0.25) arc[start angle=200,end angle=340,radius=0.35];
+        \draw[->] (4.6,-0.25) arc[start angle=200,end angle=340,radius=0.35];
+        \node at (0.2,-0.65) {$\iota_0$};
+        \node at (2.2,-0.65) {$\iota_a$};
+        \node at (4.2,-0.65) {$\iota_{2a}$};
+        \node[left] at (-0.45,0) {$\jmath_0$};
+        \node[left] at (-0.45,1.6) {$\jmath_b$};
+    \end{tikzpicture}
+\end{center}
+\end{snippetdefinition}
+
+\begin{snippetproposition}{billiard-orbit-space}{The table as an orbit space}
+    The folding map identifies \(\realnumbers^2/G\) homeomorphically with \(S\).
+    The translations in \(G\) form the \subgroup
+    \(N=\langle T_x,T_y\rangle\cong\integers^2\), where
+    \[
+        T_x(x,y)=(x+2a,y),\qquad T_y(x,y)=(x,y+2b).
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{billiard-orbit-space-proof}{billiard-orbit-space}{The table as an orbit space}
+    Composing parallel reflections gives \(T_x=\iota_a\circ\iota_0\)
+    and \(T_y=\jmath_b\circ\jmath_0\). Every element of \(G\) has the form
+    \[
+        (x,y)\longmapsto(\varepsilon_x x+2na,\varepsilon_y y+2mb),
+        \qquad \varepsilon_x,\varepsilon_y\in\{-1,1\}.
+    \]
+    These maps are closed under composition, contain the generators and
+    are obtained by sign changes followed by translations. The translations
+    correspond to both signs being positive, with independent integer exponents.
+    Since \(F_L(s)=F_L(t)\) exactly when \(s=\pm t+2jL\) for some integer
+    \(j\), the fibres of \(\pi\) are precisely the orbits.
+    The induced continuous bijection has continuous inverse sending a
+    point of \(S\) to its orbit, the restriction of the quotient map.
+\end{snippetproof}
+
+\end{document}

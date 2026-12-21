@@ -1,0 +1,61 @@
+\documentclass[preview]{standalone}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{stellar}
+\usepackage{definitions}
+\usepackage{bettelini}
+\usepackage{tikz}
+
+\begin{document}
+
+\id{curve-arc-length-exercises}
+\genpage
+
+\section{Exercises}
+
+\begin{snippetexercise}{logarithmic-spiral-length-ex}{Logarithmic spiral}
+    Parametrize \(\sigma(t)=e^t(\cos t,\sin t)\), \(t\in\realnumbers\),
+    by arc length, choosing the limiting point as \(t\to-\infty\)
+    as the origin of the length parameter. Find the length up to \(t=0\).
+    \begin{center}
+\begin{tikzpicture}[scale=0.5]
+            \draw[->] (-4.2,0) -- (4.6,0) node[right] {\(x\)};
+            \draw[->] (0,-4.2) -- (0,4.6) node[above] {\(y\)};
+            \draw[red, thick, smooth, samples=300, domain=-8:1.4]
+                plot ({exp(\x)*cos(\x r)},{exp(\x)*sin(\x r)});
+            \fill (1,0) circle (1.5pt) node[below right] {\(1\)};
+        \end{tikzpicture}
+\end{center}
+\end{snippetexercise}
+
+\begin{snippetsolution}{logarithmic-spiral-length-ex-sol}{Logarithmic spiral}
+    Differentiating the radial and angular factors gives
+    \[
+        \sigma'(t)=e^t(\cos t-\sin t,\sin t+\cos t).
+    \]
+    The mixed terms cancel, so
+    \[
+        \|\sigma'(t)\|
+        =e^t\sqrt{(\cos t-\sin t)^2+(\sin t+\cos t)^2}
+        =\sqrt2\,e^t.
+    \]
+    The origin is approached but never reached. The improper integral
+    \[
+        s(t)=\int_{-\infty}^t\sqrt2\,e^\tau\,d\tau=\sqrt2\,e^t
+    \]
+    ranges over \((0,+\infty)\). Solving gives \(e^t=s/\sqrt2\)
+    and \(\eta(s)=\log(s/\sqrt2)\), hence
+    \[
+        \widetilde\sigma(s)=\frac{s}{\sqrt2}
+        \left(\cos\left(\log\frac{s}{\sqrt2}\right),
+        \sin\left(\log\frac{s}{\sqrt2}\right)\right).
+    \]
+    Despite infinitely many turns, the length up to \(t=0\) is finite,
+    \[
+        \curvelength\left(\sigma\big|_{(-\infty,0]}\right)
+        =\lim_{A\to-\infty}\int_A^0\sqrt2\,e^t\,dt=\sqrt2.
+    \]
+\end{snippetsolution}
+
+\end{document}

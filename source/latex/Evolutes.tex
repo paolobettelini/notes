@@ -1,0 +1,133 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{calc,arrows.meta,angles,positioning}
+\begin{document}
+\id{evolutes}
+\genpage
+
+\section{Evolutes}
+
+\begin{snippetdefinition}{plane-centre-of-curvature}{Centre of curvature}
+    At \(P=\sigma(t)\) with nonzero curvature, the centre of curvature \(P_C\)
+    is the centre of the osculating circle. It lies on the normal at distance
+    \(\rho=1/\kappa\), on the side of the tangent towards which the acceleration points.
+\begin{center}
+\begin{tikzpicture}[>=latex]
+\def\a{-0.25}
+\def\b{0.57735}
+\def\c{1}
+\def\xoff{-1}
+\draw[blue, ultra thick, smooth, domain=-3:1.8] plot (\x, {\a*(\x-\xoff)^2 + \b*(\x-\xoff) + \c});
+\node[blue, above right] at (1.5, 0.7) {$\sigma$};
+\coordinate (P) at (-1, 1);
+\fill (P) circle (2.5pt);
+\node[above left] at (P) {$P$};
+\draw[thick] ($(P) - (1.5, {1.5*\b})$) -- ($(P) + (2.8, {2.8*\b})$);
+\coordinate (sigma_end) at ($(P) + (2.8, {2.8*\b})$);
+\node[below right] at (sigma_end) {$\sigma'$};
+\coordinate (Pc) at ($(P) + (-60:3.0792)$);
+\fill (Pc) circle (2.5pt);
+\node[below right] at (Pc) {$P_C$};
+\draw[dashed, thick] (P) -- (Pc);
+\path (P) -- (Pc) node[midway, right, xshift=3pt] {$1/\kappa$};
+\draw ($(P) + (30:0.3)$) -- ($(P) + (30:0.3) + (-60:0.3)$) -- ($(P) + (-60:0.3)$);
+        \end{tikzpicture}
+\end{center}
+\end{snippetdefinition}
+
+\begin{snippetdefinition}{plane-evolute}{Evolute}
+    The \emph{evolute} \(\sigma_C\) traces the centres of curvature of a regular
+    plane curve. For any regular parameter, apply the Gram--Schmidt process. Remove the tangential component
+    of the acceleration and normalize the remainder to obtain the principal normal.
+
+    \[
+        T=\frac{\sigma'}{\|\sigma'\|},\qquad
+        W=\sigma''-\langle\sigma'',T\rangle T,\qquad N=\frac W{\|W\|}.
+    \]
+    \[
+        \rho=\frac1\kappa,\qquad P_C=\sigma+\rho N=\sigma_C.
+    \]
+    Indeed, differentiating \(\sigma'=\|\sigma'\|T\) gives \(W=\|\sigma'\|^2\kappa N\).
+\end{snippetdefinition}
+
+\begin{snippetproposition}{evolute-speed}{Arc length and direction of the evolute}
+    Let \(\sigma\) be a unit-speed \(\continuityclass^3\) plane curve with \(\kappa>0\).
+    Dots denote derivatives with respect to \(s\). The nondecreasing arc coordinate is
+    \[
+        s_C(s)=\int_{s_0}^s|\dot\rho(u)|\,du.
+    \]
+    The evolute is regular precisely where \(\dot\rho\ne0\), with unit tangent
+    \(T_C=\operatorname{sgn}(\dot\rho)N\).
+\end{snippetproposition}
+
+\begin{snippetproof}{evolute-speed-proof}{evolute-speed}{Differentiating the moving frame}
+    Since \(\dot T=\kappa N\), differentiating the orthogonality relations gives
+
+    \begin{align*}
+        0&=\tfrac12\frac{d}{ds}\langle N,N\rangle=\langle\dot N,N\rangle,\\
+        0&=\frac{d}{ds}\langle N,T\rangle
+          =\langle\dot N,T\rangle+\langle N,\kappa N\rangle
+          =\langle\dot N,T\rangle+\kappa.
+    \end{align*}
+    In the plane \(T,N\) form a basis, hence \(\dot N=-\kappa T\). Thus
+
+    \[
+        \frac{d\sigma_C}{ds}=T+\dot\rho N+\rho\dot N
+        =(1-\rho\kappa)T+\dot\rho N=\dot\rho N.
+    \]
+    Taking norms yields \(ds_C/ds=|\dot\rho|\). Dividing by this speed
+    wherever positive gives the asserted tangent. In particular, if \(\dot\rho>0\),
+    then \(s_C=\rho+C\) and \(T_C=N\).
+\end{snippetproof}
+
+\begin{snippetcorollary}{evolute-normal-envelope}{Envelope of the normals}
+    On every regular arc the evolute envelopes the normal lines of \(\sigma\).
+\end{snippetcorollary}
+
+\begin{snippetproof}{evolute-normal-envelope-proof}{evolute-normal-envelope}{Contact with the normal}
+    The point \(\sigma_C(s)\) lies on \(\sigma(s)+uN(s)\) at \(u=\rho(s)\).
+    Its velocity is parallel to this line. For a circle the radius is constant,
+    so all the normals meet at a single centre and the evolute degenerates.
+\end{snippetproof}
+
+\begin{snippetexample}{cosine-evolute}{Normals at inflection points}
+    For a graph \(y=f(x)\) the centre is
+    \((x,f(x))+(1+f'^2)(-f',1)/f''\). For \(f(x)=\cos x\) this gives
+
+    \[
+        \sigma_C(x)=\left(x-(1+\sin^2 x)\tan x,
+        \cos x-\frac{1+\sin^2 x}{\cos x}\right).
+    \]
+    \begin{center}
+\begin{tikzpicture}[>=latex, scale=1.2]
+\clip (-3.5, -2.5) rectangle (3.5, 2.5);
+
+\draw[blue, ultra thick, smooth, samples=100, domain=-4:4] plot (\x, {cos(\x*180/pi)});
+
+\coordinate (I1) at (-1.5708, 0);
+\coordinate (I2) at (1.5708, 0);
+\fill (I1) circle (2pt) node[below] {$I_1$};
+\fill (I2) circle (2pt) node[below] {$I_2$};
+
+\draw[red, thick] (-4, 2.429) -- (2, -3.571);
+\draw[red, thick] (-2, -3.571) -- (4, 2.429);
+
+\draw[green!50!black, dashed, thick, smooth, samples=80, domain=-1.5:1.5]
+    plot ({\x - tan(\x*180/pi)*(1+(sin(\x*180/pi))^2)}, {cos(\x*180/pi) - (1+(sin(\x*180/pi))^2)/cos(\x*180/pi)});
+
+\draw[green!50!black, dashed, thick, smooth, samples=80, domain=1.65:4.5]
+    plot ({\x - tan(\x*180/pi)*(1+(sin(\x*180/pi))^2)}, {cos(\x*180/pi) - (1+(sin(\x*180/pi))^2)/cos(\x*180/pi)});
+
+\draw[green!50!black, dashed, thick, smooth, samples=80, domain=-4.5:-1.65]
+plot ({\x - tan(\x*180/pi)*(1+(sin(\x*180/pi))^2)}, {cos(\x*180/pi) - (1+(sin(\x*180/pi))^2)/cos(\x*180/pi)});
+    \end{tikzpicture}
+\end{center}
+    Write \((X,Y)=\sigma_C(x)\). As \(x\to\pi/2\), the terms in
+    \(Y-X\) containing \(1/\cos x\) combine to
+    \((1+\sin^2 x)(\sin x-1)/\cos x\to0\).
+    Hence \(Y-X\to-\pi/2\) while \(|Y|\to\infty\).
+    By symmetry \(Y+X\to-\pi/2\) at \(-\pi/2\).
+    The red normals at the inflections are asymptotes of the dashed evolute.
+\end{snippetexample}
+
+\end{document}

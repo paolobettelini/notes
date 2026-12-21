@@ -1,0 +1,168 @@
+\documentclass[preview]{standalone}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{stellar}
+\usepackage{definitions}
+\usepackage{bettelini}
+\usepackage{tikz}
+
+\begin{document}
+
+\id{barycentric-coordinates}
+\genpage
+
+\section{Barycentric coordinates}
+
+\begin{snippetdefinition}{affine-combination-definition}{Affine and convex combinations}
+    An \emph{affine combination} of points \(P_0,\ldots,P_k\) of a real
+    \affinespace is a point
+    \[
+        P=\sum_{i=0}^k\lambda_i P_i,\qquad
+        \lambda_i\in\realnumbers,\qquad \sum_{i=0}^k\lambda_i=1.
+    \]
+    The combination is \emph{convex} if all the coefficients are nonnegative.
+\end{snippetdefinition}
+
+\begin{snippet}{affine-combination-origin}
+    With origin \(O\), the expression means
+    \(O+\sum_i\lambda_i\overrightarrow{OP_i}\).
+    Replacing \(O\) by \(O+v\) changes the result by
+    \((1-\sum_i\lambda_i)v=0\). For two distinct points \(A,B\),
+    \[
+        (1-t)A+tB=A+t\overrightarrow{AB}
+    \]
+    describes their line for \(t\in\realnumbers\) and their segment for
+    \(0\leq t\leq1\).
+\end{snippet}
+
+\begin{snippetdefinition}{barycentric-coordinates-definition}{Barycentric coordinates}
+    Given \affinelyindependent points \(P_0,\ldots,P_k\), the
+    \emph{barycentric coordinates} of a point in their affine span
+    are the coefficients of its affine combination of these points.
+\end{snippetdefinition}
+
+\begin{snippetproposition}{barycentric-coordinate-uniqueness}{From parameters to barycentric coordinates}
+    Let \(L=P_0+U\) and let \(u_1,\ldots,u_k\) be a basis of \(U\).
+    Set \(P_i=P_0+u_i\) for \(1\leq i\leq k\).
+    Each point of \(L\) has unique barycentric coordinates relative
+    to \(P_0,\ldots,P_k\).
+\end{snippetproposition}
+
+\begin{snippetproof}{barycentric-coordinate-uniqueness-proof}{barycentric-coordinate-uniqueness}{From parameters to barycentric coordinates}
+    Choose any \(P_0\in L\). The parametrization
+    \(\Phi\colon\realnumbers^k\fromto L\) gives
+    \[
+        \begin{aligned}
+            \Phi(\lambda_1,\ldots,\lambda_k)
+            &=P_0+\sum_{i=1}^k\lambda_i u_i\\
+            &=\left(1-\sum_{i=1}^k\lambda_i\right)P_0
+              +\sum_{i=1}^k\lambda_i(P_0+u_i).
+        \end{aligned}
+    \]
+    The basis determines the last \(k\) coefficients uniquely from
+    \(\overrightarrow{P_0P}\). The remaining coefficient must be
+    \(\lambda_0=1-\sum_{i=1}^k\lambda_i\).
+\end{snippetproof}
+
+\section{Barycentres}
+
+\begin{snippetdefinition}{finite-barycentre-definition}{Barycentre}
+    The \emph{barycentre} of \(k+1\) equally weighted points in a real
+    \affinespace is their arithmetic mean
+    \[
+        G=\frac{1}{k+1}\sum_{i=0}^k P_i.
+    \]
+    The points need not be \affinelyindependent.
+\end{snippetdefinition}
+
+\begin{snippetproposition}{triangle-barycentre-medians}{The medians of a triangle}
+    The three medians of a nondegenerate triangle \(ABC\) meet at its
+    barycentre \(G\). If \(D\) is the midpoint of \(BC\), then \(AG=2GD\).
+    The same ratio holds on each median.
+    \begin{center}
+        \begin{tikzpicture}[scale=1.1]
+            \coordinate (A) at (0,2);
+            \coordinate (B) at (-2,0);
+            \coordinate (C) at (2,0);
+            \coordinate (D) at (0,0);
+            \coordinate (E) at (1,1);
+            \coordinate (F) at (-1,1);
+            \coordinate (G) at (0,{2/3});
+
+            \coordinate (H) at (0,{4/3});
+            \coordinate (I) at (-1,{1/3});
+            \coordinate (L) at (1,{1/3});
+
+            \draw[thick] (A)--(B)--(C)--cycle;
+            \draw[blue] (A)--(D);
+            \draw[blue] (B)--(E);
+            \draw[blue] (C)--(F);
+
+            \fill (A) circle (1.5pt) node[above] {\(A\)};
+            \fill (B) circle (1.5pt) node[below left] {\(B\)};
+            \fill (C) circle (1.5pt) node[below right] {\(C\)};
+            \fill (G) circle (1.5pt) node[above right] {\(G\)};
+            \fill (D) circle (1pt) node[below] {\(D\)};
+
+            \fill[red!80!black] (H) circle (1.4pt);
+            \fill[red!80!black] (I) circle (1.4pt);
+            \fill[red!80!black] (L) circle (1.4pt);
+        \end{tikzpicture}
+    \end{center}
+    The red points mark the other trisection point on each median.
+\end{snippetproposition}
+
+\begin{snippetproof}{triangle-barycentre-medians-proof}{triangle-barycentre-medians}{Grouping the vertices}
+    Choose an origin and write \(D=(B+C)/2\). Then
+    \[
+        G=\frac13(A+B+C)=\frac13 A+\frac23\left(\frac{B+C}{2}\right)
+        =\frac13 A+\frac23 D.
+    \]
+    Thus \(G\) lies at parameter \(2/3\) on \(AD\), so
+    \(AG=\frac23 AD\) and \(GD=\frac13 AD\).
+    For the midpoints \(E,F\) of \(AC,AB\), respectively,
+    \[
+        G=\frac13 B+\frac23 E=\frac13 C+\frac23 F.
+    \]
+    The medians therefore meet at \(G\), and two distinct intersecting
+    lines have only one common point.
+\end{snippetproof}
+
+\begin{snippet}{triangle-barycentre-masses}
+    Place a unit mass at each vertex. Replacing the two masses at \(B,C\)
+    by a mass of two units at \(D\) preserves the centre of mass.
+    The weights at \(A,D\) are now \(1,2\), which explains the ratio.
+\end{snippet}
+
+\begin{snippetproof}{triangle-barycentre-line-proof}{triangle-barycentre-medians}{Intersecting the opposite side}
+    Label the vertices \(P_0,P_1,P_2\). On the line through \(P_0\)
+    and \(G\) we have
+    \[
+        (1-t)P_0+tG=\left(1-\frac{2t}{3}\right)P_0
+        +\frac t3P_1+\frac t3P_2.
+    \]
+    The coefficient of \(P_0\) vanishes exactly at \(t=3/2\).
+    The other coefficients are then both \(1/2\), so the line meets
+    the opposite side at its midpoint
+    \(M=(P_1+P_2)/2=-P_0/2+3G/2\).
+    Solving gives \(G=P_0/3+2M/3\).
+    Cyclically permuting the vertices gives all three medians,
+    whose intersection is unique by affine independence.
+\end{snippetproof}
+
+\begin{snippetproposition}{simplex-median-ratio}{Medians of a simplex}
+    In a \(k\)-simplex with \(k\geq1\), the barycentre divides each
+    segment from a vertex to the barycentre of the opposite face
+    in the ratio \(k:1\), measured from the vertex.
+\end{snippetproposition}
+
+\begin{snippetproof}{simplex-median-ratio-proof}{simplex-median-ratio}{Medians of a simplex}
+    The face opposite \(P_i\) has barycentre \(G_i=k^{-1}\sum_{j\ne i}P_j\).
+    Hence \(G=(P_i+kG_i)/(k+1)\). The parameter on \(P_iG_i\)
+    is \(k/(k+1)\), giving the ratio \(k:1\).
+    For a tetrahedron each \(G_i\) is the barycentre of a triangle,
+    and the ratio is \(3:1\).
+\end{snippetproof}
+
+\end{document}

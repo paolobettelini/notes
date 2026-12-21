@@ -1,0 +1,146 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{calc,arrows.meta,patterns,patterns.meta}
+\begin{document}
+\id{dg-curvature}
+\genpage
+
+\section{Curvature}
+
+\begin{snippet}{curve-curvature-notation}
+    A dot denotes differentiation with respect to arc length \(s\).
+    A prime denotes differentiation with respect to an arbitrary parameter \(t\).
+    When both occur, \(\sigma(t)\) is the original curve and
+    \(\widetilde\sigma(s)=\sigma(\eta(s))\) is its unit-speed parametrization.
+\end{snippet}
+
+\begin{snippetdefinition}{curve-curvature-definition}{Curvature}
+    Let \(\sigma\colon I\fromto\realnumbers^n\) be a unit-speed
+    \(\continuityclass^2\) curve. Its unit tangent is \(T=\dot\sigma\).
+    Its \emph{curvature} is the nonnegative \function
+    \[
+        \kappa(s)=\|\dot T(s)\|=\|\ddot\sigma(s)\|.
+    \]
+    Where \(\kappa>0\), the \emph{principal normal} is \(N=\ddot\sigma/\kappa\).
+\end{snippetdefinition}
+
+\begin{snippetproposition}{curve-bilinear-product-rule}{Differentiating a bilinear map}
+    For a fixed \bilinearmap
+    \(B\colon\realnumbers^n\times\realnumbers^m\fromto\realnumbers^r\)
+    and differentiable curves \(\sigma,\xi\) in the respective factors,
+    \[
+        \frac{d}{dt}B(\sigma,\xi)=B(\sigma',\xi)+B(\sigma,\xi').
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{curve-bilinear-product-rule-proof}{curve-bilinear-product-rule}{Differentiating a bilinear map}
+    Choose bases \(u_i,v_j,w_k\) of the three spaces. Writing
+    \(B(u_i,v_j)=\sum_k\lambda_{ij}^k w_k\) gives
+    \[
+        B(\sigma,\xi)=\sum_{i,j,k}\lambda_{ij}^k\sigma_i\xi_j w_k.
+    \]
+    The coefficients are constant. Differentiating each product gives
+    \(\sigma_i'\xi_j+\sigma_i\xi_j'\), and grouping the two sums proves the rule.
+\end{snippetproof}
+
+\begin{snippetproposition}{curve-constant-speed-orthogonality}{Velocity and acceleration}
+    A \(\continuityclass^2\) curve on an interval has constant speed
+    \ifandonlyif \(\langle\sigma',\sigma''\rangle=0\) everywhere.
+    In particular \(\langle\dot\sigma,\ddot\sigma\rangle=0\) at unit speed.
+\end{snippetproposition}
+
+\begin{snippetproof}{curve-constant-speed-orthogonality-proof}{curve-constant-speed-orthogonality}{Velocity and acceleration}
+    By bilinearity and symmetry,
+    \[
+        \frac{d}{dt}\|\sigma'\|^2
+        =\langle\sigma'',\sigma'\rangle+\langle\sigma',\sigma''\rangle
+        =2\langle\sigma',\sigma''\rangle.
+    \]
+    The squared speed is constant precisely when its derivative vanishes.
+    At unit speed we differentiate \(\langle\dot\sigma,\dot\sigma\rangle=1\).
+\end{snippetproof}
+
+\begin{snippet}{curve-normal-acceleration-picture}
+    At unit speed the tangent changes only in direction. Where the
+    curvature is positive, the acceleration \(\kappa N\) points toward
+    the side to which the curve bends.
+    \begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \draw[smooth]
+        (-2,0.9) .. controls (-1.1,0.45) and (-0.5,0.15) .. (0,0.15)
+        .. controls (0.5,0.15) and (1.1,0.45) .. (2,0.9);
+
+    \fill (0,0.15) circle (1.2pt);
+    \draw[->] (0,0.15) -- (1.6,0.15) node[right] {\(\dot\sigma\)};
+    \draw[->] (0,0.15) -- (0,1.45) node[above] {\(\ddot\sigma\)};
+    \draw (0,0.15) rectangle +(0.18,0.18);
+\end{tikzpicture}
+    \end{center}
+\end{snippet}
+
+\begin{snippetproposition}{zero-curvature-line}{Zero curvature}
+    A unit-speed \(\continuityclass^2\) curve on an interval has
+    \(\kappa\equiv0\) \ifandonlyif \(\sigma(s)=P+sv\) with \(\|v\|=1\).
+\end{snippetproposition}
+
+\begin{snippetproof}{zero-curvature-line-proof}{zero-curvature-line}{Zero curvature}
+    The affine formula gives \(\dot\sigma=v\) and \(\ddot\sigma=0\).
+    Conversely \(\kappa\equiv0\) implies \(\ddot\sigma\equiv0\).
+    Integrating twice gives a constant velocity and the stated line.
+\end{snippetproof}
+
+\begin{snippetexample}{circle-curvature-example}{A circle}
+    For centre \(O\) and radius \(R>0\), write
+    \[
+        \begin{aligned}
+            \sigma(s)&=O+R(\cos(s/R),\sin(s/R)),\\
+            \dot\sigma(s)&=(-\sin(s/R),\cos(s/R)),\\
+            \ddot\sigma(s)&=-R^{-1}(\cos(s/R),\sin(s/R)).
+        \end{aligned}
+    \]
+    The velocity has norm one and the acceleration points to the centre.
+    Hence \(\kappa=1/R\).
+\end{snippetexample}
+
+\begin{snippetproposition}{plane-constant-curvature-circle}{Constant positive curvature in the plane}
+    A unit-speed \(\continuityclass^2\) plane curve on an interval with
+    constant curvature \(\kappa>0\) lies on a circle of radius \(1/\kappa\).
+\end{snippetproposition}
+
+\begin{snippetproof}{plane-constant-curvature-circle-proof}{plane-constant-curvature-circle}{Constant positive curvature in the plane}
+    Let \(J(x,y)=(-y,x)\). Orthogonality gives \(\dot T=cJT\)
+    where \(c=\langle\dot T,JT\rangle\) is continuous and \(|c|=\kappa\).
+    Its sign cannot change, so \(c\) is constant. Then
+    \[
+        \frac{d}{ds}\left(\sigma+\frac{JT}{c}\right)
+        =T+J^2T=0.
+    \]
+    The fixed point in parentheses is at distance \(1/|c|\) from the curve.
+\end{snippetproof}
+
+\begin{snippetexample}{scaled-helix-curvature}{A circular helix}
+    For \(R>0\) and \(a\ne0\), put \(\sigma(t)=R(\cos t,\sin t,at)\).
+    Its velocity is \(R(-\sin t,\cos t,a)\), of constant norm
+    \(M=R\sqrt{\sin^2t+\cos^2t+a^2}=R\sqrt{1+a^2}\).
+    With \(s=Mt\), differentiating \(\widetilde\sigma(s)=\sigma(s/M)\) gives
+    \[
+        \begin{aligned}
+        \dot{\widetilde\sigma}(s)&=\frac R M(-\sin(s/M),\cos(s/M),a),\\
+        \ddot{\widetilde\sigma}(s)&=\frac R{M^2}(-\cos(s/M),-\sin(s/M),0).
+        \end{aligned}
+    \]
+    Thus \(\|\dot{\widetilde\sigma}\|=1\) and
+    \(\kappa=R/M^2=1/(R(1+a^2))\).
+    \begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \draw[->] (0,0) -- (-1.2,-0.8) node[below] {\(x\)};
+    \draw[->] (0,0) -- (1.6,0) node[right] {\(y\)};
+    \draw[->] (0,0) -- (0,2.8) node[above] {\(z\)};
+    \draw[smooth, samples=120, domain=0:6.2] plot ({0.55*cos(\x r)},{0.25*sin(\x r)+0.35*\x});
+\end{tikzpicture}
+    \end{center}
+    The helix rises by \(2\pi Ra\) per turn. Its constant positive
+    curvature illustrates why the preceding converse requires planarity.
+\end{snippetexample}
+
+\end{document}

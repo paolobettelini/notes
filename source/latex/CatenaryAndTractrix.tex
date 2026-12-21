@@ -1,0 +1,69 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{calc,arrows.meta,angles,positioning}
+\begin{document}
+\id{catenary-and-tractrix}
+\genpage
+
+\section{The catenary and the tractrix}
+
+\begin{snippetexample}{catenary-unwinding}{The tractrix as an involute}
+    Start at the lowest point of a catenary of scale \(a>0\).
+    Its velocity is \(a(1,\sinh u)\), giving the signed arc coordinate and unit tangent
+
+    \[
+        \sigma(u)=a(u,\cosh u),\qquad
+        \|\sigma'(u)\|=a\sqrt{1+\sinh^2u}=a\cosh u.
+    \]
+    \[
+        s(u)=\int_0^u a\cosh v\,dv=a\sinh u,\qquad
+        T(u)=\left(\frac1{\cosh u},\tanh u\right).
+    \]
+    Unwinding from \(u=0\) produces the \emph{tractrix}
+
+    \begin{align*}
+        \tau(u)&=\sigma(u)-s(u)T(u)\\
+        &=a\left(u-\tanh u,\cosh u-\frac{\sinh^2 u}{\cosh u}\right)\\
+        &=a\left(u-\tanh u,\frac1{\cosh u}\right).
+    \end{align*}
+    \begin{center}
+\begin{tikzpicture}
+\draw[->] (-3, 0) -- (3, 0) node[right] {$x$};
+   \draw[->] (0, -0.5) -- (0, 4) node[above] {$y$};
+   \draw[thick, blue, domain=-2:2, samples=100] plot (\x, {cosh(\x)});
+   \draw[thick, red, domain=-3:3, samples=150] plot ({\x - tanh(\x)}, {1/cosh(\x)});
+   \fill (0,1) circle (1.5pt);
+   \node[blue, left] at (-2.1, 3.8) {$\cosh(x)$};
+   \draw[dashed] (0.595, 0.425) -- (1.5, 2.352);
+   \fill (0.595, 0.425) circle (1.2pt);
+   \fill (1.5, 2.352) circle (1.2pt);
+            \end{tikzpicture}
+\end{center}
+    The drawing uses \(a=1\). The red curve starts at the vertex of the blue
+    catenary and approaches the horizontal axis as \(|u|\to\infty\).
+\end{snippetexample}
+
+\begin{snippetproposition}{tractrix-tangent-length}{A taut string of constant length}
+    The tangent segment from \(\tau(u)\) to the horizontal axis has length \(a\).
+    Thus a point pulled by a taut string of length \(a\), with the other end moving
+    along the axis, traces a branch of the tractrix.
+\end{snippetproposition}
+
+\begin{snippetproof}{tractrix-tangent-length-proof}{tractrix-tangent-length}{Finding the moving endpoint}
+    Differentiate the parametrization to obtain
+    \[
+        \tau'(u)=a\left(1-\frac1{\cosh^2u},-\frac{\sinh u}{\cosh^2u}\right)
+        =\frac{a\sinh u}{\cosh^2u}(\sinh u,-1).
+    \]
+    For \(u\ne0\) the tangent line is \(\tau(u)+p(\sinh u,-1)\).
+    The second coordinate vanishes at \(p=a/\cosh u\), giving \(P=(au,0)\).
+    Therefore
+    \[
+        \|P-\tau(u)\|=a\sqrt{\tanh^2u+\frac1{\cosh^2u}}
+        =a\sqrt{\frac{\sinh^2u+1}{\cosh^2u}}=a.
+    \]
+    At the cusp \((0,a)\) the direction tends to \((0,-1)\).
+    The limiting tangent joins the cusp to the origin.
+\end{snippetproof}
+
+\end{document}

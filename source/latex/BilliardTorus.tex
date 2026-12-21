@@ -1,0 +1,133 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{angles,arrows.meta}
+
+\begin{document}
+\id{dg-billiard-torus}
+\genpage
+
+\section{From the rectangle to the torus}
+
+\begin{snippet}{billiard-torus-projection}
+    First identify only the translations by \((2a,0)\) and \((0,2b)\).
+    The resulting space is the flat torus
+    \[
+        T^2=\realnumbers^2/N\cong
+        \frac{\realnumbers}{2a\integers}\times
+        \frac{\realnumbers}{2b\integers}\cong S^1\times S^1.
+    \]
+    In circle coordinates the quotient map is
+    \[
+        p(x,y)=\left(e^{2\pi\mathrm i x/(2a)},e^{2\pi\mathrm i y/(2b)}\right).
+    \]
+    The folding map is constant on each translation orbit. It therefore
+    induces a continuous surjection \(q\colon T^2\fromto S\) with \(\pi=q\circ p\).
+    \begin{center}
+\begin{tikzpicture}[scale=1, >=stealth]
+    \node (R) at (0,1.4) {$\realnumbers^2$};
+    \node (T) at (3.2,1.4) {$T^2=\realnumbers^2/N$};
+    \node (S) at (3.2,0) {$S\cong\realnumbers^2/G$};
+    \draw[->] (R) -- node[above] {$p$} (T);
+    \draw[->] (T) -- node[right] {$q$} (S);
+    \draw[->] (R) -- node[below left] {$\pi$} (S);
+\end{tikzpicture}
+\end{center}
+    The remaining identifications reverse either coordinate independently.
+    In circle coordinates these are complex conjugations in the two factors.
+\end{snippet}
+
+\begin{snippet}{billiard-torus-domain}
+    Opposite edges of the \(2a\times2b\) rectangle are identified by
+    translation. A line leaving the top continues from the bottom at the
+    same horizontal coordinate, and similarly at the vertical edges.
+    \begin{center}
+\begin{tikzpicture}[scale=0.85, >=stealth]
+    \draw[thick] (0,0) rectangle (5,2.2);
+    \draw[dashed] (2.5,0) -- (2.5,2.2);
+    \draw[dashed] (0,1.1) -- (5,1.1);
+    \node[below] at (5,0) {$2a$};
+    \node[left] at (0,2.2) {$2b$};
+    \begin{scope}
+        \clip (0,0) rectangle (5,2.2);
+        \foreach \x in {-1,0.25,1.5,2.75,4}{
+            \draw[thick] (\x,0) -- ++(1.25,2.2);
+        }
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+    The dashed lines divide the torus diagram into four copies of the table.
+    Folding these copies together gives \(q\). Every nonempty relatively
+    open subset of \(S\) has a nonempty open preimage under \(q\), so
+    a dense orbit on the torus gives a dense billiard trajectory.
+\end{snippet}
+
+\subsection{Returns to a circle}
+
+\begin{snippet}{billiard-circle-section}
+    On the line \(y=y_0+\mu(x-x_0)\) the projected point is
+    \[
+        p(x,y_0+\mu(x-x_0))=
+        \left(e^{2\pi\mathrm i x/(2a)},
+        e^{2\pi\mathrm i(y_0+\mu(x-x_0))/(2b)}\right).
+    \]
+    The first coordinate equals \(1\) precisely at \(x=2ka\),
+    \(k\in\integers\). The second then equals
+    \[
+        e^{2\pi\mathrm i(y_0-\mu x_0)/(2b)}
+        e^{2\pi\mathrm i k\alpha},\qquad \alpha=\frac{\mu a}{b}.
+    \]
+    Successive crossings thus differ by a fixed rotation, or its inverse
+    when the ray travels to the left.
+\end{snippet}
+
+\begin{snippetlemma}{billiard-forward-rotation}{Forward irrational rotations}
+    If \(\alpha\in\realnumbers\setminus\rationalnumbers\), \(z\in S^1\)
+    and \(r=e^{2\pi\mathrm i\alpha}\), then
+    \(\{zr^k:k=0,1,2,\ldots\}\) is dense in \(S^1\).
+\end{snippetlemma}
+
+\begin{snippetproof}{billiard-forward-rotation-proof}{billiard-forward-rotation}{Forward irrational rotations}
+    Divide the circle into \(M\) equal half-open arcs. Two of the \(M+1\)
+    distinct powers \(1,r,\ldots,r^M\) lie in the same arc.
+    Dividing the later power by the earlier gives \(r^j=e^{\mathrm i\theta}\)
+    with \(j>0\) and \(0<|\theta|<2\pi/M\).
+    Starting at \(z\), the points \(zr^{hj}\) for
+    \(0\leq h\leq\lfloor2\pi/|\theta|\rfloor\) go around the circle in steps
+    of size \(|\theta|\), leaving no larger gap. Taking \(M\) arbitrarily
+    large proves density using only nonnegative powers.
+\end{snippetproof}
+
+\begin{snippetproposition}{billiard-irrational}{Incommensurable slopes}
+    An unfolded ray with \(v_x\ne0\) and irrational
+    \(\alpha=(v_y/v_x)a/b\) projects densely onto the torus with periods
+    \(2a,2b\). Its folded trajectory is dense in \(S\).
+\end{snippetproposition}
+
+\begin{snippetproof}{billiard-irrational-proof}{billiard-irrational}{Incommensurable slopes}
+    Normalize coordinates by \(u=x/(2a)\), \(w=y/(2b)\).
+    With \(s=|v_x|t/(2a)\) and \(\delta=\operatorname{sgn}(v_x)\),
+    the forward orbit modulo \(\integers^2\) is
+    \[
+        (u_0,w_0)+\delta s(1,\alpha),\qquad s\geq0.
+    \]
+    Fix any first coordinate \(u_*\) modulo one. Choose \(s_0\in[0,1)\)
+    with \(u_0+\delta s_0\equiv u_*\pmod 1\). At \(s=s_0+k\),
+    \(k=0,1,\ldots\), the second coordinate is
+    \[
+        w_0+\delta\alpha s_0+k\delta\alpha\pmod 1.
+    \]
+    Since \(\delta\alpha\) is irrational, these points are dense on that
+    vertical circle. The closure contains every such circle and hence the
+    entire torus. Applying the continuous surjection \(q\) gives the result.
+\end{snippetproof}
+
+\begin{snippetproof}{rectangular-billiard-dichotomy-proof}{rectangular-billiard-dichotomy}{Periodic or dense trajectories}
+    A vertical shot returns after \(2b/|v_y|\). For a finite slope,
+    the commensurable case gives a period and the incommensurable case
+    gives density. A periodic path consists of finitely many segments
+    in one period, since a bounded unfolded segment meets only finitely
+    many grid lines. Their union is closed with empty interior, so it
+    cannot be dense in the rectangle. The two alternatives are exclusive.
+\end{snippetproof}
+
+\end{document}

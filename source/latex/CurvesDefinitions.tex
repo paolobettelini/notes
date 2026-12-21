@@ -12,154 +12,230 @@
 \id{curves-definitions}
 \genpage
 
-\section{Definitions}
+\section{Parametrized curves}
 
 \begin{snippetdefinition}{curve-definition}{Curve}
-    A \emph{curve} is a continuous \function
-    \(\varphi \colon [a,b] \subseteq \realnumbers \fromto \realnumbers^n\).
-    The image \(\varphi([a,b])\) is said to be the
-    \emph{support} of the curve. 
+    A \emph{parametrized curve} in \(\realnumbers^n\) is a continuous
+    \function \(\sigma\colon I\fromto\realnumbers^n\) on a real interval
+    \(I\) containing at least two points. Its image \(\sigma(I)\) is its
+    \emph{support}. The curve is of class \(\continuityclass^k\) if each
+    component is of that class. A smooth curve is of class \(\continuityclass^\infty\).
 \end{snippetdefinition}
 
+\begin{snippet}{curve-endpoint-regularity}
+    At an included endpoint we require a local extension of the same class.
+    For instance, on \([a,b)\) a \(\continuityclass^k\) curve extends to
+    \(\widetilde\sigma\) on \((a-\varepsilon,b)\) for some \(\varepsilon>0\).
+    For \(k\geq1\), \(\sigma'(a)=\widetilde\sigma'(a)\) is independent of the
+    extension since it equals the right derivative of the original curve.
+\end{snippet}
+
 \begin{snippetdefinition}{closed-curve-definition}{Closed curve}
-    A \curve \(\varphi\colon [a,b] \subseteq \realnumbers \fromto \realnumbers^n\) is said to
-    be \emph{closed} if \(\varphi(a) = \varphi(b)\).
+    A \curve \(\sigma\colon[a,b]\fromto\realnumbers^n\) is \emph{closed}
+    if \(\sigma(a)=\sigma(b)\).
 \end{snippetdefinition}
 
 \begin{snippetdefinition}{simple-curve-definition}{Simple curve}
-    A \curve \(\varphi\colon [a,b] \subseteq \realnumbers \fromto \realnumbers^n\)
-    is said to be \emph{simple} if
-    \[
-        a \leq t_1 < t_2 \leq b \land \varphi(t_1) = \varphi(t_2)
-        \implies t_1 = a \land t_2 = b
-    \]
+    A \curve \(\sigma\colon I\fromto\realnumbers^n\) is \emph{simple}
+    if it is injective except possibly for equality at the two endpoints.
+    Thus if \(s<t\) and \(\sigma(s)=\sigma(t)\), then \(I=[s,t]\).
+    A simple closed plane curve is a \emph{Jordan curve}.
 \end{snippetdefinition}
 
-\begin{plainhtml}
-    This means that the curve can only intersect at the ends.
-\end{plainhtml}
-
-\begin{snippetdefinition}{regular-curve-definition}{Regular curve}
-    A \curve \(\varphi\colon I \subseteq \realnumbers \fromto \realnumbers^n\)
-    is said to be \emph{regular} if
-    \(\varphi \in continuityclass^1(I)\)
-    and \(||\varphi'(t)|| \neq 0\) for every \(t\in I\).
-\end{snippetdefinition}
-
-\begin{plainhtml}
-    This means that all the components are diferentiable and with a continuous derivative,
-    and the derivative (or the norm) is never null.
-\end{plainhtml}
-
-\begin{snippetdefinition}{curve-tangent-definition}{Tangent of a curve}
-    A line \(r(t)\) is \emph{tangent} to a \curve \(\varphi\) at \(x_0 = \varphi(t_0)\)
-    if
-    \[
-        \varphi(t) - r(t) = \littleO(t-t_0)
-    \]
-\end{snippetdefinition}
-
-\begin{plainhtml}
-    This is an approximation of the curve of the first order.
-\end{plainhtml}
-
-\begin{snippet}{curve-c1-class-expl}
-    If the \curve is in \(\continuityclass^1(I)\) then \[
-        \varphi(t) = \varphi(t_0) + \varphi'(t_0)(t-t_0) + \littleO(t-t_0)
-    \]
+\begin{snippet}{simple-closed-curve-seam}
+    For a closed curve on \([a,b]\), simplicity means that the restrictions
+    to \([a,b)\) and \((a,b]\) are injective. For a continuously differentiable
+    parametrization to extend periodically with a continuous derivative,
+    we also need \(\sigma'(a)=\sigma'(b)\). A Jordan curve may have a corner
+    at the joining point.
 \end{snippet}
 
-\begin{snippetdefinition}{piecewise-regular curve-definition}{Piecewise regular curve}
-    A \curve \(\varphi \colon [a,b] \fromto \realnumbers^n\) is said to be \emph{piecewise regular}
-    if there exist a \partition \(P\) of the interval \([a,b]\) such that
-    \(\varphi\) is \regularcurve on every interval of \(P\).
+\begin{snippetdefinition}{regular-curve-definition}{Regular curve}
+    A \curve \(\sigma\colon I\fromto\realnumbers^n\) is \emph{regular}
+    if it is of class \(\continuityclass^1\) and \(\sigma'(t)\ne0\)
+    for every \(t\in I\).
 \end{snippetdefinition}
+
+\begin{snippetdefinition}{curve-tangent-definition}{Tangent line}
+    At a regular parameter \(t_0\), the \emph{tangent line} of a \curve
+    \(\sigma\) is the line through \(\sigma(t_0)\) directed by \(\sigma'(t_0)\).
+    Its first-order parametrization is
+    \[
+        r(t)=\sigma(t_0)+(t-t_0)\sigma'(t_0).
+    \]
+\end{snippetdefinition}
+
+\begin{snippet}{curve-c1-class-expl}
+    Differentiability gives
+    \(\sigma(t)-r(t)=\littleO(t-t_0)\) as \(t\to t_0\).
+    Each regular branch has a tangent, although different branches through
+    the same point may have different tangents. A graph
+    \(\sigma(t)=(t,f(t))\) with \(f\) of class \(\continuityclass^1\)
+    is always regular since \(\sigma'(t)=(1,f'(t))\).
+\end{snippet}
+
+\begin{snippetexample}{tangent-curve-example1}{Tangent to a parametrized cubic}
+    Let \(\sigma(t)=(t^2,t^3)\) on \([0,1]\). The velocity vanishes at
+    \(0\), but at \(t_0=1/2\) the curve is regular and
+    \[
+        \begin{aligned}
+            r(t)&=\sigma(t_0)+(t-t_0)\sigma'(t_0)\\
+            &=\begin{pmatrix}1/4\\1/8\end{pmatrix}
+              +\left(t-\frac12\right)\begin{pmatrix}2t_0\\3t_0^2\end{pmatrix}
+             =\begin{pmatrix}t-1/4\\3t/4-1/4\end{pmatrix}.
+        \end{aligned}
+    \]
+\end{snippetexample}
+
+\section{Changes of parameter}
 
 \begin{snippetdefinition}{curve-equivalence-definition}{Curve equivalence}
-    Let \(\varphi_1 \colon I_1 \fromto \realnumbers^n\)
-    and \(\varphi_2 \colon I_2 \fromto \realnumbers^n\) be two \curve[curves].
-    We say that \(\varphi_1\)
-    is \emph{equivalent} to \(\varphi_2\) (\(\varphi_1 \sim \varphi_2\)) if there exist
-    a \function \(\sigma \colon I_2 \fromto I_1\) such that:
-    \begin{enumerate}
-        \item \(\sigma\) is \surjective;
-        \item \(\sigma \in \continuityclass^1(I_2)\);
-        \item \(\forall t \in I_2, \sigma'(t) \neq 0\);
-        \item \(\varphi_2(t) = \varphi_1(\sigma(t))\).
-    \end{enumerate}
+    Fix \(k\geq1\). Two \curve[curves] \(\sigma_1\colon I\fromto\realnumbers^n\)
+    and \(\sigma_2\colon J\fromto\realnumbers^n\) are \emph{equivalent}
+    under a \(\continuityclass^k\) change of parameter if
+    \(\sigma_2=\sigma_1\circ\eta\) for a bijection \(\eta\colon J\fromto I\)
+    with both \(\eta\) and \(\eta^{-1}\) of class \(\continuityclass^k\).
+    We write \(\sigma_1\curveequivalent\sigma_2\), taking \(k=1\)
+    unless otherwise specified.
 \end{snippetdefinition}
+
+\begin{snippetproposition}{curve-change-parameter-criterion}{Admissible changes of parameter}
+    A \(\continuityclass^k\) map \(\eta\colon J\fromto I\) between
+    nondegenerate real intervals, \(k\geq1\), is a diffeomorphism of that
+    class \ifandonlyif it is onto and \(\eta'\) never vanishes.
+    Its derivative has constant sign.
+\end{snippetproposition}
+
+\begin{snippetproof}{curve-change-parameter-criterion-proof}{curve-change-parameter-criterion}{Admissible changes of parameter}
+    Differentiating \(\eta^{-1}(\eta(t))=t\) gives
+    \[
+        (\eta^{-1})'(\eta(t))\,\eta'(t)=1.
+    \]
+    Conversely, a continuous nonzero derivative has constant sign on \(J\).
+    Strict monotonicity gives injectivity and surjectivity gives an inverse
+    on all of \(I\). The inverse function theorem gives its regularity
+    locally, using extensions at included endpoints.
+\end{snippetproof}
 
 \begin{snippetdefinition}{curve-orientation-definition}{Curve orientation}
-    let \(\varphi_1\), \(\varphi_2\) be two \curve[curves] such that \(\varphi_1 \curveequivalent \varphi_2\)
-    with \(\sigma(t)\).
-    \begin{enumerate}
-        \item if \(\sigma'(t) > 0\) then \(\varphi_1\) and \(\varphi_2\) have the same \emph{orientation}.
-        \item if \(\sigma'(t) < 0\) then \(\varphi_1\) and \(\varphi_2\) have the opposite \emph{orientation}.
-    \end{enumerate}
+    A change of parameter \(\sigma_2=\sigma_1\circ\eta\) preserves
+    \emph{orientation} if \(\eta'>0\) and reverses it if \(\eta'<0\).
 \end{snippetdefinition}
+
+\begin{snippetexample}{curve-example1-example}{Changing to the unit interval}
+    For \(a<b\), the map \(\eta(t)=a+(b-a)t\) sends \([0,1]\)
+    bijectively onto \([a,b]\). Thus
+    \(\widehat\sigma(t)=\sigma(a+(b-a)t)\) gives
+    \(\sigma\curveequivalent\widehat\sigma\) with the same orientation.
+\end{snippetexample}
+
+\begin{snippetexample}{affine-line-parametrizations}{Parametrizations of a line}
+    Let \(\sigma_1(s)=P_1+sv\) and \(\sigma_2(t)=P_2+tw\) on
+    \(\realnumbers\), with \(v,w\ne0\). Their lines coincide
+    \ifandonlyif \(P_2=P_1+s_0v\) and \(w=\rho v\) for some
+    \(s_0\in\realnumbers\) and \(\rho\ne0\). In this case
+    \[
+        \sigma_2(t)=P_1+s_0v+t\rho v
+        =P_1+(s_0+\rho t)v=\sigma_1(\eta(t)).
+    \]
+    The affine change \(\eta(t)=s_0+\rho t\) reverses orientation
+    precisely when \(\rho<0\).
+\end{snippetexample}
+
+\begin{snippetexample}{curve-example2-example}{A circle and its support}
+    A circle of centre \(P_0\) and radius \(R>0\) admits the parametrization
+    \[
+        \sigma(t)=P_0+R(\cos(\omega t),\sin(\omega t)),\qquad \omega\ne0.
+    \]
+    Its speed is \(R|\omega|>0\). For \(\sigma(t)=(\cos t,\sin t)\)
+    the choice of interval determines how often each point is visited.
+    \begin{enumerate}
+        \item On \([0,\pi]\) the curve is simple and open.
+        \item On \([0,2\pi]\) it is simple and closed.
+        \item On \([0,3\pi]\) it is neither simple nor closed.
+        \item On \([0,4\pi]\) it is closed and traverses the circle twice.
+    \end{enumerate}
+    The last three curves have the same support.
+\end{snippetexample}
+
+\begin{snippetexample}{curve-example3-example}{Equal supports and a singular change of parameter}
+    Take \(\sigma_1(s)=(s,\sqrt{1-s^2})\) on \([1/2,1]\)
+    and \(\sigma_2(t)=(\cos t,\sin t)\) on \([0,\pi/3]\).
+    Then \(\sigma_2(t)=\sigma_1(\cos t)\).
+    The first coordinate forces \(\eta(t)=\cos t\), but \(\eta'(0)=0\).
+    Thus the curves have the same support without being equivalent
+    under a differentiable change with differentiable inverse.
+    On \((0,\pi/3]\) and \([1/2,1)\) the change is admissible
+    and orientation reversing.
+\end{snippetexample}
+
+\section{Piecewise regular curves}
+
+\begin{snippetdefinition}{piecewise-regular-curve-definition}{Piecewise regular curve}
+    A continuous \curve on \(I\) is \emph{piecewise} \(\continuityclass^k\)
+    if finitely many interior breakpoints divide \(I\) into intervals
+    on each of which the restriction is of class \(\continuityclass^k\).
+    Each breakpoint belongs to both adjacent pieces.
+    The curve is \emph{piecewise regular} if each restriction is \regularcurve,
+    including at its endpoints.
+\end{snippetdefinition}
+
+\begin{snippetdefinition}{curve-corner-cusp-definition}{Corners and cusps}
+    At a joining parameter \(t\) of a piecewise regular curve let
+    \(v_-=\sigma'_-(t)\) and \(v_+=\sigma'_+(t)\) be the nonzero
+    one-sided velocities.
+    A \emph{corner} occurs when they are linearly independent.
+    We call the junction a \emph{cusp} when \(v_+=\lambda v_-\)
+    with \(\lambda<0\). A positive multiple changes at most the speed.
+\end{snippetdefinition}
+
+\begin{snippet}{curve-corner-cusp-picture}
+    The arrows follow the direction of travel. At the right-hand junction
+    the two branches have the same tangent line and opposite velocities.
+\begin{center}
+    \begin{tikzpicture}[scale=0.95,>=stealth]
+        \draw[thick] (-1.3,0)--(0,0)--(0.9,1.1);
+        \draw[blue,->,thick] (-1,0)--(-0.35,0);
+        \draw[blue,->,thick] (0.18,0.22)--(0.72,0.88);
+        \draw[dashed] (0,0)--(1.1,0);
+        \draw[->] (0.55,0) arc (0:50.7:0.55);
+        \node at (0.84,0.36) {\(\varepsilon\)};
+        \fill (0,0) circle (1.5pt);
+        \begin{scope}[xshift=4cm]
+            \draw[thick,domain=-1.3:0] plot (\x,{0.4*\x*\x});
+            \draw[thick,domain=-1.3:0] plot (\x,{-0.4*\x*\x});
+            \draw[blue,->,thick,domain=-1.1:-0.6] plot (\x,{0.4*\x*\x});
+            \draw[blue,->,thick,domain=-0.6:-1.1] plot (\x,{-0.4*\x*\x});
+            \draw[dashed] (-1.4,0)--(0.5,0);
+            \fill (0,0) circle (1.5pt);
+        \end{scope}
+    \end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetdefinition}{plane-curve-corner-angle-definition}{Signed turning angle}
+    At a corner of an oriented plane curve, put \(v_\pm=\sigma'_\pm(t)\).
+    The \emph{signed turning angle} is
+    \[
+        \varepsilon(t)=\operatorname{sgn}\det(v_-,v_+)
+        \arccos\left(\frac{\langle v_-,v_+\rangle}
+        {\|v_-\|\,\|v_+\|}\right).
+    \]
+    This is the shortest rotation from the incoming to the outgoing
+    direction, positive counterclockwise and negative clockwise.
+\end{snippetdefinition}
+
+\section{Length}
 
 \begin{snippetdefinition}{curve-length-definition}{Length of a curve}
-    let \(\varphi \colon [a,b] \fromto \realnumbers^n\) and let \(P\) be a \partition of \([a,b]\)
-    and let
+    Given a \curve \(\sigma\colon[a,b]\fromto\realnumbers^n\)
+    and a \partition \(P=\{a=t_0<t_1<\cdots<t_m=b\}\), set
     \[
-        L(\varphi, P) = \sum_{i=1}^n ||\varphi(t_i) - \varphi(t_{i-1})||
+        L(\sigma,P)=\sum_{i=1}^m\|\sigma(t_i)-\sigma(t_{i-1})\|.
     \]
-    with the euclidean norm.
-    Then, \(\varphi\) is said to be \emph{rectifiable} if
-    \[
-        \xi = \sup_P L(\varphi, P) < \infty
-    \]
-    where \(P\) is the \set of all \partition[partitions] of \([a,b]\).
-    In such case, we will call \(\xi\)
-    the \emph{length of the curve \(\varphi\)}, denoted \(L(\varphi)\).
+    The \emph{length} is \(L(\sigma)=\sup_P L(\sigma,P)\), where
+    \(P\) ranges over all finite partitions of \([a,b]\).
+    The curve is \emph{rectifiable} if its length is finite.
 \end{snippetdefinition}
-
-\section{Examples}
-
-\begin{snippetexample}{tangent-curve-example1}{Tangent curve}
-    let \(\varphi(t) = (t^2, t^3)\) from \([0,1] \fromto \realnumbers^2\) with \(t_0 = \frac{1}{2}\).
-    The \curve is \regularcurve meaning that the tangent is
-    \begin{align*}
-        r(t) &= \varphi(t_0) + \varphi'(t_0)(t-t_0) \\
-        &= \begin{pmatrix} \frac{1}{4} \\ \frac{1}{8} \end{pmatrix}
-        + \begin{pmatrix} 2t_0 \\ 3t_0^2 \end{pmatrix}\left(t-\frac{1}{2}\right) \\
-        &= \begin{pmatrix} \frac{1}{4} \\ \frac{1}{8} \end{pmatrix}
-        + \begin{pmatrix} t - \frac{1}{4} \\ \frac{3}{4}t - \frac{1}{4} \end{pmatrix}
-    \end{align*}
-\end{snippetexample}
-
-\begin{snippetexample}{curve-example1-example}{}
-    Let \(\sigma \colon [0,1] \fromto [a,b]\) such that \(\sigma(t) = a + (b-a)t\)
-    which is a line that maps \([0,1]\) into \([a,b]\).
-    Let now \(\varphi \colon [a,b] \fromto \realnumbers^n\)
-    and
-    \[
-        \hat{\varphi} = \varphi(\sigma(t)) = \varphi(a + (b-a)t)
-    \]
-    Clearly, \(\varphi \curveequivalent \hat{\varphi}\).
-    Thus, the second curve is equivalent to the first but defined on \([0,1]\) rather than \([a,b]\).
-\end{snippetexample}
-
-\begin{snippetexample}{curve-example2-example}{}
-    Consider \(\varphi(t) = (\cos t, \sin t)\) defined in
-    \begin{enumerate}
-        \item \([0, \pi]\) semplice, non chiusa;
-        \item \([0, 2\pi]\) semplice, chiusa;
-        \item \([0, 3\pi]\) non semplice, non chiusa;
-        \item \([0, 4\pi]\) non semplice, chiusa;
-    \end{enumerate}
-    the last three have the same \curve[support].
-\end{snippetexample}
-
-\begin{snippetexample}{curve-example3-example}{}
-    Let \(\varphi_1(t) = (t, \sqrt{1-t^2})\) in \([1/2, 1]\)
-    and \(\varphi_2(t) = (\cos t, \sin t)\) in \([0, \pi/3]\).
-    Clearly, \(\varphi_1 \curveequivalent \varphi_2\) with \(\sigma(t) \colon [0, \pi/3] \fromto [1/2, 1]\)
-    given by \(\sigma(t) = \cos t\), thus
-    \[
-        \varphi_2(t) = \varphi_1(\sigma(t))
-        = \varphi_2(\cos t)
-    \]
-\end{snippetexample}
 
 \end{document}

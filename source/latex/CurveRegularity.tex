@@ -1,0 +1,93 @@
+\documentclass[preview]{standalone}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{stellar}
+\usepackage{definitions}
+\usepackage{bettelini}
+\usepackage{tikz}
+
+\begin{document}
+
+\id{curve-regularity}
+\genpage
+
+\section{Regularity and singularities}
+
+\begin{snippetexample}{smooth-curve-corner-image}{A smooth parametrization of a corner}
+    Consider the \curve \(\sigma\colon\realnumbers\fromto\realnumbers^2\)
+    given by
+    \[
+        \sigma(t)=
+        \begin{cases}
+            (0,e^{1/t})&t<0,\\
+            (0,0)&t=0,\\
+            (e^{-1/t},0)&t>0.
+        \end{cases}
+    \]
+    The point approaches the origin down the vertical axis and leaves
+    along the positive horizontal axis. Both exponentials tend to zero
+    on their respective sides. Away from zero,
+    \[
+        \sigma'(t)=
+        \begin{cases}
+            (0,-t^{-2}e^{1/t})&t<0,\\
+            (t^{-2}e^{-1/t},0)&t>0.
+        \end{cases}
+    \]
+    With \(y=1/t\), the nonzero components tend to zero because
+    \[
+        \lim_{y\to-\infty}-y^2e^y=0,\qquad
+        \lim_{y\to+\infty}y^2e^{-y}=0.
+    \]
+    Each differentiation applies \(-y^2\,d/dy\) to a polynomial times
+    \(e^{\pm y}\), so every derivative on either side has the same form.
+    Its difference quotient at zero introduces only one more factor of
+    \(y\). Induction therefore gives \(\sigma^{(k)}(0)=0\) for all
+    \(k\geq1\), with all these derivatives continuous at zero.
+    The parametrization is smooth but the velocity vanishes at the turn.
+\end{snippetexample}
+
+\begin{snippet}{regular-branch-local-graph}
+    If \(\sigma'(t_0)\ne0\), at least one component has nonzero derivative.
+    Using that coordinate as a local parameter expresses the branch as a
+    differentiable graph. This rules out a corner on that branch.
+    A different parameter can still bring another branch through the same point.
+\end{snippet}
+
+\begin{snippetexample}{regular-curve-crossing-origin}{A regular curve crossing itself}
+    Let \(\sigma(t)=(t^3-4t,t^2-4)\) on \(\realnumbers\).
+    The components of \(\sigma'(t)=(3t^2-4,2t)\) cannot vanish together,
+    since \(2t=0\) forces \(3t^2-4=-4\).
+    If \(t_1<t_2\) give the same point, then
+    \[
+        t_1^2=t_2^2,\qquad t_1^3-4t_1=t_2^3-4t_2.
+    \]
+    Hence \(t_1=-t_2\), and \(2t_2(t_2^2-4)=0\).
+    Only \(t_2=2\) is positive, so \(\sigma(-2)=\sigma(2)=(0,0)\)
+    is the unique double point.
+    \begin{center}
+\begin{tikzpicture}[scale=0.55]
+    \draw[->] (-6,0) -- (6,0) node[right] {\(x\)};
+    \draw[->] (0,-5) -- (0,3) node[above] {\(y\)};
+    \draw[domain=-2.45:2.45,smooth,variable=\t,samples=120]
+        plot ({\t*\t*\t-4*\t},{\t*\t-4});
+    \fill (0,0) circle (2pt) node[above right] {\((0,0)\)};
+\end{tikzpicture}
+\end{center}
+    To recover the shape, cut the image by \(y=k\). Since \(x=ty\),
+    we obtain \(t=\pm\sqrt{k+4}\) and \(x=\pm k\sqrt{k+4}\)
+    for \(k\geq-4\). There is a single parameter at the bottom of the
+    loop and two different parameters over the origin.
+\end{snippetexample}
+
+\begin{snippet}{transverse-crossing-local-topology}
+    At an isolated transverse double point of two interior branches,
+    removing the crossing from a sufficiently small neighbourhood leaves
+    four connected components. An interval has at most two local sides.
+    Thus the image is not locally an interval there. Merely traversing
+    the same segment twice would produce repeated points without this
+    change in local topology.
+\end{snippet}
+
+\end{document}

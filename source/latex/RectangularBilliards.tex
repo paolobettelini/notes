@@ -1,0 +1,131 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{angles,arrows.meta}
+
+\begin{document}
+\id{dg-rectangular-billiards}
+\genpage
+
+\section{Rectangular billiards}
+
+\begin{snippetdefinition}{rectangular-billiard-definition}{Ideal rectangular billiard}
+    A point moves at constant speed in \(S=[0,a]\times[0,b]\), with \(a,b>0\).
+    Between collisions it follows a straight line. At a side it retains
+    the tangential component of velocity and reverses the normal component.
+    A trajectory is \emph{periodic} if it returns to its initial position
+    with its initial velocity after a positive time.
+\end{snippetdefinition}
+
+\begin{snippet}{billiard-slope}
+    Start at an interior point \(P_0=(x_0,y_0)\) with velocity
+    \(v=(v_x,v_y)\ne0\). For \(v_x\ne0\) put \(\mu=v_y/v_x\).
+    The initial line is \(y-y_0=\mu(x-x_0)\). The sign of \(v_x\)
+    specifies which way to follow it.
+    \begin{center}
+\begin{tikzpicture}[scale=0.9, >=stealth]
+    \draw[->] (-0.3,0) -- (5.1,0) node[right] {$x$};
+    \draw[->] (0,-0.3) -- (0,2.9) node[above] {$y$};
+    \draw[thick] (0,0) rectangle (4,2);
+    \node[below] at (4,0) {$a$};
+    \node[left] at (0,2) {$b$};
+    \node[below left] at (0,0) {$0$};
+    \coordinate (P) at (0.55,1.25);
+    \fill (P) circle (1.5pt);
+    \node[above right] at (P) {$(x_0,y_0)$};
+    \draw[thick] (P) -- (1.55,0) -- (3.15,2) -- (4,0.9375);
+    \node at (0.95,0.4) {$\mu$};
+    \node at (2.5,0.8) {$-\mu$};
+    \node at (3.55,1.2) {$\mu$};
+\end{tikzpicture}
+\end{center}
+    At a horizontal side \(v_y\) changes sign. At a vertical side
+    \(v_x\) changes sign. Either reflection changes the slope from
+    \(\mu\) to \(-\mu\) or back again.
+\end{snippet}
+
+\begin{snippet}{billiard-piecewise-parameters}
+    Parametrize the trajectory \(\sigma(t)=(x(t),y(t))\) by total horizontal
+    distance travelled. On a leg starting at \(t_*\) at position \((x_*,y_*)\),
+    \[
+        x(t)=x_*+\varepsilon_x(t-t_*),\qquad
+        y(t)=y_*+\varepsilon_y\mu(t-t_*).
+    \]
+    Initially both signs are \(\operatorname{sgn}(v_x)\).
+    At a collision reverse the sign corresponding to the normal direction.
+    Vertical shots require a separate parameter and simply retrace a vertical segment.
+\end{snippet}
+
+\begin{snippet}{billiard-reflection-angles}
+    The two angles marked \(\theta\) at the top wall agree, as do the two
+    angles marked \(\psi\) at the right wall. Measuring from the normal
+    instead of the wall replaces both angles by their complements.
+    \begin{center}
+\begin{tikzpicture}[scale=1.1]
+            \coordinate (A) at (0,0);
+            \coordinate (B) at (6,0);
+            \coordinate (C) at (6,3);
+            \coordinate (D) at (0,3);
+
+            \coordinate (P) at (1.1,1.2);
+            \coordinate (T) at (3.35,3);
+            \coordinate (R) at (6,0.88);
+            \coordinate (Q) at (4.9,0);
+
+            \coordinate (TL) at (2.5,3);
+            \coordinate (TR) at (4.2,3);
+            \coordinate (RU) at (6,2.2);
+            \coordinate (RD) at (6,0.04);
+
+            \draw[thick] (A)--(B)--(C)--(D)--cycle;
+            \draw[blue!50, thick] (P)--(T)--(R)--(Q);
+
+            \fill[blue!60] (P) circle (1.5pt);
+            \fill[blue!60] (T) circle (1.5pt);
+            \fill[blue!60] (R) circle (1.5pt);
+
+            \node[below] at (3,0) {\(a\)};
+            \node[right] at (6,1.5) {\(b\)};
+
+            \node[blue!60] at (1.85,0.95) {\(y=\mu x+c\)};
+
+            \pic[draw=blue!60!black, angle radius=8mm, angle eccentricity=1.25] {angle = TL--T--P};
+            \pic[draw=blue!60!black, angle radius=8mm, angle eccentricity=1.25] {angle = R--T--TR};
+
+            \pic[draw=blue!60!black, angle radius=8mm, angle eccentricity=1.25] {angle = RU--R--T};
+            \pic[draw=blue!60!black, angle radius=8mm, angle eccentricity=1.25] {angle = Q--R--RD};
+
+            \node[blue!60!black] at (2.9,2.8) {\(\theta\)};
+            \node[blue!60!black] at (3.85,2.8) {\(\theta\)};
+            \node[blue!60!black] at (5.77,1.38) {\(\psi\)};
+            \node[blue!60!black] at (5.77,0.38) {\(\psi\)};
+        \end{tikzpicture}
+\end{center}
+    The first segment lies on \(y=\mu x+c\), where \(c=y_0-\mu x_0\).
+    The reflected segments need different intercepts.
+\end{snippet}
+
+\begin{snippetnote}{billiard-corner-convention}{Shots through a vertex}
+    At a vertex there is no unique wall normal. We continue by reflecting
+    in both walls, thus reversing both components. The two reflections commute.
+    This is the continuation obtained by folding a straight line through
+    a grid vertex. If the motion stops at the first vertex instead, the
+    classification below applies only to trajectories avoiding vertices.
+\end{snippetnote}
+
+\begin{snippettheorem}{rectangular-billiard-dichotomy}{Periodic or dense trajectories}
+    On an ideal \(a\times b\) rectangular table with double reflection
+    at vertices, start in the interior with nonzero velocity.
+    Vertical shots are periodic. For a finite slope \(\mu\), set
+    \(\alpha=\mu a/b\). The trajectory is periodic \ifandonlyif
+    \(\alpha\in\rationalnumbers\). Otherwise its forward path is dense
+    in the entire closed table.
+\end{snippettheorem}
+
+\begin{snippet}{billiard-commensurability}
+    The relevant comparison is between the slope and \(b/a\).
+    In crossing one table width horizontally, the unfolded line rises
+    by \(\mu a\), or \(\alpha\) table heights. We first prove the
+    periodic case by unfolding, then study irrational slopes on a torus.
+\end{snippet}
+
+\end{document}
