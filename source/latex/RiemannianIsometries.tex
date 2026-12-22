@@ -1,0 +1,113 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd,arrows.meta}
+\begin{document}
+\id{riemannian-isometries}
+\genpage
+
+\section{Curve length and local isometries}
+
+\begin{snippetdefinition}{riemannian-curve-length}{Length of a parametrized curve}
+    Let \(\gamma\colon[a,b]\fromto(X,g)\) be a piecewise \(\mathcal C^1\) curve.
+    Its velocity on each smooth piece is
+    \(\dot\gamma(t)=(\mathrm d\gamma)_t(\partial_t)\in T_{X,\gamma(t)}\).
+    Its length is
+    \[
+        L_g(\gamma)=\int_a^b\sqrt{g_{\gamma(t)}(\dot\gamma(t),\dot\gamma(t))}\,\mathrm dt.
+    \]
+    In a chart with \(\gamma=\varphi\circ z\), the squared speed is
+    \(\dot z^{\mathsf T}g_\varphi(z)\dot z\).
+\end{snippetdefinition}
+
+\begin{snippetdefinition}{riemannian-isometry-definition}{Isometries and local isometries}
+    An \emph{isometry} \(f\colon(X,g)\fromto(Y,h)\) is a diffeomorphism
+    satisfying \(f^*h=g\), meaning that for every \(x\) and \(v,w\in T_{X,x}\),
+    \[
+        h_{f(x)}((\mathrm df)_xv,(\mathrm df)_xw)=g_x(v,w).
+    \]
+    A \emph{local isometry} restricts around every point to an isometry
+    of an open neighborhood \(U\) onto an open subset \(f(U)\) of \(Y\).
+\end{snippetdefinition}
+
+\begin{snippetproposition}{local-isometry-pullback-criterion}{Testing a local isometry}
+    For smooth manifolds without boundary of equal dimension, a smooth
+    map \(f\colon(X,g)\fromto(Y,h)\) is a local isometry \ifandonlyif \(f^*h=g\).
+\end{snippetproposition}
+
+\begin{snippetproof}{local-isometry-pullback-criterion-proof}{local-isometry-pullback-criterion}{Injectivity of the differential}
+    A local isometry satisfies the equality on every neighborhood in its
+    definition. Conversely, suppose \(f^*h=g\). If \((\mathrm df)_xv=0\),
+    then \(g_x(v,v)=h_{f(x)}(0,0)=0\), hence \(v=0\).
+    Equal dimensions make the differential invertible. The inverse function
+    theorem gives a diffeomorphism on a neighborhood, and the metric identity
+    makes that restriction an isometry.
+\end{snippetproof}
+
+\begin{snippetproposition}{local-isometry-length}{Preservation of length}
+    A local isometry satisfies \(L_h(f\circ\gamma)=L_g(\gamma)\)
+    for every piecewise \(\mathcal C^1\) curve \(\gamma\).
+\end{snippetproposition}
+
+\begin{snippetproof}{local-isometry-length-proof}{local-isometry-length}{Comparing speeds}
+    By the chain rule \((f\circ\gamma)'(t)=(\mathrm df)_{\gamma(t)}\dot\gamma(t)\).
+    Writing \(D_t=(\mathrm df)_{\gamma(t)}\), we obtain
+    \begin{align*}
+        L_h(f\circ\gamma)&=\int_a^b
+        \sqrt{h_{f(\gamma(t))}(D_t\dot\gamma(t),D_t\dot\gamma(t))}\,\mathrm dt\\
+        &=\int_a^b\sqrt{g_{\gamma(t)}(\dot\gamma(t),\dot\gamma(t))}\,\mathrm dt
+        =L_g(\gamma).
+    \end{align*}
+\end{snippetproof}
+
+\begin{snippetcorollary}{general-cylinder-local-isometry}{Unrolling a cylinder}
+    Let \(\gamma(t)=(a(t),b(t))\), \(t\in I\), be a regular plane curve.
+    The cylinder parametrized by \(\Phi(t,z)=(a(t),b(t),z)\) is locally
+    isometric to the plane on each regular sheet.
+\end{snippetcorollary}
+
+\begin{snippetproof}{general-cylinder-local-isometry-proof}{general-cylinder-local-isometry}{Arc length along the base}
+\[
+    \begin{tikzpicture}[scale=0.8]
+        \draw[->] (-0.2,0) -- (4.2,0) node[right] {\(x\)};
+        \draw[->] (0,-0.2) -- (0,3.4) node[above] {\(z\)};
+        \draw (1.1,0.4) ellipse (0.55 and 0.18);
+        \draw (1.1,2.8) ellipse (0.55 and 0.18);
+        \draw (0.55,0.4) -- (0.55,2.8);
+        \draw (1.65,0.4) -- (1.65,2.8);
+        \draw[thick] (1.1,0.4) .. controls (2.1,1.0) and (0.2,1.9) .. (1.1,2.8);
+        \node at (2.7,1.7) {\(\Phi(t,z)\)};
+    \end{tikzpicture}
+\]
+
+    The coordinate vectors \(\Phi_t=(a',b',0)\) and \(\Phi_z=(0,0,1)\)
+    are perpendicular. Thus
+    \[
+        g_\Phi=\begin{pmatrix}(a')^2+(b')^2&0\\0&1\end{pmatrix}.
+    \]
+    Parametrize the base by arc length, so \((a')^2+(b')^2=1\).
+    The pullback metric is now the identity on \(I\times\realnumbers\),
+    which gives the local isometry.
+\end{snippetproof}
+
+\begin{snippetexample}{unit-cylinder-local-isometry}{The circular cylinder}
+    The unit circle \(\gamma(t)=(\cos t,\sin t)\) has unit speed.
+    Hence \(\Phi(t,z)=(\cos t,\sin t,z)\) maps the Euclidean plane
+    locally isometrically onto the unit cylinder \(X\).
+\[
+    \begin{tikzpicture}[scale=0.85]
+        \draw (0,0) rectangle (1.8,1.2);
+        \node at (0.9,0.6) {\(\realnumbers^2\)};
+        \draw[->] (2.1,0.6) -- (3.0,0.6) node[midway,above] {\(\Phi\)};
+        \draw (4.1,0.2) ellipse (0.65 and 0.22);
+        \draw (4.1,1.9) ellipse (0.65 and 0.22);
+        \draw (3.45,0.2) -- (3.45,1.9);
+        \draw (4.75,0.2) -- (4.75,1.9);
+        \node at (4.1,2.35) {\(X\)};
+    \end{tikzpicture}
+\]
+
+    Since \(\Phi(t+2k\pi,z)=\Phi(t,z)\) for all \(k\in\mathbb Z\),
+    this map is not a global isometry.
+\end{snippetexample}
+
+\end{document}

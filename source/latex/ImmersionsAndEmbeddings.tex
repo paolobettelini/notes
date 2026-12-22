@@ -1,0 +1,102 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\begin{document}
+\id{immersions-and-embeddings}
+\genpage
+
+\section{Immersions and embeddings}
+
+\begin{snippetdefinition}{smooth-immersion-definition}{Immersion}
+    A smooth map \(f\colon X\fromto Y\) is an \emph{immersion} if
+    \((\mathrm df)_x\colon T_{X,x}\fromto T_{Y,f(x)}\) is injective at every \(x\in X\).
+\end{snippetdefinition}
+
+\begin{snippetdefinition}{smooth-embedding-definition}{Embedding}
+    A smooth immersion \(f\colon X\fromto Y\) is an \emph{embedding} if
+    it induces a \homeomorphism from \(X\) onto \(f(X)\) with the subspace topology.
+\end{snippetdefinition}
+
+\begin{snippetexample}{folium-injective-immersion}{An injective immersion with discontinuous inverse}
+    Consider the blue branch of the folium of Descartes
+
+    \[
+        \sigma(t)=\left(\frac{3t}{1+t^3},\frac{3t^2}{1+t^3}\right),
+        \qquad -1<t<\infty.
+    \]
+    \begin{center}
+    \begin{tikzpicture}[scale=0.75]
+            \clip (-3.5,-3.5) rectangle (3.5,3.5);
+
+            \draw[->, >=stealth, gray] (-3.5,0) -- (3.5,0);
+            \draw[->, >=stealth, gray] (0,-3.5) -- (0,3.5);
+
+            \draw[gray!60, thick, dashed, samples=30, domain=-4:-2.5] plot ({3*\x/(1+\x*\x*\x)}, {3*\x*\x/(1+\x*\x*\x)});
+            \draw[gray!60, thick, samples=40, domain=-2.5:-1.2] plot ({3*\x/(1+\x*\x*\x)}, {3*\x*\x/(1+\x*\x*\x)});
+
+            \draw[blue, thick, samples=40, domain=-0.8:-0.2] plot ({3*\x/(1+\x*\x*\x)}, {3*\x*\x/(1+\x*\x*\x)});
+            \draw[blue, thick, dashed, samples=20, domain=-0.2:0] plot ({3*\x/(1+\x*\x*\x)}, {3*\x*\x/(1+\x*\x*\x)});
+
+            \draw[blue, thick, dashed, samples=20, domain=0:0.2] plot ({3*\x/(1+\x*\x*\x)}, {3*\x*\x/(1+\x*\x*\x)});
+            \draw[blue, thick, samples=60, domain=0.2:2.5] plot ({3*\x/(1+\x*\x*\x)}, {3*\x*\x/(1+\x*\x*\x)});
+            \draw[blue, thick, dashed, samples=30, domain=2.5:4] plot ({3*\x/(1+\x*\x*\x)}, {3*\x*\x/(1+\x*\x*\x)});
+            \draw[blue, thick, dashed, samples=30, domain=0:0.25]
+                plot ({3*\x*\x/(1+\x*\x*\x)}, {3*\x/(1+\x*\x*\x)});
+            \end{tikzpicture}
+    \end{center}
+    The grey branch corresponds to \(t<-1\) and is excluded.
+    Away from the origin we recover \(t=y/x\), so the map is injective
+    and has a smooth left inverse there. At zero, \(\sigma'(0)=(3,0)\).
+    Nevertheless \(\sigma(t)\to(0,0)=\sigma(0)\) as \(t\to+\infty\).
+    The inverse on the image is therefore discontinuous.
+    Near the origin the punctured image has three local branches, whereas
+    an open interval punctured at an interior point has two.
+    The hypothesis that the image lies in a known embedded curve
+    in the chart criterion is essential.
+\end{snippetexample}
+
+\begin{snippetproposition}{embedding-image-submanifold}{Image of an embedding}
+    An embedding \(f\colon X^n\fromto Y^N\) has an embedded image
+    and induces a diffeomorphism \(X\fromto f(X)\).
+\end{snippetproposition}
+
+\begin{snippetproof}{embedding-image-submanifold-proof}{embedding-image-submanifold}{Completing the tangent directions}
+    Choose charts \(\psi,\Phi\) about \(x_0,f(x_0)\), put
+    \(u_0=\psi^{-1}(x_0)\) and \(h=\Phi^{-1}\circ f\circ\psi\).
+    A linear change of target coordinates sends the image of \(Dh(u_0)\)
+    onto the span of the first \(n\) coordinate vectors.
+    Thus \(Dh(u_0)\) has upper block \(B\) invertible and lower block zero.
+    Add the missing directions with \(v\in\realnumbers^{N-n}\) near zero
+    and restrict to where the sum lies in the domain of \(\Phi\).
+
+    \[
+        H(u,v)=h(u)+(0,v),\qquad
+        DH_{(u_0,0)}=\begin{pmatrix}B&0\\0&I_{N-n}\end{pmatrix}.
+    \]
+    By the inverse function theorem, after shrinking to a product \(U\times W\)
+    about \((u_0,0)\), \(H\) is a diffeomorphism onto an open set.
+    The new ambient chart \(\Phi\circ H\) sends \((u,0)\) to \(f(\psi(u))\).
+
+    Since \(f^{-1}\) on the image is continuous, \(f(\psi(U))\) is relatively
+    open in \(f(X)\). Intersect the chart image with an ambient open set
+    whose intersection with \(f(X)\) is exactly this patch. This excludes
+    other parts of the image. In the resulting chart the entire image is
+    given locally by \(v=0\), and projection onto \(u\) gives the smooth inverse
+    in coordinates.
+\end{snippetproof}
+
+\begin{snippetexample}{embedded-regular-curve}{Regular curves}
+    For a smooth \curve \(\sigma\colon(a,b)\fromto\realnumbers^n\),
+    \((\mathrm d\sigma)_t(s)=s\sigma'(t)\). Thus regularity is equivalent
+    to immersion. If the regular curve is a homeomorphism onto its image,
+    that image is a one-dimensional submanifold with global chart \(\sigma\).
+\end{snippetexample}
+
+\begin{snippet}{submanifold-equations-parametrizations}
+    Regular fibres give equations for a submanifold. Embeddings give
+    parametrizations. The linear counterparts are kernels and images.
+    A linear map becomes surjective onto its range without changing its kernel.
+    Passing to the quotient of the domain by the kernel gives an injective
+    parametrization of the same image.
+\end{snippet}
+
+\end{document}

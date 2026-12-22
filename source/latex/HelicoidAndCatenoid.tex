@@ -1,0 +1,161 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd,arrows.meta}
+\begin{document}
+\id{helicoid-and-catenoid}
+\genpage
+
+\section{The helicoid and the catenoid}
+
+\begin{snippetexample}{helicoid-catenoid-parameters}{Matching the parameters}
+    Fix \(a>0\). At height \(au\), draw the horizontal line through the
+    vertical axis and the point \((\cos u,\sin u,au)\) of a helix.
+    As \(u\) varies these lines sweep out the helicoid \(X\),
+    \[
+        \Psi(u,r)=(r\cos u,r\sin u,au).
+    \]
+    The coordinate vectors are perpendicular, with squared lengths
+    \(r^2+a^2\) and \(1\). To give them equal length after changing \(r\),
+    seek an increasing \(r(v)\) satisfying
+    \[
+        (r'(v))^2=r(v)^2+a^2,\qquad r(0)=0.
+    \]
+    Integrating \(\mathrm dr/\sqrt{r^2+a^2}=\mathrm dv\) gives
+    \(r=a\sinh v\). The change \((u,v)\mapsto(u,a\sinh v)\)
+    is a diffeomorphism of the plane. Compare the resulting parametrization
+    with the catenoid \(Y\), obtained by rotating the catenary of radius
+    \(a\cosh v\) at height \(av\).
+    \begin{align*}
+        H(u,v)&=a(\sinh v\cos u,\sinh v\sin u,u),\\
+        C(u,v)&=a(\cosh v\cos u,\cosh v\sin u,v).
+    \end{align*}
+\[
+\begin{tikzpicture}[scale=0.9, line cap=round, line join=round, >=stealth]
+
+    \begin{scope}[shift={(0,0)}]
+        \node at (0,2.45) {helicoid};
+
+        \draw[->] (-1.8,0) -- (1.8,0);
+        \draw[->] (0,-1.5) -- (0,2.05);
+
+        \draw[dashed] (0,-1.25) -- (0,1.85);
+
+        \draw (-0.35,-0.72) -- ( 0.35,-1.28);
+        \draw (-0.78,-0.38) -- ( 0.78,-0.82);
+        \draw (-1.02,-0.02) -- ( 1.02,-0.34);
+        \draw (-1.12, 0.32) -- ( 1.12, 0.32);
+        \draw (-1.02, 0.66) -- ( 1.02, 0.98);
+        \draw (-0.78, 1.02) -- ( 0.78, 1.46);
+        \draw (-0.35, 1.36) -- ( 0.35, 1.92);
+
+        \draw[thick] plot[smooth] coordinates {
+            (-0.35,-0.72)
+            (-0.78,-0.38)
+            (-1.02,-0.02)
+            (-1.12, 0.32)
+            (-1.02, 0.66)
+            (-0.78, 1.02)
+            (-0.35, 1.36)
+        };
+
+        \draw[thick] plot[smooth] coordinates {
+            ( 0.35,-1.28)
+            ( 0.78,-0.82)
+            ( 1.02,-0.34)
+            ( 1.12, 0.32)
+            ( 1.02, 0.98)
+            ( 0.78, 1.46)
+            ( 0.35, 1.92)
+        };
+    \end{scope}
+
+    \begin{scope}[shift={(5.4,0)}]
+        \node at (0,2.45) {catenoid};
+
+        \draw[->] (0,-1.45) -- (0,2.0);
+
+        \draw[thick] plot[smooth] coordinates {
+            (-1.00,-1.00)
+            (-0.68,-0.55)
+            (-0.48, 0.00)
+            (-0.68, 0.55)
+            (-1.00, 1.00)
+        };
+
+        \draw[thick] plot[smooth] coordinates {
+            ( 1.00,-1.00)
+            ( 0.68,-0.55)
+            ( 0.48, 0.00)
+            ( 0.68, 0.55)
+            ( 1.00, 1.00)
+        };
+
+        \draw[dashed]
+            (-1.00,-1.00) arc[start angle=180,end angle=360,x radius=1.00,y radius=0.22];
+        \draw[thick]
+            ( 1.00,-1.00) arc[start angle=0,end angle=180,x radius=1.00,y radius=0.22];
+
+        \draw[dashed]
+            (-0.68,-0.55) arc[start angle=180,end angle=360,x radius=0.68,y radius=0.16];
+        \draw[thick]
+            ( 0.68,-0.55) arc[start angle=0,end angle=180,x radius=0.68,y radius=0.16];
+
+        \draw[dashed]
+            (-0.48,0.00) arc[start angle=180,end angle=360,x radius=0.48,y radius=0.12];
+        \draw[thick]
+            ( 0.48,0.00) arc[start angle=0,end angle=180,x radius=0.48,y radius=0.12];
+
+        \draw[dashed]
+            (-0.68,0.55) arc[start angle=180,end angle=360,x radius=0.68,y radius=0.16];
+        \draw[thick]
+            ( 0.68,0.55) arc[start angle=0,end angle=180,x radius=0.68,y radius=0.16];
+
+        \draw[dashed]
+            (-1.00,1.00) arc[start angle=180,end angle=360,x radius=1.00,y radius=0.22];
+        \draw[thick]
+            ( 1.00,1.00) arc[start angle=0,end angle=180,x radius=1.00,y radius=0.22];
+    \end{scope}
+
+\end{tikzpicture}
+\]
+\end{snippetexample}
+
+\begin{snippetproposition}{helicoid-catenoid-local-isometry}{A local isometry between the two surfaces}
+    In the parameters above both first fundamental forms have matrix
+    \(a^2\cosh^2 v\,I_2\). The map \(h(H(u,v))=C(u,v)\)
+    is a local isometry from the helicoid onto the catenoid.
+\end{snippetproposition}
+
+\begin{snippetproof}{helicoid-catenoid-local-isometry-proof}{helicoid-catenoid-local-isometry}{Comparing the Gram matrices}
+    On the helicoid,
+    \begin{align*}
+        H_u&=a(-\sinh v\sin u,\sinh v\cos u,1),\\
+        H_v&=a(\cosh v\cos u,\cosh v\sin u,0).
+    \end{align*}
+    Their dot product vanishes. The squared lengths are
+    \(a^2(\sinh^2 v+1)=a^2\cosh^2 v\) and \(a^2\cosh^2 v\).
+    On the catenoid,
+    \begin{align*}
+        C_u&=a(-\cosh v\sin u,\cosh v\cos u,0),\\
+        C_v&=a(\sinh v\cos u,\sinh v\sin u,1).
+    \end{align*}
+    Again the mixed terms cancel. The squared lengths are now
+    \(a^2\cosh^2 v\) and \(a^2(\sinh^2 v+1)\). Thus
+    \[
+        H^*g_X=C^*g_Y,\qquad
+        g_H=g_C=a^2\cosh^2 v\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+    \]
+    On \(X\) the height determines \(u=z/a\), then \(x\cos u+y\sin u=a\sinh v\)
+    determines \(v\) smoothly. Hence \(h=C\circ H^{-1}\) is well defined.
+    Differentiating \(h\circ H=C\) gives \(\mathrm dh\circ\mathrm dH=\mathrm dC\).
+    Writing \(\alpha=\mathrm dH(\xi)\) and \(\beta=\mathrm dH(\eta)\), we find
+    \[
+        g_Y(\mathrm dh(\alpha),\mathrm dh(\beta))
+        =g_Y(\mathrm dC(\xi),\mathrm dC(\eta))
+        =g_X(\alpha,\beta).
+    \]
+    This proves the local isometry criterion. The map identifies
+    \(H(u+2\pi,v)\) and \(H(u,v)\), distinct points whose heights differ by \(2\pi a\).
+\end{snippetproof}
+
+\end{document}

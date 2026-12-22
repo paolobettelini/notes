@@ -1,0 +1,113 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,graphicx}
+\usetikzlibrary{cd,arrows.meta}
+\begin{document}
+\id{first-variation-of-action}
+\genpage
+
+\section{Action and the first variation}
+
+\begin{snippetdefinition}{mechanical-lagrangian-definition}{Lagrangian}
+    An autonomous \emph{Lagrangian} assigns a real number \(L(p,v)\)
+    smoothly to each position \(p\in X\) and velocity \(v\in T_{X,p}\).
+    For a particle of mass \(m>0\) on a Riemannian manifold with potential \(U\),
+    the usual mechanical Lagrangian is kinetic energy minus potential energy,
+    \[
+        L(p,v)=\tfrac m2 g_p(v,v)-U(p).
+    \]
+\end{snippetdefinition}
+
+\begin{snippetdefinition}{mechanical-action-functional}{Action}
+    The \emph{action} of a piecewise smooth curve
+    \(\gamma\colon[a,b]\fromto X\) is the functional
+    \[
+        S[\gamma]=\int_a^b L(\gamma(t),\dot\gamma(t))\,\mathrm dt.
+    \]
+    The Lagrangian measures the instantaneous contribution, while the action
+    assigns a single number to the whole trajectory.
+\end{snippetdefinition}
+
+\begin{snippetdefinition}{fixed-endpoint-stationarity}{Stationary curves}
+    A fixed-endpoint variation of \(\gamma\) is a family \(\gamma_s(t)\)
+    smooth in \((s,t)\) for small \(|s|\), with
+    \[
+        \gamma_0=\gamma,\qquad \gamma_s(a)=\gamma(a),\qquad
+        \gamma_s(b)=\gamma(b).
+    \]
+    For piecewise smooth curves allow smoothness on each piece of a fixed
+    subdivision with continuity at the joins. A curve is a \emph{critical point}
+    of the action if every such variation has zero first variation,
+    \[
+        \left.\frac{\mathrm d}{\mathrm ds}S[\gamma_s]\right|_{s=0}=0.
+    \]
+    The principle of stationary action selects these trajectories.
+    Stationarity alone does not imply a minimum.
+\end{snippetdefinition}
+
+\begin{snippetproposition}{action-first-variation}{First variation in coordinates}
+    Let \(F(x,y)\) be the smooth coordinate expression of \(L\) on
+    \(\Omega\times\realnumbers^n\), with \(\Omega\subseteq\realnumbers^n\) open.
+    For a \(\mathcal C^2\) path \(q\) in \(\Omega\) and a small
+    \(\mathcal C^1\) perturbation \(\delta\) vanishing at both endpoints, put
+    \[
+        \|\delta\|_{C^1}=\sup_t\|\delta(t)\|+\sup_t\|\dot\delta(t)\|.
+    \]
+    Then \(S[q+\delta]=S[q]+D S_q[\delta]+O(\|\delta\|_{C^1}^2)\), where
+    \[
+        D S_q[\delta]=\int_a^b
+        \left(F_x-\frac{\mathrm d}{\mathrm dt}F_y\right)\cdot\delta\,\mathrm dt.
+    \]
+    The two gradients are evaluated at \((q(t),\dot q(t))\).
+\end{snippetproposition}
+
+\begin{snippetproof}{action-first-variation-proof}{action-first-variation}{Taylor expansion and integration by parts}
+    The image of \((q,\dot q)\) is compact, so the Hessian of \(F\) is
+    bounded on a compact neighborhood of it. Taylor's formula therefore
+    gives a uniform remainder after integration,
+    \begin{align*}
+        S[q+\delta]-S[q]
+        &=\int_a^b\big({\color{red}F_x\cdot\delta}
+          +{\color{blue}F_y\cdot\dot\delta}\big)\,\mathrm dt
+          +O(\|\delta\|_{C^1}^2).
+    \end{align*}
+    Integrating the velocity term by parts componentwise gives
+    \[
+        {\color{blue}\int_a^b F_y\cdot\dot\delta\,\mathrm dt
+        =[F_y\cdot\delta]_a^b-\int_a^b
+        \frac{\mathrm dF_y}{\mathrm dt}\cdot\delta\,\mathrm dt}.
+    \]
+    The endpoint term vanishes. For a general smooth variation its derivative
+    at zero is the same linear expression with \(\delta=\partial_s q_s|_{s=0}\),
+    by differentiation under the integral.
+\end{snippetproof}
+
+\begin{snippetcorollary}{euler-lagrange-stationarity}{Euler--Lagrange equations}
+    A \(\mathcal C^2\) path is stationary \ifandonlyif
+    \[
+        \frac{\mathrm d}{\mathrm dt}F_{y^k}(q,\dot q)
+        =F_{x^k}(q,\dot q),\qquad k=1,\ldots,n.
+    \]
+    Equivalently \(S[q+\delta]-S[q]=O(\|\delta\|_{C^1}^2)\)
+    for fixed-endpoint perturbations.
+\end{snippetcorollary}
+
+\begin{snippetproof}{euler-lagrange-stationarity-proof}{euler-lagrange-stationarity}{Testing one component at a time}
+    The equations make the linear term vanish. Conversely, if a component
+    of \(F_x-\mathrm dF_y/\mathrm dt\) were nonzero, it would have strict
+    constant sign on a small interval. A nonnegative smooth bump supported
+    there, nonzero in that component alone, gives a nonzero first variation.
+    Finally, substituting \(s\delta\) into the quadratic estimate and dividing
+    by \(s\) shows that the estimate forces the linear term to vanish.
+\end{snippetproof}
+
+\begin{snippet}{first-variation-corner-terms}
+    For a continuous piecewise \(\mathcal C^2\) path, integrate by parts
+    on each piece. At every interior join \(c\) the two boundary terms add to
+    \[
+        \big(F_y(q(c),\dot q(c^-))-F_y(q(c),\dot q(c^+))\big)\cdot\delta(c).
+    \]
+    Variations can move the point \(q(c)\) freely while keeping \(c\) fixed.
+    Thus stationarity also requires matching momenta at each join.
+\end{snippet}
+
+\end{document}

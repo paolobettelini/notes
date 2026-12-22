@@ -1,0 +1,115 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd}
+\begin{document}
+\id{manifold-orientation}
+\genpage
+
+\section{Orientation of manifolds}
+
+\includesnpt{same-orientation-bases-definition}
+\includesnpt{vector-space-orientation-definition}
+
+\begin{snippetdefinition}{oriented-manifold-atlas}{Oriented atlas}
+    An atlas of parametrizations \(\varphi_i\colon\Omega_i\fromto U_i\subseteq X\)
+    is \emph{oriented} if on every overlap
+    \[
+        \det J(\varphi_j^{-1}\circ\varphi_i)(z)>0
+        \qquad (z\in\varphi_i^{-1}(U_i\cap U_j)).
+    \]
+    A smooth manifold is \emph{orientable} if it admits such an atlas.
+\end{snippetdefinition}
+
+\begin{snippetdefinition}{manifold-orientation-definition}{Orientation of a manifold}
+    An \emph{orientation} of \(X\) chooses a positive class of ordered bases
+    in each \(T_{X,x}\) so that locally a single chart gives positive bases
+    throughout its image. For \(x=\varphi_i(z)\) the corresponding frame is
+    \[
+        B_i(x)=\big((\mathrm d\varphi_i)_z e_1,\ldots,
+                    (\mathrm d\varphi_i)_z e_n\big).
+    \]
+    An oriented atlas specifies this choice uniquely since the chain rule gives
+    \(B_i(x)=B_j(x)J(\varphi_j^{-1}\circ\varphi_i)(z)\).
+    Conversely, all charts whose frames are positive form an oriented atlas.
+    Two such atlases specify the same orientation \ifandonlyif their union is oriented.
+\end{snippetdefinition}
+
+\begin{snippetproposition}{connected-manifold-orientations}{Number of orientations}
+    A nonempty connected orientable manifold of positive dimension has exactly two orientations.
+\end{snippetproposition}
+
+\begin{snippetproof}{connected-manifold-orientations-proof}{connected-manifold-orientations}{Propagating a choice along a path}
+    Fix one orientation. Precompose every parametrization with
+    \(H(z)=(-z_1,z_2,\ldots,z_n)\) on \(H(\Omega_i)\).
+    This reverses the first vector of each frame and gives the opposite orientation.
+    To compare any two choices, join \(p\) to \(q\) by a path \(\gamma\).
+    Such paths exist since manifolds are locally path connected and \(X\) is connected.
+    Near each \(\gamma(t)\) take one positive chart for each choice.
+    The determinant relating their frames is continuous and nonzero.
+    Its sign records whether the choices agree and is independent of the two charts.
+    Thus the sign is locally constant along \(\gamma\), hence constant on \([0,1]\).
+    Agreement at \(p\) forces agreement at every \(q\), and likewise for disagreement.
+\end{snippetproof}
+
+\begin{snippetcorollary}{moving-frame-orientation}{Moving frames along loops}
+    A continuous frame \(B(t)\) along a path \(\gamma\) in an oriented manifold
+    keeps its initial sign. In particular, if \(\gamma(0)=\gamma(1)\)
+    and \(B(0),B(1)\) have opposite signs in that tangent space,
+    the manifold cannot be orientable.
+\end{snippetcorollary}
+
+\begin{snippetproof}{moving-frame-orientation-proof}{moving-frame-orientation}{Local comparison}
+    Write \(B(t)=B_i(\gamma(t))C(t)\) in a positive chart.
+    The sign of \(\det C(t)\) is locally constant and agrees on overlaps,
+    so it is constant on the entire interval.
+\end{snippetproof}
+
+\begin{snippetproposition}{regular-hypersurface-orientation}{Orientation of a regular level}
+    Let \(F\colon U\fromto\realnumbers\) be smooth on an open subset of
+    \(\realnumbers^{n+1}\), \(n\ge1\), with \(\nabla F\ne0\) on \(X=F^{-1}(0)\).
+    Orient \(X\) by declaring \(v_1,\ldots,v_n\) positive at \(x\) precisely when
+    \[
+        \det(v_1,\ldots,v_n,\nabla F(x))>0.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{regular-hypersurface-orientation-proof}{regular-hypersurface-orientation}{Appending a common normal}
+    The tangent space is \(\ker(\mathrm dF)_x=\nabla F(x)^\perp\).
+    On a connected chart domain form the matrix
+    \[
+        T_i(z)=\big(\partial_1\varphi_i(z),\ldots,\partial_n\varphi_i(z),
+            \nabla F(\varphi_i(z))\big).
+    \]
+    Its determinant never vanishes, so its sign is constant.
+    If negative, replace \(\varphi_i\) by \(\varphi_i\circ H\) on \(H(\Omega_i)\),
+    where \(H\) reflects the first coordinate. At \(Hz\) the new first column
+    is \(-\partial_1\varphi_i(z)\) and the others are unchanged.
+    On overlaps put \(h=\varphi_j^{-1}\circ\varphi_i\). By the chain rule,
+    \[
+        T_i(z)=T_j(h(z))\begin{pmatrix}Jh(z)&0\\0&1\end{pmatrix}.
+    \]
+    Both ambient determinants are now positive, hence \(\det Jh(z)>0\).
+    The two frames below share the same last column.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+    \draw[fill=blue!7] (-3,-.8)--(1,-.8)--(3,.8)--(-1,.8)--cycle;
+    \draw[->,thick] (0,0)--(0,1.65) node[right] {$\nabla F(x)$};
+    \draw[->,blue,thick] (0,0)--(1.7,0) node[right] {$v_1$};
+    \draw[->,blue,thick] (0,0)--(.8,.64) node[right] {$v_2$};
+    \draw[->,red,thick] (0,0)--(1.6,.32) node[right] {$w_1$};
+    \draw[->,red,thick] (0,0)--(-.55,.55) node[left] {$w_2$};
+    \fill (0,0) circle (1.5pt) node[below] {$x$};
+\end{tikzpicture}
+\end{center}
+\end{snippetproof}
+
+\begin{snippetdefinition}{local-diffeomorphism-orientation}{Sign of a local diffeomorphism}
+    A local diffeomorphism \(F\colon X\fromto Y\) of oriented manifolds
+    \emph{preserves orientation} if \((\mathrm dF)_x\) sends positive bases
+    to positive bases at \(F(x)\) for every \(x\). It \emph{reverses orientation}
+    if all these images are negative. In positive charts the sign is the sign
+    of the Jacobian determinant, hence constant on each connected component.
+\end{snippetdefinition}
+
+\end{document}

@@ -1,0 +1,107 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,graphicx}
+\usetikzlibrary{cd,arrows.meta,calc}
+\begin{document}
+\id{riemannian-exponential-map}
+\genpage
+
+\section{The exponential map}
+
+\begin{snippetdefinition}{riemannian-exponential-map-definition}{Riemannian exponential map}
+    Let \(p\) belong to a Riemannian manifold \((X,g)\). For \(v\in T_pX\)
+    let \(\gamma_v\colon I_v\fromto X\) be the maximal geodesic with
+    \(\gamma_v(0)=p\) and \(\dot\gamma_v(0)=v\).
+    The \emph{exponential map at \(p\)} is
+    \[
+        \exp_p\colon\Omega_p\fromto X,\qquad
+        \exp_p(v)=\gamma_v(1),\qquad
+        \Omega_p=\set{v\in T_pX\mid 1\in I_v}.
+    \]
+\end{snippetdefinition}
+
+\begin{snippetproposition}{exponential-map-scaling}{Time and initial velocity}
+    The domain \(\Omega_p\) is open and star-shaped about zero.
+    The exponential map depends smoothly on both \(p\) and \(v\), and
+    \[
+        \exp_p(tv)=\gamma_v(t)\qquad(t\in I_v).
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{exponential-map-scaling-proof}{exponential-map-scaling}{Rescaling time}
+    The zero velocity gives the constant solution. The domain of the
+    time-one geodesic flow is open in \(TX\), and its base point depends
+    smoothly on the initial data by smooth dependence for ordinary
+    differential equations. For \(t\in I_v\), the curve
+    \(s\mapsto\gamma_v(ts)\) is defined for \(0\le s\le1\).
+    Affine changes of time preserve the geodesic equation, and its
+    initial velocity is \(tv\). Uniqueness gives
+    \(\gamma_{tv}(s)=\gamma_v(ts)\). Taking \(s=1\) proves the formula.
+    For \(v\in\Omega_p\) this works for every \(t\in[0,1]\).
+\end{snippetproof}
+
+\begin{snippetproposition}{exponential-map-origin-differential}{Differential at the origin}
+    Under the canonical identification \(T_0(T_pX)\simeq T_pX\),
+    \((d\exp_p)_0\) is the identity of \(T_pX\).
+\end{snippetproposition}
+
+\begin{snippetproof}{exponential-map-origin-differential-proof}{exponential-map-origin-differential}{Differentiating a radial line}
+    Represent \(w\in T_0(T_pX)\) by \(\sigma(t)=tw\). Then
+    \[
+        (d\exp_p)_0(w)
+        =\left.\frac{d}{dt}\right|_{t=0}\exp_p(tw)
+        =\left.\frac{d}{dt}\right|_{t=0}\gamma_w(t)
+        =\dot\gamma_w(0)=w.
+    \]
+\end{snippetproof}
+
+\begin{snippetcorollary}{exponential-map-local-diffeomorphism}{Local invertibility}
+    For some \(R>0\), the map \(\exp_p\) restricts to a diffeomorphism
+    from \(B_R(0)\subseteq T_pX\) onto an open neighborhood of \(p\).
+    Every point in this neighborhood can be joined to \(p\) by a geodesic
+    contained in it.
+\end{snippetcorollary}
+
+\begin{snippetproof}{exponential-map-local-diffeomorphism-proof}{exponential-map-local-diffeomorphism}{Choosing a ball}
+    The inverse function theorem applies at zero. Restrict the resulting
+    domain to a ball centered at zero. For \(q=\exp_p(v)\) in its image,
+    the entire segment \(tv\), \(0\le t\le1\), stays in the ball, so
+    \(\exp_p(tv)\) gives the required geodesic.
+\end{snippetproof}
+
+\section{Varying both endpoints}
+
+\begin{snippetproposition}{local-geodesic-convexity}{Geodesics between nearby points}
+    Every \(p\in X\) has arbitrarily small open neighborhoods \(W\)
+    such that any \(q,q'\in W\) can be joined by a geodesic in \(W\).
+\end{snippetproposition}
+
+\begin{snippetproof}{local-geodesic-convexity-proof}{local-geodesic-convexity}{Controlling the entire segment}
+    Near the zero section of \(TX\) consider
+    \(F(q,v)=(q,\exp_q(v))\). Since \(\exp_q(0)=q\) and the fiber
+    differential at zero is the identity, in bundle coordinates
+    \[
+        dF_{(p,0)}=\begin{pmatrix}I&0\\I&I\end{pmatrix}.
+    \]
+    Inverting \(F\) locally gives a smooth choice \(v(q,q')\) for pairs
+    near \((p,p)\), with \(\exp_q(v(q,q'))=q'\).
+    Thus \(\gamma(t)=\exp_q(tv(q,q'))\) joins the endpoints.
+
+    In coordinates centered at \(p\), put \(f=|x|^2\), using the Euclidean
+    coordinate norm. Along a geodesic, summing over repeated indices,
+    \[
+        (f\circ\gamma)''=2|\dot x|^2-2x^k\Gamma^k_{ij}(x)\dot x^i\dot x^j
+        \ge (2-C|x|)|\dot x|^2
+    \]
+    for some local bound \(C\), since the Christoffel symbols are smooth.
+    Choose a neighborhood \(V\) where \(C|x|<2\). At \((p,p)\) the chosen
+    curve is constant. Continuity in both endpoints and compactness of
+    \([0,1]\) ensure that for all sufficiently close endpoints to \(p\)
+    the entire curve stays in \(V\).
+
+    Now choose \(W=\set{f<\varepsilon^2}\) in this chart small enough
+    for the preceding construction. Convexity gives
+    \(f(\gamma(t))\le (1-t)f(q)+tf(q')<\varepsilon^2\).
+    Thus the chosen geodesic stays in \(W\).
+\end{snippetproof}
+
+\end{document}

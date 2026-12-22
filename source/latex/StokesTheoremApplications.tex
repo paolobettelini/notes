@@ -1,0 +1,115 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd}
+\begin{document}
+\id{stokes-theorem-applications}
+\genpage
+
+\section{Applications of Stokes' theorem}
+
+\begin{snippetexample}{stokes-interval-fundamental-theorem}{The fundamental theorem of calculus}
+    Orient \([a,b]\) by \(\mathrm dt\). At \(b\) the outward vector is
+    \(+\partial_t\), while at \(a\) it is \(-\partial_t\). Thus the
+    zero-dimensional boundary has signs \(\delta(b)=1,\delta(a)=-1\).
+    Integrating a zero-form over signed points means taking a signed sum.
+    For a \(\mathcal C^1\) function \(f\), Stokes gives
+    \[
+        \int_a^b f'(t)\,\mathrm dt
+        =\int_{[a,b]}\mathrm df=\int_{\partial[a,b]}f=f(b)-f(a).
+    \]
+\end{snippetexample}
+
+\includesnpt{classical-green-gauss-theorem}
+
+\begin{snippetproof}{green-gauss-from-forms}{classical-green-gauss-theorem}{Green's formula from Stokes}
+    First take a compact planar region \(D\) with smooth simple boundary.
+    For the standard orientation \(\mathrm dx_1\wedge\mathrm dx_2\),
+    the boundary runs counterclockwise, keeping the region on the left.
+\begin{center}
+        \begin{tikzpicture}[>=stealth,line cap=round,line join=round]
+        \coordinate (p) at (0,-1);
+
+        \draw[line width=0.8pt]
+        (p)
+        .. controls (0.55,-1.02) and (1.20,-0.88) .. (1.62,-0.48)
+        .. controls (2.08,-0.05) and (1.95,0.38) .. (2.08,0.82)
+        .. controls (2.25,1.42) and (1.70,1.78) .. (1.10,1.62)
+        .. controls (0.62,1.50) and (0.52,1.22) .. (0.12,1.24)
+        .. controls (-0.28,1.28) and (-0.38,1.04) .. (-0.82,0.98)
+        .. controls (-1.38,0.90) and (-1.78,0.48) .. (-1.86,-0.08)
+        .. controls (-1.96,-0.76) and (-1.48,-1.12) .. (-0.80,-1.10)
+        .. controls (-0.46,-1.09) and (-0.28,-1.01) .. (p);
+
+        \draw[->,line width=0.8pt] (-1.54,0.62) -- (-1.64,0.38);
+        \draw[->,line width=0.8pt] (2.02,0.28) -- (2.09,0.58);
+
+        \draw[->,cyan,line width=0.9pt] (p) -- ++(0.94,-0.34) node[right] {\(x_1\)};
+        \draw[->,cyan,line width=0.9pt] (p) -- ++(0.34,0.94) node[above right] {\(x_2\)};
+        \end{tikzpicture}
+    \end{center}
+    Write \(\omega=A\,\mathrm dx_1+B\,\mathrm dx_2\). Then
+    \begin{align*}
+        \mathrm d\omega&=\mathrm dA\wedge\mathrm dx_1+
+        \mathrm dB\wedge\mathrm dx_2\\
+        &=(\partial_2 A)\,\mathrm dx_2\wedge\mathrm dx_1+
+        (\partial_1 B)\,\mathrm dx_1\wedge\mathrm dx_2\\
+        &=(\partial_1 B-\partial_2 A)\,\mathrm dx_1\wedge\mathrm dx_2.
+    \end{align*}
+    For a positive parametrization \(\sigma(t)=(x_1(t),x_2(t))\),
+    \begin{align*}
+        \int_D(\partial_1 B-\partial_2 A)\,\mathrm dx_1\,\mathrm dx_2
+        &=\int_{\partial D}\omega\\
+        &=\int_a^b\big(A(\sigma(t))x_1'(t)+B(\sigma(t))x_2'(t)\big)\,\mathrm dt.
+    \end{align*}
+    Sum over boundary components, traversing holes clockwise. For piecewise
+    smooth boundaries with finitely many corners, round each corner in a
+    shrinking disk. The removed area tends to zero and both the replaced
+    arcs and their rounded replacements have lengths tending to zero.
+    Bounded coefficients and first derivatives give convergence of both integrals.
+\end{snippetproof}
+
+\includesnpt{green-gauss-area-line-integral-formula}
+
+\begin{snippetproof}{planar-area-from-stokes}{green-gauss-area-line-integral-formula}{A primitive of the area form}
+    Take \(\omega=(x_1\,\mathrm dx_2-x_2\,\mathrm dx_1)/2\). Then
+    \[
+        \mathrm d\omega=\tfrac12(\mathrm dx_1\wedge\mathrm dx_2-
+        \mathrm dx_2\wedge\mathrm dx_1)=\mathrm dx_1\wedge\mathrm dx_2.
+    \]
+    Thus \(\operatorname{Area}(D)=\int_D\mathrm d\omega=\int_{\partial D}\omega\).
+\end{snippetproof}
+
+\includesnpt{classical-stokes-theorem-statement}
+
+\begin{snippet}{classical-curl-from-stokes}
+    For a compact smooth oriented surface in \(\realnumbers^3\), restrict
+    \(\alpha=F_1\,\mathrm dx+F_2\,\mathrm dy+F_3\,\mathrm dz\) to the surface.
+    The coordinate formula for its derivative gives
+    \[
+        \mathrm d\alpha(u,v)=(\nabla\times F)\cdot(u\times v).
+    \]
+    On a positive orthonormal tangent pair \(u\times v=\nu\), while on the
+    positive unit boundary tangent \(\alpha(T)=F\cdot T\). These are the two
+    integrands of the classical formula. When smooth pieces are joined,
+    their common edges occur twice with opposite orientations and cancel.
+\end{snippet}
+
+\includesnpt{classical-divergence-theorem}
+
+\begin{snippet}{divergence-from-stokes}
+    On a compact smooth region in \(\realnumbers^n\) insert \(F\) in the
+    first slot of the standard volume form. The resulting flux form is
+    \[
+        \beta=\sum_{k=1}^n(-1)^{k-1}F_k\,
+        \mathrm dx_1\wedge\cdots\wedge\widehat{\mathrm dx_k}\wedge\cdots\wedge\mathrm dx_n.
+    \]
+    Differentiation contributes a second factor \((-1)^{k-1}\) in each term,
+    so \(\mathrm d\beta=(\sum_k\partial_k F_k)\,\mathrm dx_1\wedge\cdots\wedge\mathrm dx_n\).
+    On a positive orthonormal boundary frame \(v_1,\ldots,v_{n-1}\),
+    \[
+        \beta(v_1,\ldots,v_{n-1})=\det(F,v_1,\ldots,v_{n-1})=F\cdot\nu_e.
+    \]
+    Stokes therefore equates the integral of the divergence with the outward flux.
+\end{snippet}
+
+\end{document}

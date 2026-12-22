@@ -1,0 +1,123 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd}
+\begin{document}
+\id{exterior-derivative}
+\genpage
+
+\section{Exterior derivative}
+
+\begin{snippetdefinition}{manifold-exterior-derivative}{Exterior derivative}
+    The \emph{exterior derivative} of a smooth \(k\)-form
+    \(\omega=\sum_I\lambda_I\,\mathrm dx^I\) is the \((k+1)\)-form locally given by
+    \[
+        \mathrm d\omega=\sum_I\mathrm d\lambda_I\wedge\mathrm dx^I
+        =\sum_{I,j}\partial_j\lambda_I\,\mathrm dx_j\wedge\mathrm dx^I.
+    \]
+\end{snippetdefinition}
+
+\begin{snippetexample}{one-form-exterior-derivative-rthree}{A one-form in three dimensions}
+    Let \(\omega=A\,\mathrm dx+B\,\mathrm dy+C\,\mathrm dz\).
+    Expand \(\mathrm dA=A_x\,\mathrm dx+A_y\,\mathrm dy+A_z\,\mathrm dz\)
+    and similarly for \(B,C\). In
+    \[
+        \mathrm d\omega=\mathrm dA\wedge\mathrm dx+
+        \mathrm dB\wedge\mathrm dy+\mathrm dC\wedge\mathrm dz
+    \]
+    the diagonal terms vanish. Reordering the remaining factors gives
+
+    \begin{align*}
+        \mathrm d\omega
+        &=(\partial_x B-\partial_y A)\,\mathrm dx\wedge\mathrm dy\\
+        &\quad+(\partial_y C-\partial_z B)\,\mathrm dy\wedge\mathrm dz\\
+        &\quad+(\partial_x C-\partial_z A)\,\mathrm dx\wedge\mathrm dz.
+    \end{align*}
+    In the cyclic basis \((\mathrm dy\wedge\mathrm dz,\mathrm dz\wedge\mathrm dx,
+    \mathrm dx\wedge\mathrm dy)\) the coefficients are the components of
+    \(\nabla\times(A,B,C)\). Reversing the order of \(\mathrm dx\wedge\mathrm dz\)
+    accounts for the sign of the second component.
+\end{snippetexample}
+
+
+\begin{snippetproposition}{form-graded-leibniz}{Graded product rule}
+    For a \(p\)-form \(\alpha\) and a \(q\)-form \(\beta\),
+    \[
+        \mathrm d(\alpha\wedge\beta)=\mathrm d\alpha\wedge\beta+
+        (-1)^p\alpha\wedge\mathrm d\beta.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{form-graded-leibniz-proof}{form-graded-leibniz}{Moving a differential past a block}
+    Work first in fixed coordinates. For \(\alpha=f\,\mathrm dx^I\),
+    \(\beta=g\,\mathrm dx^J\), differentiate \(fg\) to get
+    \((g\,\mathrm df+f\,\mathrm dg)\wedge\mathrm dx^I\wedge\mathrm dx^J\).
+    Moving \(\mathrm dg\) past the \(p\) factors of \(\mathrm dx^I\)
+    gives the sign. Sum over \(I,J\).
+\end{snippetproof}
+
+\begin{snippetproposition}{exterior-derivative-square-zero}{The exterior derivative squares to zero}
+    Every smooth differential form satisfies \(\mathrm d^2\omega=0\).
+\end{snippetproposition}
+
+\begin{snippetproof}{exterior-derivative-square-zero-proof}{exterior-derivative-square-zero}{Pairing mixed partials}
+    Differentiate the coordinate expansion twice.
+    \[
+        \mathrm d^2\omega=\sum_{I,j,\ell}
+        \partial_\ell\partial_j\lambda_I\,
+        \mathrm dx_\ell\wedge\mathrm dx_j\wedge\mathrm dx^I.
+    \]
+    Terms with \(\ell=j\) vanish. For \(j<\ell\) the paired coefficient is
+    \(\partial_\ell\partial_j\lambda_I-\partial_j\partial_\ell\lambda_I=0\)
+    by equality of mixed partials, since exchanging the first factors changes sign.
+\end{snippetproof}
+
+\begin{snippetproposition}{exterior-derivative-pullback}{Naturality and independence of coordinates}
+    For every smooth map \(F\colon X\fromto Y\),
+    \(\mathrm d(F^*\omega)=F^*(\mathrm d\omega)\).
+    In particular the local definition agrees across charts.
+\end{snippetproposition}
+
+\begin{snippetproof}{exterior-derivative-pullback-proof}{exterior-derivative-pullback}{Starting with functions}
+    First use the coordinate formulas in fixed source and target charts.
+    For any vector \(v\) the chain rule gives
+    \[
+        (F^*\mathrm df)_x(v)=(\mathrm df)_{F(x)}((\mathrm dF)_xv)
+        =v(f\circ F)=(\mathrm d(F^*f))_x(v).
+    \]
+    For \(\omega=\sum_i f_i\,\mathrm dg_i\), the product rule gives
+    \begin{align*}
+        \mathrm d(F^*\omega)
+        &=\sum_i\mathrm d(f_i\circ F)\wedge\mathrm d(g_i\circ F)
+        +\sum_i(f_i\circ F)\mathrm d^2(g_i\circ F)\\
+        &=\sum_i F^*(\mathrm df_i\wedge\mathrm dg_i)
+        =F^*(\mathrm d\omega).
+    \end{align*}
+    For \(f\,\mathrm dg_1\wedge\cdots\wedge\mathrm dg_k\) the same rule
+    leaves only the term differentiating \(f\), since each other term contains
+    a second exterior derivative. These products span locally by taking the
+    \(g_i\) to be coordinates. Applying this calculation to transition maps
+    proves that the local operators define one global operator.
+\end{snippetproof}
+
+\begin{snippetproposition}{one-form-derivative-bracket}{Intrinsic formula for one-forms}
+    For smooth vector fields \(\xi,\eta\), a function \(f\) and a one-form \(\omega\),
+    \[
+        \mathrm df(\xi)=\xi(f),\qquad
+        \mathrm d\omega(\xi,\eta)=
+        \xi(\omega(\eta))-\eta(\omega(\xi))-\omega([\xi,\eta]).
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{one-form-derivative-bracket-proof}{one-form-derivative-bracket}{Cancellation of the commutator}
+    The first identity is the differential acting on a tangent vector.
+    For \(\omega=f\,\mathrm dg\), expand
+    \begin{align*}
+        \xi(f\eta(g))-\eta(f\xi(g))
+        &=\xi(f)\eta(g)-\eta(f)\xi(g)+f[\xi,\eta](g)\\
+        &=(\mathrm df\wedge\mathrm dg)(\xi,\eta)+\omega([\xi,\eta]).
+    \end{align*}
+    Since \(\mathrm d(f\,\mathrm dg)=\mathrm df\wedge\mathrm dg\), summing
+    over the terms of a local expansion proves the formula.
+\end{snippetproof}
+
+\end{document}

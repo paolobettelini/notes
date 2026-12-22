@@ -1,0 +1,165 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,graphicx}
+\usetikzlibrary{cd,arrows.meta,calc}
+\begin{document}
+\id{geodesic-polar-coordinates}
+\genpage
+
+\section{Normal coordinates}
+
+\begin{snippetdefinition}{riemannian-normal-coordinates}{Normal coordinates}
+    On a Riemannian manifold \((X,g)\), choose an orthonormal basis
+    \(e_1,\ldots,e_n\) of \(T_pX\) and a ball \(B_R(0)\) on which
+    \(\exp_p\) is a diffeomorphism onto its image. The \emph{normal
+    coordinates} of \(q\) in that image are the coefficients in
+    \[
+        \exp_p^{-1}(q)=x^1(q)e_1+\cdots+x^n(q)e_n.
+    \]
+    In particular, \(x^i(p)=0\) for every \(i\).
+\end{snippetdefinition}
+
+\begin{snippet}{normal-coordinate-rays}
+    The differential of \(\exp_p\) at zero is the identity, so
+    \(\partial_i|_p=e_i\) and \(g_{ij}(p)=\delta_{ij}\).
+    If \(v=\sum_i v^ie_i\), the geodesic \(t\mapsto\exp_p(tv)\)
+    has coordinates \(x^i(t)=tv^i\) while \(tv\in B_R(0)\).
+    Thus straight rays through the coordinate origin describe geodesics
+    through \(p\).
+\end{snippet}
+
+\begin{snippetdefinition}{geodesic-polar-coordinate-definition}{Geodesic polar coordinates}
+    Let \(u(\theta^1,\ldots,\theta^{n-1})\) parametrize a coordinate
+    patch of the unit sphere in \(T_pX\). On a ball of invertibility
+    of \(\exp_p\), the \emph{geodesic polar coordinates} of \(q\) are
+    \((r,\theta^1,\ldots,\theta^{n-1})\) determined by
+    \[
+        q=\exp_p(r u(\theta)),\qquad
+        r=\|\exp_p^{-1}(q)\|_p,\quad 0<r<R.
+    \]
+    The direction must lie in the chosen patch. At \(p\) the direction
+    is undefined.
+\end{snippetdefinition}
+
+\section{Gauss's lemma}
+
+\begin{snippettheorem}{riemannian-gauss-lemma}{Gauss's lemma}
+    Suppose \(\exp_p\) is a diffeomorphism on \(B_R(0)\subseteq T_pX\)
+    onto its image. For each unit vector \(u\), the radial geodesic
+    \(r\mapsto\exp_p(ru)\) meets every geodesic sphere
+    \[
+        S_r=\set{\exp_p(v)\mid v\in T_pX,\ \|v\|_p=r},
+        \qquad 0<r<R,
+    \]
+    orthogonally.
+\end{snippettheorem}
+
+\begin{snippet}{gauss-lemma-radial-diagram}
+    The dashed circle on the left represents vectors of equal norm.
+    Their images form the geodesic sphere on the right.
+    \[
+    \resizebox{0.96\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,line cap=round,line join=round]
+    \begin{scope}[shift={(0,0)}]
+        \draw[thick] (0,0) rectangle (2.7,2.2);
+
+        \draw[thick] (1.35,0) -- (1.35,2.2);
+        \draw[thick] (0,1.1) -- (2.7,1.1);
+
+        \fill[yellow!20] (1.35,1.1) circle (0.78);
+
+        \draw[blue,thick,dashed] (1.35,1.1) circle (0.78);
+
+        \fill (1.35,1.1) circle (0.03);
+        \node[below left] at (1.35,1.1) {\(0\)};
+
+        \draw[thick,->] (1.35,1.1) -- (2.03,1.78);
+        \node[right] at (1.98,1.62) {\(tv\)};
+
+        \node[above] at (2.08,2.2) {\(\|v\|_p=r\)};
+    \end{scope}
+
+    \node[below] at (1.35,-0.35) {\(T_pX,\langle\cdot,\cdot\rangle_p\)};
+
+    \draw[thick,->] (3.05,1.08)
+        .. controls (3.85,1.95) and (4.85,1.95) ..
+        (5.42,1.10);
+    \node at (4.40,1.95) {\(\exp_p\)};
+
+    \begin{scope}[shift={(6.45,1.1)}]
+        \draw[orange!90!black,thick,dashed] (0,0) circle (0.78);
+
+        \draw[thick]
+            (-0.73,0.08) .. controls (-0.30,0.16) and (0.25,0.14) .. (0.73,0.08);
+
+        \draw[thick]
+            (-0.16,0.76) .. controls (-0.15,0.28) and (-0.10,-0.18) .. (-0.03,-0.70);
+
+        \draw[blue,thick]
+            (-0.70,0.18) .. controls (-0.28,0.28) and (0.30,0.28) .. (0.72,0.18);
+
+        \coordinate (B) at (235:0.78);
+        \coordinate (P) at (0,0);
+        \coordinate (C) at (55:0.78);
+
+        \draw[blue,thick] (B) -- (C);
+
+        \fill (P) circle (0.03);
+        \node[right] at ($(P)+(0.05,-0.02)$) {\(p\)};
+
+        \begin{scope}[shift={(B)},rotate=55]
+            \draw[blue,thick]
+                (0,0) -- (0.12,0) -- (0.12,0.12) -- (0,0.12) -- cycle;
+        \end{scope}
+    \end{scope}
+
+    \node[right] at (7.35,1.18) {\(\exp_p(tv)\) through \(p\)};
+\end{tikzpicture}
+    }
+    \]
+\end{snippet}
+
+\begin{snippetproof}{riemannian-gauss-lemma-proof}{riemannian-gauss-lemma}{Varying the initial direction}
+    Take a smooth curve \(v(s)\) in \(T_pX\) with \(\|v(s)\|_p=r\)
+    for \(|s|<\varepsilon\). Vary the radial geodesic by setting
+    \[
+        \beta(s,t)=\exp_p(tv(s)),\qquad 0\le t\le1.
+    \]
+    The initial point \(\beta(s,0)=p\) stays fixed while the endpoint
+    \(\beta(s,1)\) moves on \(S_r\). Each geodesic has constant speed
+    \(\|v(s)\|_p=r\), so its energy is independent of \(s\),
+    \[
+        E(s)=\integral[0][1][\langle\partial_t\beta,\partial_t\beta\rangle][t]
+        =r^2.
+    \]
+    Write \(\gamma(t)=\beta(0,t)\) and \(J(t)=\partial_s\beta(0,t)\).
+    For the Levi-Civita connection, metric compatibility lets us
+    differentiate the inner product and zero torsion gives
+    \(\nabla_s\partial_t\beta=\nabla_t\partial_s\beta\).
+    Differentiating and integrating by parts yields
+    \begin{align*}
+        E'(0)&=2\int_0^1\langle\nabla_t J,\dot\gamma\rangle\,\mathrm dt\\
+        &=2\big[\langle J,\dot\gamma\rangle\big]_0^1
+        -2\int_0^1\langle J,\nabla_t\dot\gamma\rangle\,\mathrm dt.
+    \end{align*}
+    The integral vanishes by the geodesic equation and \(J(0)=0\).
+    Hence \(0=E'(0)=2\langle J(1),\dot\gamma(1)\rangle\).
+    Every tangent vector to \(S_r\) arises as such a \(J(1)\), since
+    any curve on \(S_r\) lifts by \(\exp_p^{-1}\) to the sphere of
+    radius \(r\) in \(T_pX\). This proves orthogonality.
+\end{snippetproof}
+
+\begin{snippetcorollary}{geodesic-polar-metric}{The metric in polar coordinates}
+    In geodesic polar coordinates the metric takes the form
+    \[
+        g=dr^2+\sum_{i,j=1}^{n-1}h_{ij}(r,\theta)\,d\theta^i\,d\theta^j,
+    \]
+    where \(h_{ij}\) are the coefficients of the induced metric on \(S_r\).
+\end{snippetcorollary}
+
+\begin{snippetproof}{geodesic-polar-metric-proof}{geodesic-polar-metric}{Radial and angular directions}
+    The radial coordinate curves have initial speed one and preserve
+    speed, so \(g_{rr}=1\). Each \(\partial_{\theta^i}\) is tangent to
+    \(S_r\), hence Gauss's lemma gives \(g_{r\theta^i}=0\).
+\end{snippetproof}
+
+\end{document}

@@ -1,0 +1,203 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd}
+\begin{document}
+\id{partitions-of-unity}
+\genpage
+
+\section{Partitions of unity}
+
+\begin{snippetdefinition}{smooth-partition-of-unity-definition}{Smooth partition of unity}
+    Let \((U_\alpha)\) be an open cover of a smooth manifold \(X\).
+    A \emph{smooth partition of unity subordinate to this cover} is a family
+    of smooth functions \(\lambda_\alpha\colon X\fromto[0,1]\) such that
+    \[
+        \operatorname{supp}\lambda_\alpha
+        =\overline{\{x\in X:\lambda_\alpha(x)\ne0\}}\subseteq U_\alpha,
+        \qquad \sum_\alpha\lambda_\alpha(x)=1
+    \]
+    at every point, with locally finite supports. Near any point only
+    finitely many functions can contribute, so the sum is locally a finite sum.
+\end{snippetdefinition}
+
+\begin{snippetexample}{circle-partition-of-unity}{Two functions on the circle}
+    Cover \(S^1\) by \(U_0=S^1\setminus\{1\}\) and \(U_1=S^1\setminus\{-1\}\).
+    The map \(e(t)=e^{2\pi it}\) identifies \(\realnumbers/\mathbb Z\) with \(S^1\).
+    Integers map to \(1\) and half-integers to \(-1\).
+    Using the smooth step \(g\) from the cube construction, set
+
+    \[
+        \lambda_0(e(t))=g\left(\frac{1-2\cos(2\pi t)}2\right),
+        \qquad \lambda_1(e(t))=1-\lambda_0(e(t)).
+    \]
+
+    Both expressions are periodic and smooth. The red function \(\lambda_0\)
+    vanishes where \(\cos(2\pi t)\ge1/2\), and the blue function \(\lambda_1\)
+    vanishes where \(\cos(2\pi t)\le-1/2\). The sketches show the plateaus
+    and transitions schematically.
+\begin{center}
+        \begin{tikzpicture}[x=1.8cm,y=1.4cm,>=latex,line cap=round,line join=round]
+        \def\xmin{-2.7}
+        \def\xmax{3.2}
+        \def\a{0.14}
+
+        \draw[->,thick] (\xmin,0) -- (\xmax+0.2,0);
+        \node at (\xmin+0.15,0.12) {$\cdots$};
+        \node at (\xmax-0.10,0.12) {$\cdots$};
+
+        \foreach \n in {-3,-2,-1,0,1,2,3}{
+            \draw[blue,thick] (\n-\a,1) -- (\n+\a,1);
+        }
+        \foreach \n in {-3,-2,-1,0,1,2}{
+            \draw[blue,thick,samples=80,smooth,domain={\n+\a}:{\n+0.5-\a}]
+            plot (\x,{pow(cos(90*(\x-(\n+\a))/(0.5-2*\a)),2)});
+            \draw[blue,thick] (\n+0.5-\a,0) -- (\n+0.5+\a,0);
+            \draw[blue,thick,samples=80,smooth,domain={\n+0.5+\a}:{\n+1-\a}]
+            plot (\x,{pow(sin(90*(\x-(\n+0.5+\a))/(0.5-2*\a)),2)});
+        }
+
+        \foreach \n in {-3,-2,-1,0,1,2,3}{
+            \draw[red,thick] (\n-\a,0) -- (\n+\a,0);
+        }
+        \foreach \n in {-3,-2,-1,0,1,2}{
+            \draw[red,thick,samples=80,smooth,domain={\n+\a}:{\n+0.5-\a}]
+            plot (\x,{pow(sin(90*(\x-(\n+\a))/(0.5-2*\a)),2)});
+            \draw[red,thick] (\n+0.5-\a,1) -- (\n+0.5+\a,1);
+            \draw[red,thick,samples=80,smooth,domain={\n+0.5+\a}:{\n+1-\a}]
+            plot (\x,{pow(cos(90*(\x-(\n+0.5+\a))/(0.5-2*\a)),2)});
+        }
+
+        \foreach \n in {-2,-1,0,1,2,3}{
+            \fill[blue] (\n,0) circle (1.8pt);
+            \node[below=4pt] at (\n,0) {$\n$};
+        }
+
+        \foreach \x in {-1.5,-0.5,0.5,1.5,2.5}{
+            \fill[red] (\x,0) circle (1.8pt);
+        }
+        \end{tikzpicture}
+    \end{center}
+    Vanishing on a whole neighborhood of the missing point ensures that
+    even the closure of the nonzero set stays in the required open set.
+    The functions are nonnegative and add to one. On the circle the radial
+    displacement from the black curve represents the function value up to scale.
+\begin{center}
+        \begin{tikzpicture}[x=1.7cm,y=1.7cm,line cap=round,line join=round]
+            \def\R{1.55}
+            \def\H{0.42}
+            \def\epsang{18}
+
+            \draw[thick] (0,0) circle (\R);
+
+            \fill (\R,0) circle (1.3pt);
+            \fill (-\R,0) circle (1.3pt);
+            \node[right] at (\R,0) {$1$};
+            \node[left] at (-\R,0) {$-1$};
+
+            \draw[blue,thick,samples=30,domain=0:\epsang,variable=\ang]
+                plot ({(\R+\H)*cos(\ang)}, {(\R+\H)*sin(\ang)});
+            \draw[blue,thick,samples=30,domain={360-\epsang}:360,variable=\ang]
+                plot ({(\R+\H)*cos(\ang)}, {(\R+\H)*sin(\ang)});
+
+            \draw[blue,thick,samples=100,smooth,domain=\epsang:{180-\epsang},variable=\ang]
+                plot ({(\R+\H*pow(cos(90*(\ang-\epsang)/(180-2*\epsang)),2))*cos(\ang)},
+                    {(\R+\H*pow(cos(90*(\ang-\epsang)/(180-2*\epsang)),2))*sin(\ang)});
+
+            \draw[blue,thick,samples=30,domain={180-\epsang}:{180+\epsang},variable=\ang]
+                plot ({\R*cos(\ang)}, {\R*sin(\ang)});
+
+            \draw[blue,thick,samples=100,smooth,domain={180+\epsang}:{360-\epsang},variable=\ang]
+                plot ({(\R+\H*pow(sin(90*(\ang-(180+\epsang))/(180-2*\epsang)),2))*cos(\ang)},
+                    {(\R+\H*pow(sin(90*(\ang-(180+\epsang))/(180-2*\epsang)),2))*sin(\ang)});
+
+            \draw[red,thick,samples=30,domain=0:\epsang,variable=\ang]
+                plot ({\R*cos(\ang)}, {\R*sin(\ang)});
+            \draw[red,thick,samples=30,domain={360-\epsang}:360,variable=\ang]
+                plot ({\R*cos(\ang)}, {\R*sin(\ang)});
+
+            \draw[red,thick,samples=100,smooth,domain=\epsang:{180-\epsang},variable=\ang]
+                plot ({(\R+\H*pow(sin(90*(\ang-\epsang)/(180-2*\epsang)),2))*cos(\ang)},
+                    {(\R+\H*pow(sin(90*(\ang-\epsang)/(180-2*\epsang)),2))*sin(\ang)});
+
+            \draw[red,thick,samples=30,domain={180-\epsang}:{180+\epsang},variable=\ang]
+                plot ({(\R+\H)*cos(\ang)}, {(\R+\H)*sin(\ang)});
+
+            \draw[red,thick,samples=100,smooth,domain={180+\epsang}:{360-\epsang},variable=\ang]
+                plot ({(\R+\H*pow(cos(90*(\ang-(180+\epsang))/(180-2*\epsang)),2))*cos(\ang)},
+                    {(\R+\H*pow(cos(90*(\ang-(180+\epsang))/(180-2*\epsang)),2))*sin(\ang)});
+        \end{tikzpicture}
+    \end{center}
+\end{snippetexample}
+
+\begin{snippetproposition}{locally-finite-chart-pairs}{Nested coordinate neighborhoods}
+    For any open cover \((U_\alpha)\) of a smooth manifold there are countably
+    many open sets \(W_i\) covering \(X\) and parametrizations
+    \(\varphi_i\colon\Omega_i\fromto D_i\) such that
+    \[
+        \overline{W_i}\text{ is compact},\qquad
+        \overline{W_i}\subseteq D_i\subseteq U_{\beta(i)},
+    \]
+    and the larger sets \(D_i\) form a locally finite family.
+\end{snippetproposition}
+
+\begin{snippetproof}{locally-finite-chart-pairs-proof}{locally-finite-chart-pairs}{Shrinking inside each layer}
+    The manifold is Hausdorff and second countable. Small closed coordinate
+    balls have compact images, so it is locally compact. Apply the compact
+    layer construction from the proof of paracompactness.
+    For each \(x\in K_j\), take a coordinate ball \(D\) around \(x\)
+    inside \(A_j\cap U_\alpha\) for some \(U_\alpha\) containing \(x\).
+    A concentric ball of half the radius gives \(W\) with compact closure in \(D\).
+    Cover \(K_j\) by finitely many such smaller balls and keep their larger
+    partners. The larger balls are still in \(A_j\), so the same neighborhood
+    \(V_m\) misses all levels \(j\ge m+2\). This gives local finiteness
+    even after enlarging the smaller balls.
+\end{snippetproof}
+
+\begin{snippettheorem}{smooth-partition-of-unity-existence}{Existence of smooth partitions of unity}
+    Every open cover \((U_\alpha)\) of a smooth manifold admits a subordinate
+    smooth partition of unity indexed by the cover. One can also obtain a
+    countable locally finite partition with compact supports by allowing
+    several functions for each \(U_\alpha\).
+\end{snippettheorem}
+
+\begin{snippetproof}{smooth-partition-of-unity-existence-proof}{smooth-partition-of-unity-existence}{Local cutoffs and normalization}
+    Choose nested neighborhoods \(W_i,D_i\) as above. The compact set
+    \(\varphi_i^{-1}(\overline{W_i})\) is covered by the interiors of finitely
+    many closed cubes \(Q_{ij}\) whose concentric doubles
+    \(\widetilde Q_{ij}\) lie in \(\Omega_i\). Indeed, at each point take
+    a sufficiently small cube, then pass to a finite subcover.
+    For the translated and rescaled cutoff \(\tau_{Q_{ij}}\), set
+    \[
+        b_{ij}(x)=\begin{cases}
+        \tau_{Q_{ij}}(\varphi_i^{-1}(x))&x\in D_i,\\
+        0&x\notin D_i.
+        \end{cases}
+    \]
+    The image of the doubled cube is compact and hence closed in \(X\).
+    Outside it the extension vanishes on an open neighborhood, so it is
+    smooth even at the boundary of \(D_i\). Each support lies in this
+    compact image inside \(U_{\beta(i)}\).
+
+    Enumerate the cutoffs as \(b_k\), writing \(\beta(k)\) for the assigned
+    cover index. The \(D_i\) are locally finite and each contributes finitely
+    many functions. At each point at least one cutoff equals one because
+    the \(W_i\) cover \(X\). Consequently
+    \[
+        B(x)=\sum_k b_k(x)\ge1,\qquad \lambda_k(x)=\frac{b_k(x)}{B(x)}
+    \]
+    give a smooth denominator and smooth nonnegative functions with unchanged
+    compact supports. Their sum is one.
+
+    To return to the original index set put
+    \[
+        \rho_\alpha=\sum_{\beta(k)=\alpha}\lambda_k,\qquad
+        \sum_\alpha\rho_\alpha=\sum_k\lambda_k=1,
+    \]
+    with empty sums equal to zero. The union of the supports in each group
+    is closed by local finiteness, so it contains \(\operatorname{supp}\rho_\alpha\)
+    and lies in \(U_\alpha\). Only finitely many groups meet any sufficiently
+    small neighborhood. Grouping may lose compactness, as the single-set
+    cover of a noncompact manifold illustrates.
+\end{snippetproof}
+
+\end{document}

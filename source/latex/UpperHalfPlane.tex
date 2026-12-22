@@ -1,0 +1,138 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,graphicx}
+\usetikzlibrary{cd,arrows.meta}
+\begin{document}
+\id{upper-half-plane}
+\genpage
+
+\section{The upper half-plane}
+
+\begin{snippetdefinition}{complex-coordinate-one-forms}{Complex coordinate differentials}
+    For \(z=x+iy\) on \(\realnumbers^2\simeq\complexnumbers\), define the
+    complex-valued one-forms
+    \[
+        dz=dx+i\,dy,\qquad d\bar z=dx-i\,dy.
+    \]
+    They are the real differentials of the identity and complex conjugation,
+    respectively.
+\end{snippetdefinition}
+
+\begin{snippet}{complex-coordinate-metric}
+    Since \(dx,dy\) are dual to \(\partial_x,\partial_y\), a tangent vector
+    \(v=\alpha\partial_x+\beta\partial_y\) satisfies
+    \[
+        dx(v)=\alpha,\quad dy(v)=\beta,\quad
+        dz(v)=\alpha+i\beta,\quad d\bar z(v)=\alpha-i\beta.
+    \]
+    Thus \(|dz(v)|^2=\alpha^2+\beta^2\). The notation \(|dz|^2\) stands
+    for the Euclidean metric \(dx^2+dy^2\). On two vectors its value is
+    \(\Re(dz(v)\overline{dz(w)})\).
+\end{snippet}
+
+\begin{snippetdefinition}{hyperbolic-upper-half-plane}{Upper half-plane model}
+    The \emph{upper half-plane} (or Siegel upper half-plane in complex
+    dimension one) models the hyperbolic plane by
+    \[
+        H=\set{z\in\complexnumbers\mid\Im z>0},\qquad
+        g_H=\frac{|dz|^2}{(\Im z)^2}=\frac{dx^2+dy^2}{y^2}.
+    \]
+\end{snippetdefinition}
+
+\begin{snippetexample}{upper-half-plane-horizontal-translations}{Horizontal translations}
+    \[
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (-2.4,0) -- (2.4,0) node[right] {\(\Re\)};
+\draw[->] (0,-0.2) -- (0,1.9) node[above] {\(\Im\)};
+\fill[opacity=0.12] (-2.4,0) rectangle (2.4,1.9);
+\node at (1.55,1.25) {\(H\)};
+\draw[thick] (-2.4,0) -- (2.4,0);
+\node[below right] at (0,0) {\(0\)};
+\end{tikzpicture}
+    \]
+    At height \(y\), a horizontal segment of Euclidean length \(\ell\)
+    has hyperbolic length \(\ell/y\). Translating it horizontally does
+    not change this length. In fact, for every \(r\in\realnumbers\),
+    \(T_r(z)=z+r\) preserves both \(\Im z\) and \(dz\), so
+    \(T_r^*g_H=g_H\) and \(T_r^{-1}=T_{-r}\).
+\end{snippetexample}
+
+\section{Comparing the two models}
+
+\includesnpt{riemannian-conformal-map}
+
+\begin{snippetproposition}{hyperbolic-models-conformality}{Angles in the two models}
+    The identity maps from the Poincaré disk and upper half-plane to
+    their respective Euclidean domains are conformal. In either model
+    the hyperbolic angle between two nonzero tangent vectors equals
+    their Euclidean angle.
+\end{snippetproposition}
+
+\begin{snippetproof}{hyperbolic-models-conformality-proof}{hyperbolic-models-conformality}{Cancellation of the length factors}
+    Write \(g_0=dx^2+dy^2\). In the two domains we have
+    \[
+        g_D=\lambda_D^2g_0,\quad \lambda_D=\frac{2}{1-x^2-y^2},
+        \qquad g_H=\lambda_H^2g_0,\quad \lambda_H=\frac1y.
+    \]
+    Both factors are positive. In either case the metric matrix is
+    \(\lambda^2 I_2\), so for nonzero \(v,w\) at the same point,
+    \[
+        \cos\angle_g(v,w)
+        =\frac{\lambda^2g_0(v,w)}
+        {\sqrt{\lambda^2g_0(v,v)}\sqrt{\lambda^2g_0(w,w)}}
+        =\cos\angle_{g_0}(v,w).
+    \]
+\end{snippetproof}
+
+\begin{snippetproposition}{cayley-disk-half-plane-isometry}{Cayley transform}
+    The Cayley transform
+    \[
+        \varphi\colon(D,g_D)\fromto(H,g_H),\qquad
+        \varphi(z)=i\frac{1-z}{1+z}
+    \]
+    is an isometry with inverse \(\varphi^{-1}(w)=(i-w)/(i+w)\).
+\end{snippetproposition}
+
+\begin{snippetproof}{cayley-disk-half-plane-isometry-proof}{cayley-disk-half-plane-isometry}{Pulling back the half-plane metric}
+    With \(w=\varphi(z)\), the equation \(w(1+z)=i(1-z)\) gives
+    \(z(w+i)=i-w\), hence the proposed inverse. To check the domains,
+    compute
+    \begin{align*}
+        w-\bar w
+        &=i\frac{1-z}{1+z}+i\frac{1-\bar z}{1+\bar z}\\
+        &=i\frac{(1-z)(1+\bar z)+(1-\bar z)(1+z)}{|1+z|^2}\\
+        &=2i\frac{1-|z|^2}{|1+z|^2}.
+    \end{align*}
+    Thus \(\Im w=(1-|z|^2)/|1+z|^2>0\) for \(z\in D\).
+    Conversely, if \(w\in H\), then
+    \[
+        |i+w|^2-|i-w|^2=4\Im w>0,
+    \]
+    so \(|\varphi^{-1}(w)|<1\). Neither denominator vanishes on its
+    domain, and both maps are smooth.
+
+    Differentiating gives
+    \[
+        dw=-\frac{2i}{(1+z)^2}\,dz,\qquad
+        |dw|^2=\frac{4}{|1+z|^4}|dz|^2.
+    \]
+    The same power of \(|1+z|\) occurs in the squared height. Hence
+    \[
+        \varphi^*g_H
+        =\frac{4|dz|^2/|1+z|^4}{((1-|z|^2)/|1+z|^2)^2}
+        =\frac{4|dz|^2}{(1-|z|^2)^2}=g_D.
+    \]
+\end{snippetproof}
+
+\begin{snippetexample}{cayley-real-diameter}{From a diameter to the imaginary axis}
+    The center maps to \(i\). Along the real diameter the unit-speed
+    parametrization from the disk gives
+    \[
+        \varphi(\tanh(s/2))
+        =i\frac{1-\tanh(s/2)}{1+\tanh(s/2)}=i e^{-s}.
+    \]
+    The endpoints \(-1\) and \(1\) correspond to infinity and zero.
+    The Euclidean speed \(e^{-s}\) equals the height, so the hyperbolic
+    speed remains one.
+\end{snippetexample}
+
+\end{document}

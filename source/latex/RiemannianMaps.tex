@@ -1,0 +1,115 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,graphicx}
+\usetikzlibrary{cd,arrows.meta}
+\begin{document}
+\id{riemannian-maps}
+\genpage
+
+\section{Maps between Riemannian manifolds}
+
+\begin{snippet}{riemannian-map-comparison}
+    Let \(F\colon(X,g_X)\fromto(Y,g_Y)\) be a smooth map between
+    Riemannian manifolds without boundary of the same dimension \(n\ge1\).
+    To compare lengths and angles at \(p\), use the pullback
+    \[
+        (F^*g_Y)_p(v,w)=(g_Y)_{F(p)}((\mathrm dF)_p v,(\mathrm dF)_p w).
+    \]
+    To compare volumes, use the positive Riemannian densities
+    \(\mathrm dM_X\) and \(\mathrm dM_Y\).
+\end{snippet}
+
+\includesnpt{local-isometry-pullback-criterion}
+
+\begin{snippetdefinition}{riemannian-conformal-map}{Conformal map}
+    A smooth map \(F\colon(X,g_X)\fromto(Y,g_Y)\) between manifolds
+    of equal dimension is \emph{conformal} if there is a smooth
+    \(\lambda\colon X\fromto(0,+\infty)\) such that
+    \[
+        F^*g_Y=\lambda^2 g_X.
+    \]
+    The scale factor \(\lambda(p)\) may vary from point to point but
+    is the same in every direction at \(p\).
+\end{snippetdefinition}
+
+\begin{snippetproposition}{conformal-angle-preservation}{Angles between curves}
+    A conformal map preserves the angle between any two regular curves
+    meeting at a point.
+\end{snippetproposition}
+
+\begin{snippetproof}{conformal-angle-preservation-proof}{conformal-angle-preservation}{Cancellation of the scale factor}
+    Let \(v,w\) be the nonzero velocity vectors at \(p\) and put
+    \(D=(\mathrm dF)_p\). Since \(\|Dv\|_Y=\lambda(p)\|v\|_X\),
+    the chain rule gives
+    \[
+        \cos\angle(Dv,Dw)=
+        \frac{\lambda(p)^2\langle v,w\rangle_X}
+             {\lambda(p)\|v\|_X\,\lambda(p)\|w\|_X}
+        =\cos\angle(v,w).
+    \]
+    Both angles lie in \([0,\pi]\), where cosine is injective.
+\end{snippetproof}
+
+\begin{snippetdefinition}{riemannian-volume-preserving-map}{Preservation of volume}
+    A smooth map between Riemannian manifolds of the same dimension
+    \emph{preserves the volume density} if
+    \(F^*\mathrm dM_Y=\mathrm dM_X\).
+    For parametrizations \(\varphi,\psi\) of source and target, put
+    \(A=\psi^{-1}\circ F\circ\varphi\). The condition reads
+    \[
+        \sqrt{\det g_\psi(A(x))}\,|\det JA(x)|
+        =\sqrt{\det g_\varphi(x)}.
+    \]
+    On any open set where \(F\) is a diffeomorphism onto its image,
+    change of variables gives \(M_Y(F(E))=M_X(E)\) for measurable
+    subsets \(E\). If several sheets overlap, integrating the pullback
+    counts each sheet separately.
+\end{snippetdefinition}
+
+\begin{snippetproposition}{conformal-volume-scaling}{From length scale to volume scale}
+    For a conformal map in dimension \(n\ge1\),
+    \[
+        F^*\mathrm dM_Y=\lambda^n\,\mathrm dM_X.
+    \]
+    Thus a smooth map between equal-dimensional manifolds without boundary
+    is a local isometry \ifandonlyif it is conformal and preserves volume density.
+\end{snippetproposition}
+
+\begin{snippetproof}{conformal-volume-scaling-proof}{conformal-volume-scaling}{Taking determinants}
+    In local coordinates the two expressions for the pullback metric give
+    \[
+        (JA)^{\mathsf T}(g_\psi\circ A)JA
+        =(\lambda\circ\varphi)^2 g_\varphi.
+    \]
+    Taking determinants and positive square roots gives
+    \[
+        |\det JA|\sqrt{\det(g_\psi\circ A)}
+        =(\lambda\circ\varphi)^n\sqrt{\det g_\varphi}.
+    \]
+    The densities agree precisely when \(\lambda^n=1\), hence
+    \(\lambda=1\). This is the metric identity for a local isometry.
+\end{snippetproof}
+
+\begin{snippetexample}{riemannian-map-cylinder-comparison}{Unrolling and overlapping sheets}
+    Let \(\gamma(u)=(a(u),b(u))\) have unit speed on \(I\) and generate
+    a smooth cylinder \(X\). The parametrization
+    \(h(u,z)=(a(u),b(u),z)\) has orthonormal coordinate vectors
+    \((a',b',0)\) and \((0,0,1)\), so it preserves both angles and area locally.
+\[
+        \begin{tikzpicture}[scale=0.8]
+            \draw (0,0) rectangle (1.6,1.1);
+            \node at (0.8,0.55) {\(I\times\realnumbers\)};
+            \draw[->] (1.9,0.55) -- (2.8,0.55) node[midway,above] {\(h\)};
+            \draw (4.0,0.2) ellipse (0.6 and 0.2);
+            \draw (4.0,1.7) ellipse (0.6 and 0.2);
+            \draw (3.4,0.2) -- (3.4,1.7);
+            \draw (4.6,0.2) -- (4.6,1.7);
+            \node at (4.0,2.1) {\(X\)};
+        \end{tikzpicture}
+\]
+    For the unit circular cylinder with \(I=\realnumbers\), two strips
+    differing by a translation of \(2\pi\) in \(u\) have the same image.
+    A similar phenomenon occurs for the local isometry from the helicoid
+    to the catenoid, since \(C(u+2\pi,v)=C(u,v)\).
+\end{snippetexample}
+
+\end{document}

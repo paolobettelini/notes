@@ -22,6 +22,61 @@
 \includesnpt{curve-corner-cusp-picture}
 \includesnpt{plane-curve-corner-angle-definition}
 
+
+\begin{snippetdefinition}{piecewise-tangent-angle}{Tangent angle and total turn}
+    Let \(\sigma\colon[a,b]\fromto\realnumbers^2\) be piecewise regular
+    with no cusps. Choose an initial argument for the outgoing unit tangent
+    \(T=\sigma'/\|\sigma'\|\). Lift \(T\) continuously on the first piece.
+    At each break \(t_i\), start the next lift at
+    \[
+        \theta(t_i^+)=\theta(t_i^-)+\varepsilon_i,\qquad -\pi<\varepsilon_i<\pi,
+    \]
+    using the signed turn from \(T^-\) to \(T^+\).
+    For a closed curve include the turn \(\varepsilon_0\) at the seam.
+    The \emph{total turn} is \(\theta(b^-)-\theta(a^+)+\varepsilon_0\).
+    Dividing by \(2\pi\) gives the integer \emph{turning number}.
+\end{snippetdefinition}
+
+\begin{snippetexample}{tangent-angle-jumps}{Angles along a curved triangle}
+    The blue arcs record the jumps of the argument. At each marked corner
+    \(\Delta\theta=\pi-\alpha\). The tangent also rotates along the curved sides.
+    A cusp would require a choice between \(+\pi\) and \(-\pi\).
+    \begin{center}
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round]
+        \draw[thick, fill=blue!5] (0,0) to[out=-20, in=200] (6,0) to[out=140, in=-20] (3,4) to[out=220, in=70] cycle;
+
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (6,0);
+        \coordinate (C) at (3,4);
+
+        \draw[->, thick, red] (B) -- ++(20:1.5) node[right] {$T^-_B$};
+        \draw[->, thick, red] (B) -- ++(140:1.5) node[above left] {$T^+_B$};
+        \draw[dashed, gray] (B) -- ++(200:1.5);
+        \draw[->, blue, thick] (B) ++(20:0.8) arc (20:140:0.8) node[midway, above right] {$\Delta\theta_B$};
+        \draw[->, darkgray, thick] (B) ++(140:0.5) arc (140:200:0.5) node[midway, left] {$\alpha_B$};
+
+        \draw[->, thick, red] (C) -- ++(160:1.5) node[left] {$T^-_C$};
+        \draw[->, thick, red] (C) -- ++(220:1.5) node[below left] {$T^+_C$};
+        \draw[dashed, gray] (C) -- ++(340:1.5);
+        \draw[->, blue, thick] (C) ++(160:0.8) arc (160:220:0.8) node[midway, left] {$\Delta\theta_C$};
+        \draw[->, darkgray, thick] (C) ++(220:0.5) arc (220:340:0.5) node[midway, below] {$\alpha_C$};
+
+        \draw[->, thick, red] (A) -- ++(250:1.5) node[below] {$T^-_A$};
+        \draw[->, thick, red] (A) -- ++(340:1.5) node[below right] {$T^+_A$};
+        \draw[dashed, gray] (A) -- ++(70:1.5);
+        \draw[->, blue, thick] (A) ++(250:0.8) arc (250:340:0.8) node[midway, below right] {$\Delta\theta_A$};
+        \draw[->, darkgray, thick] (A) ++(340:0.5) arc (340:430:0.5) node[midway, above right] {$\alpha_A$};
+
+        \fill (A) circle (2pt) node[above left] {$A$};
+        \fill (B) circle (2pt) node[below right] {$B$};
+        \fill (C) circle (2pt) node[above right] {$C$};
+
+        \node at (3,1.5) {\Large $\Omega$};
+        \node at (4.7,2.3) {$\sigma$};
+        \end{tikzpicture}
+    \end{center}
+\end{snippetexample}
+
 \begin{snippettheorem}{hopf-turning-theorem}{Hopf's turning theorem}
     Let \(\sigma\colon[a,b]\fromto\realnumbers^2\) be a simple closed
     piecewise regular plane curve with no cusps, including at the seam.
@@ -30,6 +85,163 @@
     The total turn is \(2\pi\) for counterclockwise traversal and
     \(-2\pi\) for clockwise traversal.
 \end{snippettheorem}
+
+\begin{snippet}{turning-regular-deformation}
+    A counterclockwise circle has tangent angle \(t+\pi/2\).
+    In a continuous deformation through regular closed curves whose unit
+    tangents vary continuously and match at the endpoints, the turn divided
+    by \(2\pi\) varies continuously through integers and stays fixed.
+    A deformation of the positions alone gives no such control over the tangents.
+\end{snippet}
+
+\begin{snippetproof}{hopf-turning-theorem-proof}{hopf-turning-theorem}{Rounding corners and lifting secants}
+    Move the seam to a regular point. This cyclically permutes the contributions.
+    At each corner choose a horizontal direction along \(T^-+T^+\).
+    Both one-sided tangents project positively, so locally the curve is a graph
+    traversed from left to right. Work in disjoint small neighbourhoods
+    meeting no other strands, possible by simplicity and compactness.
+    \begin{center}
+\begin{tikzpicture}[>=stealth]
+            \coordinate (A) at (0,0);
+            \coordinate (B) at (6,0);
+            \coordinate (C) at (3,4);
+
+            \draw[thick, black] (A) -- (B) -- (C) -- cycle;
+            \node at (3, -0.4) {$\sigma$};
+
+            \coordinate (A1) at (0.6, 0.8);
+            \coordinate (A2) at (1, 0);
+            \draw[thick, blue] (A1) to[out=233.1, in=180] (A2);
+
+            \coordinate (B1) at (5, 0);
+            \coordinate (B2) at (5.4, 0.8);
+            \draw[thick, blue] (B1) to[out=0, in=306.9] (B2);
+
+            \coordinate (C1) at (3.6, 3.2);
+            \coordinate (C2) at (2.4, 3.2);
+            \draw[thick, blue] (C1) to[out=126.9, in=53.1] (C2);
+
+            \node[blue] at (5.8, 1.2) {$\overline{\sigma}$};
+
+            \fill (A) circle (1.5pt);
+            \fill (B) circle (1.5pt);
+            \fill (C) circle (1.5pt);
+        \end{tikzpicture}
+    \end{center}
+    On a shrinking interval about the corner replace the graph by the cubic
+    matching both endpoint heights and slopes. After rescaling to a unit
+    interval, the slope data are multiplied by the interval length, so the
+    replacement stays arbitrarily close to the corner. It remains a simple graph.
+    Both the original and replacement tangents lie in the same open semicircle.
+    Their endpoint arguments therefore give exactly the same change, including
+    the original jump. For endpoints corresponding to \(t_i-h,t_i+h\),
+
+    \[
+        \overline\theta(t_i+h)-\overline\theta(t_i-h)
+        =\theta(t_i+h)-\theta(t_i-h).
+    \]
+    Adding the unchanged pieces gives the same total turn. Reparametrize
+    the resulting regular \(\continuityclass^1\) curve by arc length.
+
+    Start at a lowest point and translate it to the origin. The curve lies in
+    \(y\ge0\). For counterclockwise traversal the interior is on the left,
+    so \(T(a)=T(b)=(1,0)\). On \(\Delta=\{a\le x_1\le x_2\le b\}\) define
+
+    \[
+        H(x_1,x_2)=
+        \begin{cases}
+        \dfrac{\sigma(x_2)-\sigma(x_1)}{\|\sigma(x_2)-\sigma(x_1)\|}
+        & x_1<x_2,\ (x_1,x_2)\ne(a,b),\\
+        T(x_1)&x_1=x_2,\\
+        -T(a)&(x_1,x_2)=(a,b).
+        \end{cases}
+    \]
+    \begin{center}
+\begin{tikzpicture}
+        \fill[blue!20] (2,2) -- (2,5) -- (5,5) -- cycle;
+        \draw[->] (-0.5,0) -- (6.5,0) node[right] {$x_1$};
+        \draw[->] (0,-0.5) -- (0,6.5) node[above] {$x_2$};
+        \draw[dashed] (2,0) -- (2,2);
+        \draw[dashed] (5,0) -- (5,2);
+        \draw[dashed] (0,2) -- (2,2);
+        \draw[dashed] (0,5) -- (2,5);
+        \draw (2,2) rectangle (5,5);
+        \draw (0,0) -- (6,6);
+        \node[below right] at (3.5,3.5) {$x_1=x_2$};
+        \node at (3,4) {$\Delta$};
+        \node[below] at (2,0) {$a$};
+        \node[below] at (5,0) {$b$};
+        \node[left] at (0,2) {$a$};
+        \node[left] at (0,5) {$b$};
+        \fill (2,5) circle (2pt) node[above left] {$(a,b)$};
+        \fill (5,5) circle (2pt) node[right] {$(b,b)$};
+        \fill (2,2) circle (2pt) node[above left] {$(a,a)$};
+        \end{tikzpicture}
+    \end{center}
+    Simplicity makes the secants well-defined. As both endpoints approach
+    the same parameter, their difference quotient is the average of \(T\)
+    on the intervening interval and converges to the unit tangent.
+    At the remaining vertex extend the curve periodically with period \(L=b-a\).
+    Since the endpoint velocities match, the extension is continuously differentiable.
+    As \((x_1,x_2)\to(a,b)\),
+
+    \[
+        \frac{\sigma(x_1+L)-\sigma(x_2)}{x_1+L-x_2}
+        =\frac1{x_1+L-x_2}\int_{x_2}^{x_1+L}T(u)\,du
+        \longrightarrow T(b).
+    \]
+    The numerator points opposite to the secant, proving continuity at the vertex.
+
+    Lift \(H\) to an angle \(\Theta\) on the triangle with \(\Theta(a,a)=0\).
+    On the left edge, \(H(a,x_2)\) points into the closed upper half-plane.
+    The lift stays in \([0,\pi]\), so \(\Theta(a,b)=\pi\).
+    On the top edge, \(H(x_1,b)\) points into the closed lower half-plane.
+    The lift continues in \([\pi,2\pi]\) and ends at \(\Theta(b,b)=2\pi\).
+    The diagonal lifts the tangent, so its total turn is
+    \[
+        \Theta(b,b)-\Theta(a,a)=(2\pi-\pi)+(\pi-0)=2\pi.
+    \]
+    Reversing traversal negates every contribution.
+\end{snippetproof}
+
+\begin{snippetexample}{turning-seam-example}{A corner at the seam}
+    Starting at the tip of this drop and counting only the smooth arc
+    gives \(2\pi-\alpha\). The missing rotation is exactly the seam jump
+    \(\alpha\). Starting elsewhere counts it as an interior jump.
+    \begin{center}
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round]
+            \draw[thick, fill=blue!5] (0,2) to[out=240, in=180] (0,-2) to[out=0, in=-60] cycle;
+
+            \coordinate (P) at (0,2);
+
+            \draw[->, thick, red] (P) -- ++(120:1.5) node[above left] {$T^-$};
+            \draw[->, thick, red] (P) -- ++(240:1.5) node[below left] {$T^+$};
+
+            \draw[->, blue, thick] (P) ++(120:0.8) arc (120:240:0.8) node[midway, left] {$\alpha$};
+
+            \fill (P) circle (2pt) node[above=4pt] {$P$};
+
+            \node at (0,-0.5) {\Large $\Omega$};
+            \end{tikzpicture}
+    \end{center}
+\end{snippetexample}
+
+\begin{snippetexample}{turning-eight-example}{A transverse crossing}
+    The two lobes of a figure eight turn in opposite directions and cancel.
+    Without simplicity every integer occurs. For \(k\ne0\) traverse
+    \((\cos kt,\sin kt)\) on \([0,2\pi]\). For zero take
+    \((\sin t,\sin 2t)\), whose second half reflects the first across the vertical axis.
+    \begin{center}
+\begin{tikzpicture}[>=stealth, scale=0.8]
+            \draw[thick, gray] (0,0) .. controls (-1.5, 1.5) and (-1.5, -1.5) .. (0,0)
+                                        .. controls (1.5, 1.5) and (1.5, -1.5) .. (0,0);
+            \coordinate (O) at (0,0);
+            \fill (O) circle (1.5pt);
+            \draw[->, red, thick] (O) -- ++(135:1.8) node[above left] {$T_1$};
+            \draw[->, red, thick] (O) -- ++(45:1.8) node[above right] {$T_2$};
+            \end{tikzpicture}
+    \end{center}
+\end{snippetexample}
 
 \begin{snippetcorollary}{simple-polygon-exterior-angles}{Exterior angles of a simple polygon}
     The signed exterior angles of a simple closed polygon sum to \(\pm2\pi\).
@@ -40,5 +252,52 @@
     along each side, so the entire turn in Hopf's theorem comes from
     the jumps at the vertices.
 \end{snippetproof}
+
+\begin{snippetexample}{polygon-turning-reflex}{A negative turn}
+    The turns in order are \(45^\circ,135^\circ,-45^\circ,90^\circ,90^\circ,45^\circ\).
+    The inward corner contributes a negative angle. The sum is \(360^\circ\).
+    \begin{center}
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round]
+            \coordinate (A) at (0,0);
+            \coordinate (B) at (4,0);
+            \coordinate (C) at (2,2);
+            \coordinate (D) at (2,5);
+            \coordinate (E) at (-2,5);
+            \coordinate (F) at (-2,2);
+
+            \filldraw[fill=cyan!20, draw=cyan, thick] (A) -- ++(315:0.6) arc (315:360:0.6) -- cycle;
+            \filldraw[fill=red!20, draw=red, thick] (B) -- ++(0:0.6) arc (0:135:0.6) -- cycle;
+            \filldraw[fill=blue!20, draw=blue, thick] (C) -- ++(135:0.6) arc (135:90:0.6) -- cycle;
+            \filldraw[fill=green!20, draw=green!70!black, thick] (D) -- ++(90:0.6) arc (90:180:0.6) -- cycle;
+            \filldraw[fill=orange!20, draw=orange, thick] (E) -- ++(180:0.6) arc (180:270:0.6) -- cycle;
+            \filldraw[fill=purple!20, draw=purple, thick] (F) -- ++(270:0.6) arc (270:315:0.6) -- cycle;
+
+            \draw[dashed, gray, thick] (A) -- ++(315:1.2);
+            \draw[dashed, gray, thick] (B) -- ++(0:1.2);
+            \draw[dashed, gray, thick] (C) -- ++(135:1.2);
+            \draw[dashed, gray, thick] (D) -- ++(90:1.2);
+            \draw[dashed, gray, thick] (E) -- ++(180:1.2);
+            \draw[dashed, gray, thick] (F) -- ++(270:1.2);
+
+            \draw[very thick, black] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+
+            \fill (A) circle (2pt);
+            \fill (B) circle (2pt);
+            \fill (C) circle (2pt);
+            \fill (D) circle (2pt);
+            \fill (E) circle (2pt);
+            \fill (F) circle (2pt);
+
+            \path (A) ++(337.5:0.85) node {$\varepsilon_1$};
+            \path (B) ++(67.5:0.85) node {$\varepsilon_2$};
+            \path (C) ++(112.5:0.85) node {$\varepsilon_3$};
+            \path (D) ++(135:0.85) node {$\varepsilon_4$};
+            \path (E) ++(225:0.85) node {$\varepsilon_5$};
+            \path (F) ++(292.5:0.85) node {$\varepsilon_6$};
+
+            \node at (1, 2.5) {\Large $\sigma$};
+        \end{tikzpicture}
+    \end{center}
+\end{snippetexample}
 
 \end{document}

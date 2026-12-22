@@ -1,0 +1,144 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd}
+\begin{document}
+\id{manifolds-with-boundary}
+\genpage
+
+\section{Manifolds with boundary}
+
+\begin{snippetdefinition}{smooth-manifold-with-boundary}{Manifold with boundary}
+    A smooth \(n\)-manifold with boundary is a second-countable Hausdorff space
+    covered by compatible parametrizations \(\varphi_i\colon\Omega_i\fromto U_i\)
+    from relatively open subsets of
+    \[
+        \mathbb H^n=\{x\in\realnumbers^n:x_n\ge0\}.
+    \]
+    Smoothness of transition maps means local smooth extendibility to Euclidean
+    open neighborhoods, with values in \(\realnumbers^n\).
+    Derivatives at the boundary are independent of the extension by continuity
+    from the interior. The \emph{boundary} is
+    \[
+        \partial X=\bigcup_i\varphi_i(\Omega_i\cap\partial\mathbb H^n),
+        \qquad \partial\mathbb H^n=\realnumbers^{n-1}\times\{0\}.
+    \]
+\end{snippetdefinition}
+
+\begin{snippetlemma}{half-space-transition-boundary}{Transitions preserve the boundary}
+    A diffeomorphism \(F\colon U\fromto V\) between relatively open subsets
+    of \(\mathbb H^n\) restricts to a diffeomorphism of their boundary parts.
+    Its tangential Jacobian has the same sign as its full Jacobian.
+\end{snippetlemma}
+
+\begin{snippetproof}{half-space-transition-boundary-proof}{half-space-transition-boundary}{The normal derivative}
+    The chain rule for \(F^{-1}\circ F\) makes \(JF\) invertible even at
+    boundary points. If an interior point mapped to the boundary, \(F_n\)
+    would attain a local minimum there and its entire derivative would vanish.
+    Apply the same argument to the inverse. Thus the boundary parts correspond
+    and the restricted maps are smooth inverses.
+    Along \(x_n=0\) we have \(F_n(x',0)=0\), so
+    \[
+        JF=\begin{pmatrix}A&b\\0&c\end{pmatrix},
+        \qquad c=\partial_n F_n\ge0.
+    \]
+    The inequality follows from the inward difference quotient.
+    Invertibility forces \(c>0\), so \(\det JF=c\det A\) has the sign of
+    the tangential determinant.
+\end{snippetproof}
+
+\begin{snippetcorollary}{boundary-manifold-no-boundary}{The boundary as a manifold}
+    Restricting charts to \(x_n=0\) gives charts from open subsets of
+    \(\realnumbers^{n-1}\). Hence \(\partial X\) is a manifold of dimension
+    \(n-1\) without boundary, and an orientation of \(X\) induces one on
+    \(\partial X\).
+\end{snippetcorollary}
+
+\begin{snippetdefinition}{outward-first-boundary-orientation}{Boundary orientation}
+    A tangent frame \(v_1,\ldots,v_{n-1}\) of the boundary is positive when
+    \((N,v_1,\ldots,v_{n-1})\) is positive in \(X\) for an outward transverse
+    vector \(N\). For \(n=1\) this assigns the point a positive sign precisely when the
+    outward vector is positive. In a positive half-space chart take \(N=-\partial_n\).
+    Inserting it in the first slot of \(f\,\mathrm dx_1\wedge\cdots\wedge
+    \mathrm dx_n\), \(f>0\), gives the local boundary orientation
+    \[
+        (-1)^n f(x',0)\,\mathrm dx_1\wedge\cdots\wedge\mathrm dx_{n-1}.
+    \]
+    The minus sign from the outward vector combines with \(n-1\) swaps.
+    Moving the normal to the last slot instead changes the sign by \((-1)^{n-1}\).
+\end{snippetdefinition}
+
+\begin{snippetexample}{disk-ball-boundary-orientation}{The disk and the ball}
+    At the bottom of the standard disk \(D^2\), the positive half-space
+    coordinates point right and inward. The induced one-form is locally
+    \(\mathrm dx_1\), so the positive tangent points right. Following it
+    around the circle gives the counterclockwise orientation.
+\begin{center}
+        \begin{tikzpicture}[scale=1.1, line cap=round, line join=round]
+            \def\r{2.2}
+            \coordinate (O) at (0,0);
+            \coordinate (S) at (0,-\r);
+
+            \fill[blue!12] (O) circle (\r);
+            \begin{scope}
+                \clip (O) circle (\r);
+                \fill[orange!35, opacity=.9] (0,-1.75) ellipse (1.15 and 0.75);
+            \end{scope}
+            \draw[thick] (O) circle (\r);
+
+            \fill (S) circle (1.2pt);
+            \draw[->, thick] (S) -- ++(1.6,0) node[below right] {$x_1$};
+            \draw[->, thick] (S) -- ++(0,1.5) node[left] {$x_2$};
+
+            \node[above] at (0,0.25) {$D^2$};
+            \node[below right] at (0.75,-1.55) {$U$};
+
+            \draw[->, thick] (115:\r) arc[start angle=115,end angle=150,radius=\r];
+            \node[left] at (-2.2,0.1) {$\partial D^2=S^1$};
+        \end{tikzpicture}
+    \end{center}
+    For \(D^3\) a positive half-space chart has \(x_3\) increasing inward.
+    The boundary orientation in this chart is represented by
+    \(-\mathrm dx_1\wedge\mathrm dx_2\).
+\begin{center}
+        \begin{tikzpicture}[scale=1.15, line cap=round, line join=round]
+            \def\r{2.3}
+            \coordinate (O) at (0,0);
+            \coordinate (S) at (0,-\r);
+
+            \shade[ball color=blue!15] (O) circle (\r);
+
+            \begin{scope}
+                \clip (O) circle (\r);
+                \fill[orange!40, opacity=.9] (0,-1.65) ellipse (1.25 and 0.8);
+            \end{scope}
+
+            \draw[thick] (O) circle (\r);
+            \draw[dashed] (-\r,0) arc[start angle=180,end angle=360,x radius=\r,y radius=0.62];
+            \draw[thick] (\r,0) arc[start angle=0,end angle=180,x radius=\r,y radius=0.62];
+
+            \fill (S) circle (1.2pt);
+            \draw[->, thick] (S) -- ++(1.55,0) node[below right] {$x_1$};
+            \draw[->, thick] (S) -- ++(-1.0,0.75) node[left] {$x_2$};
+            \draw[->, thick] (S) -- ++(0,1.7) node[below left] {$x_3$};
+
+            \node at (0,0.45) {$D^3$};
+            \node at (0.8,-1.55) {$U$};
+            \node[left] at (-2.2,0.25) {$\partial D^3=S^2$};
+        \end{tikzpicture}
+    \end{center}
+    This is the usual outward orientation of \(S^2\). A positive turn
+    appears counterclockwise from outside and clockwise from the center.
+\end{snippetexample}
+
+\begin{snippet}{half-space-integration-convention}
+    To construct partitions of unity at the boundary, intersect the coordinate
+    balls and cubes with the half-space and restrict the same smooth cutoffs.
+    Compactness and local finiteness are unchanged. Integrate top forms in
+    positive charts over their half-space domains. The boundary hyperplane
+    has zero \(n\)-dimensional measure, so change of variables on the interior
+    proves independence as before. In dimension one a boundary chart may
+    have to reverse orientation. Its local integral then carries a minus sign,
+    as does its boundary contribution.
+\end{snippet}
+
+\end{document}

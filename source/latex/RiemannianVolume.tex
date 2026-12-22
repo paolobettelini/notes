@@ -1,0 +1,163 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd,arrows.meta}
+\begin{document}
+\id{riemannian-volume}
+\genpage
+
+\section{Integration on Riemannian manifolds}
+
+\begin{snippetdefinition}{riemannian-volume-density}{Riemannian volume density}
+    Let \((X,g)\) have dimension \(n\). In a parametrization
+    \(\varphi\colon\Omega\fromto U\) write
+    \[
+        (g_\varphi)_{ij}(x)=g_{\varphi(x)}
+        ((\mathrm d\varphi)_x e_i,(\mathrm d\varphi)_x e_j).
+    \]
+    The \emph{Riemannian volume density} is given in these coordinates by
+    \[
+        \mathrm dM_X=\sqrt{\det g_\varphi(x)}\,\mathrm dx_1\cdots\mathrm dx_n.
+    \]
+    For a measurable set \(A\subseteq U\) its volume is
+    \[
+        M_X(A)=\int_{\varphi^{-1}(A)}\sqrt{\det g_\varphi(x)}\,\mathrm dx.
+    \]
+    The square root is positive because the metric matrix is positive definite.
+\end{snippetdefinition}
+
+\begin{snippetproposition}{riemannian-density-coordinate-independence}{Independence of coordinates}
+    The local expressions for \(M_X\) agree on chart overlaps, including
+    those where the change of coordinates reverses orientation.
+\end{snippetproposition}
+
+\begin{snippetproof}{riemannian-density-coordinate-independence-proof}{riemannian-density-coordinate-independence}{The absolute Jacobian}
+    For a second chart \(\psi\), set \(F=\psi^{-1}\circ\varphi\)
+    on the overlap. The metric transformation rule gives
+    \begin{align*}
+        g_\varphi(x)&=JF(x)^{\mathsf T}g_\psi(F(x))JF(x),\\
+        \det g_\varphi(x)&=(\det JF(x))^2\det g_\psi(F(x)),\\
+        \sqrt{\det g_\varphi(x)}
+        &=|\det JF(x)|\sqrt{\det g_\psi(F(x))}.
+    \end{align*}
+    Since \(F(\varphi^{-1}(A))=\psi^{-1}(A)\), changing variables
+    \(y=F(x)\) yields
+    \[
+        \int_{\varphi^{-1}(A)}\sqrt{\det g_\varphi(x)}\,\mathrm dx
+        =\int_{\psi^{-1}(A)}\sqrt{\det g_\psi(y)}\,\mathrm dy.
+    \]
+\end{snippetproof}
+
+\begin{snippet}{riemannian-density-and-orientation}
+    The absolute value allows integration on a nonorientable manifold.
+    If an orientation is chosen, the same positive coefficient in positive
+    charts gives the volume form
+    \(\sqrt{\det g_\varphi}\,\mathrm dx_1\wedge\cdots\wedge\mathrm dx_n\).
+    Reversing the orientation negates this form and leaves the volume
+    measure unchanged.
+\end{snippet}
+
+\begin{snippetdefinition}{riemannian-function-integral}{Integral of a function}
+    Let \(h\colon X\fromto[0,+\infty]\) be measurable. Choose a countable
+    atlas \(\varphi_i\colon\Omega_i\fromto U_i\) and a subordinate smooth
+    partition of unity \((\lambda_i)\). Define
+    \[
+        \int_X h\,\mathrm dM_X
+        =\sum_i\int_{\Omega_i}
+        ((\lambda_i h)\circ\varphi_i)(x)\sqrt{\det g_{\varphi_i}(x)}\,\mathrm dx,
+    \]
+    taking \(0\cdot\infty=0\). For a signed function with
+    \(\int_X|h|\,\mathrm dM_X<\infty\), define the integral as
+    \(\int_X h^+\,\mathrm dM_X-\int_X h^-\,\mathrm dM_X\).
+\end{snippetdefinition}
+
+\begin{snippetproposition}{riemannian-integral-partition-independence}{Independence of the partition}
+    The integral is independent of the atlas and weights. If
+    \(\operatorname{supp}h\subseteq U=\varphi(\Omega)\), it reduces to
+    \[
+        \int_X h\,\mathrm dM_X
+        =\int_{\Omega}(h\circ\varphi)(x)\sqrt{\det g_\varphi(x)}\,\mathrm dx.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{riemannian-integral-partition-independence-proof}{riemannian-integral-partition-independence}{Comparing nonnegative sums}
+    Write \(I_i\) and \(J_j\) for the coordinate integrals of two atlases
+    with weights \(\lambda_i\) and \(\rho_j\). For \(h\ge0\), monotone
+    convergence and the coordinate identity on each overlap give
+    \[
+        \sum_i I_i(\lambda_i h)
+        =\sum_{i,j} I_i(\lambda_i\rho_j h)
+        =\sum_{j,i} J_j(\lambda_i\rho_j h)
+        =\sum_j J_j(\rho_j h).
+    \]
+    Nonnegativity permits the rearrangement even for infinite total volume.
+    If the support lies in a single chart, transfer each summand there
+    and sum the weights. For integrable signed functions apply the argument
+    to both parts.
+\end{snippetproof}
+
+\begin{snippetdefinition}{riemannian-volume-definition}{Volume}
+    For a measurable subset \(A\subseteq X\) set
+    \[
+        \operatorname{Vol}_g(A)=M_X(A)=\int_X\mathbf1_A\,\mathrm dM_X,
+        \qquad \operatorname{Vol}_g(X)=\int_X1\,\mathrm dM_X.
+    \]
+    In dimensions one and two these are length and area, respectively.
+\end{snippetdefinition}
+
+\begin{snippetproposition}{riemannian-parametrized-volume}{Volume of a parametrized patch}
+    For an embedding \(\varphi\colon\Omega\subseteq\realnumbers^n\fromto
+    \realnumbers^m\) on an open set, give its image the induced metric. Then
+    \[
+        \operatorname{Vol}_g(\varphi(\Omega))
+        =\int_\Omega\sqrt{\det\big(\langle\partial_i\varphi,
+        \partial_j\varphi\rangle\big)_{i,j=1}^n}\,\mathrm dx.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{riemannian-parametrized-volume-proof}{riemannian-parametrized-volume}{The Gram determinant}
+    The embedding gives one chart and the metric matrix is the Gram matrix
+    of its coordinate vectors. Apply the coordinate integral to \(h=1\).
+    For a surface with parameters \(u,v\), put
+    \[
+        E=\|\varphi_u\|^2,\qquad F=\langle\varphi_u,\varphi_v\rangle,
+        \qquad G=\|\varphi_v\|^2.
+    \]
+    The matrix \(\left(\begin{smallmatrix}E&F\\F&G\end{smallmatrix}\right)\)
+    gives density \(\sqrt{EG-F^2}\). In \(\realnumbers^3\) the cross product
+    identity gives \(\|\varphi_u\times\varphi_v\|^2=EG-F^2\).
+    If a parametrization covers a region more than once, integration over
+    its parameter domain counts that region with multiplicity.
+\end{snippetproof}
+
+\includesnpt{sphere-surface-area-corollary}
+
+\begin{snippetproof}{sphere-area-riemannian-proof}{sphere-surface-area-corollary}{Computing the round volume}
+    Use the spherical chart
+    \[
+        \sigma(\theta,\varphi)=R(\sin\varphi\cos\theta,\sin\varphi\sin\theta,\cos\varphi)
+    \]
+    on \((0,2\pi)\times(0,\pi)\). The omitted meridian and poles have
+    zero area, since in local coordinates smooth arcs and points have
+    planar measure zero.
+\begin{center}
+        \begin{tikzpicture}[scale=0.85]
+            \draw (0,0) circle (1.35);
+            \draw[dashed] (-1.35,0) arc (180:360:1.35 and 0.32);
+            \draw (1.35,0) arc (0:180:1.35 and 0.32);
+            \fill (0.45,0.8) circle (1.5pt);
+            \node[right] at (0.45,0.8) {\(\sigma(\theta,\varphi)\)};
+            \draw[->] (0,0) -- (0.45,0.8) node[midway,left] {\(R\)};
+            \node at (0,-1.75) {\(S_R^2\)};
+        \end{tikzpicture}
+    \end{center}
+    The matrix in longitude and colatitude is
+    \(g_\sigma=\operatorname{diag}(R^2\sin^2\varphi,R^2)\).
+    As \(0<\varphi<\pi\), its volume factor is \(R^2\sin\varphi\). Therefore
+    \begin{align*}
+        \operatorname{Vol}_g(S_R^2)
+        &=\int_0^{2\pi}\int_0^\pi R^2\sin\varphi\,\mathrm d\varphi\,\mathrm d\theta\\
+        &=2\pi R^2[-\cos\varphi]_0^\pi=4\pi R^2.
+    \end{align*}
+\end{snippetproof}
+
+\end{document}

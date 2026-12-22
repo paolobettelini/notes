@@ -1,0 +1,121 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,graphicx}
+\usetikzlibrary{cd,arrows.meta}
+\begin{document}
+\id{geodesic-equations}
+\genpage
+
+\section{Geodesics and Christoffel symbols}
+
+\begin{snippetdefinition}{riemannian-energy-functional}{Energy of a curve}
+    For a piecewise smooth curve in \((X,g)\), define
+    \[
+        \mathcal E(\gamma)=\int_a^b g_{\gamma(t)}(\dot\gamma(t),\dot\gamma(t))\,\mathrm dt.
+    \]
+    With zero potential the mechanical action is \((m/2)\mathcal E\).
+    Multiplication by this positive constant preserves stationary curves and minimizers.
+\end{snippetdefinition}
+
+\begin{snippetdefinition}{riemannian-geodesic-definition}{Geodesic}
+    A smooth curve \(\gamma\colon I\fromto X\) is a \emph{geodesic}
+    if its restriction to every compact subinterval is stationary for
+    \(\mathcal E\) under fixed-endpoint variations. This definition includes
+    the parametrization and allows constant curves.
+\end{snippetdefinition}
+
+\begin{snippet}{geodesic-einstein-notation}
+    In Einstein notation, repeated upper and lower indices are summed
+    from \(1\) to \(n\). For example \(A^i{}_j B^j{}_k=\sum_j A^i{}_j B^j{}_k\).
+    Write \((g^{ij})=(g_{ij})^{-1}\), so
+    \(g^{k\ell}g_{\ell j}=\delta^k_j=g_{j\ell}g^{\ell k}\).
+    Let \(x^i\) be coordinates and \(q^i(t)=x^i(\gamma(t))\).
+    In this chart the energy integrand is
+    \[
+        e(x,y)=g_{ij}(x)y^iy^j,\qquad
+        \mathcal E(\gamma)=\int_a^b g_{ij}(q(t))\dot q^i(t)\dot q^j(t)\,\mathrm dt.
+    \]
+\end{snippet}
+
+\begin{snippetdefinition}{christoffel-symbols-definition}{Christoffel symbols}
+    In coordinates \(x^1,\ldots,x^n\), write \(\partial_i=\partial/\partial x^i\).
+    The \emph{Christoffel symbols} of the metric are
+    \[
+        \Gamma^k_{ij}=\tfrac12 g^{k\ell}
+        (\partial_i g_{j\ell}+\partial_j g_{i\ell}-\partial_\ell g_{ij}).
+    \]
+    Symmetry of the metric gives \(\Gamma^k_{ij}=\Gamma^k_{ji}\).
+\end{snippetdefinition}
+
+\begin{snippettheorem}{geodesic-coordinate-system}{The geodesic equations}
+    A smooth curve is a geodesic \ifandonlyif in local coordinates it satisfies
+    \[
+        \ddot q^k+\Gamma^k_{ij}(q)\dot q^i\dot q^j=0,
+        \qquad k=1,\ldots,n.
+    \]
+\end{snippettheorem}
+
+\begin{snippetproof}{geodesic-coordinate-system-proof}{geodesic-coordinate-system}{Varying the energy}
+    Symmetry gives \(e_{y^\ell}=2g_{\ell j}y^j\), while
+    \(e_{x^\ell}=(\partial_\ell g_{ij})y^iy^j\).
+    Along a stationary curve the Euler--Lagrange equations become
+    \begin{align*}
+        0&=\frac{\mathrm d}{\mathrm dt}(2g_{\ell j}(q)\dot q^j)
+           -(\partial_\ell g_{ij})(q)\dot q^i\dot q^j\\
+        &=2g_{\ell j}\ddot q^j+
+        2(\partial_i g_{\ell j})\dot q^i\dot q^j-
+        (\partial_\ell g_{ij})\dot q^i\dot q^j.
+    \end{align*}
+    Multiply by \(g^{k\ell}/2\). The first term becomes \(\ddot q^k\).
+    Since \(\dot q^i\dot q^j\) is symmetric, exchanging the two summation
+    indices leaves the middle term unchanged. Averaging gives
+    \[
+        2(\partial_i g_{\ell j})\dot q^i\dot q^j
+        =(\partial_i g_{\ell j}+\partial_j g_{\ell i})\dot q^i\dot q^j.
+    \]
+    This gives the claimed system. All steps are reversible.
+    For a variation crossing charts, subdivide the interval into chart pieces.
+    The endpoint terms at a join are opposite evaluations of the same
+    pairing \(2g(\dot\gamma,\partial_s\gamma_s|_{s=0})\), so they cancel.
+    Only the fixed endpoints remain, proving stationarity on the whole interval.
+\end{snippetproof}
+
+\begin{snippetcorollary}{geodesic-local-isometry-invariance}{Invariance under local isometries}
+    The geodesic condition is independent of coordinates. Every local isometry
+    sends geodesics to geodesics. In particular this holds for each element
+    of a group acting by isometries.
+\end{snippetcorollary}
+
+\begin{snippetproof}{geodesic-local-isometry-invariance-proof}{geodesic-local-isometry-invariance}{Transporting variations}
+    Energy is defined by the metric alone. On a neighborhood where a local
+    isometry has a smooth inverse, pull back a fixed-endpoint variation of
+    the image curve using that inverse. Corresponding curves have identical
+    energies and hence identical first variations. Applying this to small
+    subintervals proves the local equations everywhere.
+\end{snippetproof}
+
+\begin{snippetexample}{euclidean-geodesic-lines}{Euclidean geodesics}
+    In Cartesian coordinates \(g_{ij}=\delta_{ij}\). Every metric derivative
+    vanishes, so all Christoffel symbols vanish. Integrating \(\ddot q^k=0\)
+    twice gives \(\gamma(t)=p+tv\), including the constant case \(v=0\).
+\end{snippetexample}
+
+\begin{snippettheorem}{geodesic-initial-value-theorem}{Initial position and velocity}
+    On a smooth Riemannian manifold without boundary, each \(p\in X\)
+    and \(v\in T_{X,p}\) determine a unique maximal geodesic
+    \(\gamma\colon I\fromto X\) with \(\gamma(0)=p\), \(\dot\gamma(0)=v\).
+    Its domain is an open interval containing zero.
+\end{snippettheorem}
+
+\begin{snippetproof}{geodesic-initial-value-theorem-proof}{geodesic-initial-value-theorem}{A first-order system}
+    Introduce the velocity variables \(y^k\) to obtain
+    \[
+        \dot q^k=y^k,\qquad \dot y^k=-\Gamma^k_{ij}(q)y^iy^j.
+    \]
+    The right side is smooth and locally Lipschitz. Local existence and
+    uniqueness for ordinary differential equations apply in each chart.
+    Coordinate invariance and uniqueness make continuations agree on overlaps.
+    Their union gives the maximal interval, which need not be all of
+    \(\realnumbers\), as a straight line in an open ball illustrates.
+\end{snippetproof}
+
+\end{document}

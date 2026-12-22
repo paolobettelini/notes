@@ -1,0 +1,139 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd}
+\begin{document}
+\id{smooth-maps}
+\genpage
+
+\section{Smooth maps and compatible atlases}
+
+\begin{snippetdefinition}{smooth-euclidean-valued-map}{Euclidean-valued smooth maps}
+    A \function \(f\colon X\fromto\realnumbers^m\) on a smooth manifold
+    is \emph{smooth} if \(f\circ\varphi_i\colon\Omega_i\fromto\realnumbers^m\)
+    is of class \(\continuityclass^\infty\) in every chart of a smooth atlas.
+\end{snippetdefinition}
+
+\begin{snippetexample}{diamond-smooth-structure}{A smooth curve with visible corners}
+    Consider \(X=\{(x,y)\in\realnumbers^2\suchthat |x|+|y|=1\}\).
+    For \(\varepsilon,\delta\in\{-1,1\}\) take
+    \(U_\varepsilon=\{(x,y)\in X\suchthat\varepsilon x>0\}\)
+    and \(V_\delta=\{(x,y)\in X\suchthat\delta y>0\}\).
+    \begin{center}
+        \begin{tikzpicture}[scale=1.75]
+            \draw[->, gray, very thin] (-1.8,0) -- (1.8,0) node[right, text=black] {$x$};
+            \draw[->, gray, very thin] (0,-1.8) -- (0,1.8) node[above, text=black] {$y$};
+
+            \draw[thick, black!60] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
+
+            \draw[red, thick] (0.1, 0.9) -- (1.1, 0) -- (0.1, -0.9);
+            \filldraw[fill=white, draw=red, thick] (0.1, 0.9) circle (1.2pt);
+            \filldraw[fill=white, draw=red, thick] (0.1, -0.9) circle (1.2pt);
+            \node[red, above right] at (1.1, 0) {$U_+$};
+
+            \draw[blue, thick] (-0.1, 0.9) -- (-1.1, 0) -- (-0.1, -0.9);
+            \filldraw[fill=white, draw=blue, thick] (-0.1, 0.9) circle (1.2pt);
+            \filldraw[fill=white, draw=blue, thick] (-0.1, -0.9) circle (1.2pt);
+            \node[blue, above left] at (-1.1, 0) {$U_-$};
+
+            \draw[green!60!black, thick] (-0.9, 0.1) -- (0, 1.1) -- (0.9, 0.1);
+            \filldraw[fill=white, draw=green!60!black, thick] (-0.9, 0.1) circle (1.2pt);
+            \filldraw[fill=white, draw=green!60!black, thick] (0.9, 0.1) circle (1.2pt);
+            \node[green!60!black, above right] at (0, 1.15) {$V_+$};
+
+            \draw[orange, thick] (-0.9, -0.1) -- (0, -1.1) -- (0.9, -0.1);
+            \filldraw[fill=white, draw=orange, thick] (-0.9, -0.1) circle (1.2pt);
+            \filldraw[fill=white, draw=orange, thick] (0.9, -0.1) circle (1.2pt);
+            \node[orange, below right] at (0, -1.15) {$V_-$};
+        \end{tikzpicture}
+    \end{center}
+    Projection onto the \(y\)-axis on \(U_\varepsilon\) and the \(x\)-axis
+    on \(V_\delta\) gives the inverse charts. The charts on \((-1,1)\) are
+    \[
+        \varphi^U_\varepsilon(t)=(\varepsilon(1-|t|),t),\qquad
+        \varphi^V_\delta(t)=(t,\delta(1-|t|)).
+    \]
+    On the overlap \(\varepsilon t>0\) the change from \(V_\delta\)
+    to \(U_\varepsilon\) is \(t\mapsto\delta(1-\varepsilon t)\).
+    This affine map and its inverse are smooth.
+    Yet for the inclusion \(i\colon X\hookrightarrow\realnumbers^2\),
+    \[
+        (i\circ\varphi^V_+)(t)=
+        \begin{cases}(t,1-t)&t\ge0,\\ (t,1+t)&t<0.\end{cases}
+    \]
+    Its second coordinate has different one-sided derivatives at zero.
+    The corners reflect the failure of this inclusion to be smooth.
+\end{snippetexample}
+
+\begin{snippetdefinition}{smooth-map-definition}{Smooth maps between manifolds}
+    Let \(X,Y\) be smooth manifolds of dimensions \(n,m\) with charts
+    \(\varphi_i\colon\Omega_i\fromto U_i\) and \(\Psi_j\colon\Lambda_j\fromto V_j\).
+    A continuous map \(f\colon X\fromto Y\) is \emph{smooth} if each
+    \(\Psi_j^{-1}\circ f\circ\varphi_i\) is smooth on
+    \(\varphi_i^{-1}(U_i\cap f^{-1}(V_j))\).
+    \begin{center}
+    \begin{tikzcd}[row sep=large, column sep=huge]
+        U_i \cap f^{-1}(V_j) \arrow[r, "f"] & V_j \arrow[d, "\Psi_j^{-1}"] \\
+        \varphi_i^{-1}(U_i \cap f^{-1}(V_j)) \arrow[u, "\varphi_i"] \arrow[r, "\Psi_j^{-1} \circ f \circ \varphi_i"'] & \Psi_j^{-1}(V_j)
+    \end{tikzcd}
+\end{center}
+\end{snippetdefinition}
+
+\begin{snippetproposition}{smooth-map-coordinate-independence}{Testing a map locally}
+    A map is continuous \ifandonlyif each \(f\circ\varphi_i\) is continuous.
+    Smoothness can be tested in any pair of atlases defining the given structures.
+\end{snippetproposition}
+
+\begin{snippetproof}{smooth-map-coordinate-independence-proof}{smooth-map-coordinate-independence}{Changing charts}
+    Continuity is local and on \(U_i\) we have
+    \(f=(f\circ\varphi_i)\circ\varphi_i^{-1}\). The converse follows by composition.
+    For other compatible charts \(\varphi,\Psi\), locally
+    \[
+        \Psi^{-1}\circ f\circ\varphi
+        =(\Psi^{-1}\circ\Psi_j)\circ(\Psi_j^{-1}\circ f\circ\varphi_i)
+        \circ(\varphi_i^{-1}\circ\varphi).
+    \]
+    The outer maps are smooth changes of coordinates.
+\end{snippetproof}
+
+\begin{snippetdefinition}{manifold-diffeomorphism}{Diffeomorphism}
+    A \homeomorphism \(f\colon X\fromto Y\) of smooth manifolds is a
+    \emph{diffeomorphism} if both \(f\) and \(f^{-1}\) are smooth.
+\end{snippetdefinition}
+
+\begin{snippetdefinition}{compatible-smooth-atlases}{Compatible atlases}
+    Two smooth atlases on \(X\) are \emph{compatible} if their union is smooth.
+    Equivalently, the identity between the two structures is a diffeomorphism,
+    since its coordinate expressions are precisely the mixed transitions.
+\end{snippetdefinition}
+
+\begin{snippetexample}{incompatible-line-charts}{Why both directions matter}
+    On the real line take the single-chart atlases \(\varphi(t)=t^3\)
+    and \(\psi(t)=t\). Then \(\psi^{-1}\circ\varphi\) is smooth but
+    \(\varphi^{-1}\circ\psi(t)=\sqrt[3]{t}\) fails to be differentiable at zero.
+\end{snippetexample}
+
+\begin{snippetproposition}{maximal-smooth-atlas}{Maximal atlas}
+    Each smooth atlas lies in a unique maximal smooth atlas.
+\end{snippetproposition}
+
+\begin{snippetproof}{maximal-smooth-atlas-proof}{maximal-smooth-atlas}{Factoring through the original atlas}
+    Collect all charts compatible with every original chart.
+    Near any point common to two new charts \(\varphi,\psi\), choose an original
+    chart \(\eta\). Then
+    \(\psi^{-1}\circ\varphi=(\psi^{-1}\circ\eta)\circ(\eta^{-1}\circ\varphi)\)
+    is smooth, as is the reverse transition. The collection is therefore
+    a smooth atlas and contains every smooth extension of the original one.
+\end{snippetproof}
+
+% https://github.com/openai/math/tree/main/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026
+\begin{snippet}{smooth-structure-uniqueness}
+    A maximal atlas specifies a smooth structure. Distinct maximal atlases
+    can give diffeomorphic manifolds. Up to diffeomorphism the smooth structure
+    is unique in dimensions at most three. In higher dimensions the underlying
+    topology can admit inequivalent smooth structures. For instance \(S^7\)
+    has 28 oriented diffeomorphism classes, and \(\realnumbers^4\) has
+    uncountably many diffeomorphism classes. A December 2026 preprint
+    reports infinitely many pairwise nondiffeomorphic smooth structures on \(S^4\).
+\end{snippet}
+
+\end{document}

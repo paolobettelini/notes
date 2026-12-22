@@ -1,0 +1,103 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,graphicx}
+\usetikzlibrary{cd,arrows.meta}
+\begin{document}
+\id{spherical-geodesics}
+\genpage
+
+\section{Geodesics on the sphere}
+
+\begin{snippetexample}{round-sphere-geodesic-system}{The round metric in longitude and colatitude}
+    On the unit sphere use
+    \[
+        \sigma(\theta,\varphi)=(\sin\varphi\cos\theta,\sin\varphi\sin\theta,\cos\varphi),
+        \quad 0<\theta<2\pi,\quad 0<\varphi<\pi.
+    \]
+    In this order the metric and inverse metric are
+    \[
+        g_\sigma=\begin{pmatrix}\sin^2\varphi&0\\0&1\end{pmatrix},
+        \qquad g_\sigma^{-1}=\begin{pmatrix}1/\sin^2\varphi&0\\0&1\end{pmatrix}.
+    \]
+    Only \(\partial_\varphi g_{\theta\theta}=2\sin\varphi\cos\varphi\)
+    can contribute to the Christoffel symbols. The resulting coefficients are
+    \begin{align*}
+        \Gamma^\theta_{\theta\varphi}=\Gamma^\theta_{\varphi\theta}
+        &=\tfrac12 g^{\theta\theta}\partial_\varphi g_{\theta\theta}=\cot\varphi,\\
+        \Gamma^\varphi_{\theta\theta}
+        &=-\tfrac12 g^{\varphi\varphi}\partial_\varphi g_{\theta\theta}
+          =-\sin\varphi\cos\varphi.
+    \end{align*}
+    Hence the geodesic equations are
+    \[
+        \begin{cases}
+            \ddot\theta+2\cot\varphi\,\dot\theta\dot\varphi=0,\\
+            \ddot\varphi-\sin\varphi\cos\varphi\,\dot\theta^2=0.
+        \end{cases}
+    \]
+\[
+    \begin{tikzpicture}[scale=0.85]
+        \draw (0,0) circle (1.35);
+        \draw[dashed] (-1.35,0) arc (180:360:1.35 and 0.32);
+        \draw (1.35,0) arc (0:180:1.35 and 0.32);
+        \draw[->] (0,-1.6) -- (0,1.75) node[above] {\(z\)};
+        \draw[thick] (0,0) ellipse (1.35 and 0.32);
+        \draw[thick] (0,-1.35) arc (-90:90:0.35 and 1.35);
+        \node [right] at (1.42,0.15) {equator};
+        \node [right] at (0.62,1.2) {meridian};
+    \end{tikzpicture}
+\]
+    A nonconstant parallel has \(\dot\varphi=0\), so the second equation
+    forces \(\varphi=\pi/2\). The equator is the only geodesic parallel
+    when traversed at constant speed.
+\end{snippetexample}
+
+\begin{snippetdefinition}{great-circle-definition}{Great circle}
+    A \emph{great circle} of \(S^2\) is the intersection of the sphere
+    with a plane through its center.
+\end{snippetdefinition}
+
+\begin{snippetproposition}{round-sphere-geodesic-classification}{Geodesics of the unit sphere}
+    The nonconstant geodesics on \(S^2\) are precisely the great circles
+    traversed at constant positive speed, including restrictions to intervals
+    and repeated turns. Given \(\gamma(t_0)=p\), \(\dot\gamma(t_0)=v\ne0\)
+    and \(c=\|v\|\), the maximal solution is
+    \[
+        \gamma(t)=\cos(c(t-t_0))p+\sin(c(t-t_0))\frac{v}{c},
+        \qquad t\in\realnumbers.
+    \]
+    For \(v=0\) the solution is \(\gamma(t)=p\).
+\end{snippetproposition}
+
+\begin{snippetproof}{round-sphere-geodesic-classification-proof}{round-sphere-geodesic-classification}{Rotations and initial data}
+    A meridian segment with \(\theta(t)=\theta_0\) and
+    \(\varphi(t)=ct+d\) satisfies both equations since
+    \(\dot\theta=\ddot\theta=\ddot\varphi=0\).
+    Rotations in \(\operatorname{SO}(3)\) preserve the Euclidean inner product
+    and hence the induced metric. Every sufficiently short great-circle
+    segment can be rotated onto a meridian segment away from the coordinate
+    poles. Local isometries preserve geodesics, so the argument works
+    even where the original spherical coordinates break down.
+
+    Conversely, a nonconstant geodesic has constant speed \(c>0\).
+    Since \(v\in T_{S^2,p}=p^\perp\), the pair \(p,v/c\) is orthonormal.
+    The proposed curve \(\eta\) lies on
+    \(S^2\cap\operatorname{span}\{p,v\}\) and has derivative
+    \[
+        \dot\eta(t)=-c\sin(c(t-t_0))p+\cos(c(t-t_0))v.
+    \]
+    Thus \(\|\dot\eta\|=c\), \(\eta(t_0)=p\) and \(\dot\eta(t_0)=v\).
+    The first part makes \(\eta\) a geodesic. Uniqueness for the initial
+    value problem gives \(\gamma=\eta\) on their common interval.
+    The formula extends to all real times, and uniqueness also covers zero velocity.
+\end{snippetproof}
+
+\begin{snippet}{great-circle-incidence}
+    Great circles play the role of lines. Two distinct planes through the
+    origin intersect along a line, so their great circles meet at two
+    antipodal points. There are no parallel great circles.
+    Two distinct nonantipodal points span a unique plane through the origin,
+    whereas infinitely many such planes contain a given antipodal pair.
+    Thus uniqueness of the line through two points also fails on the sphere.
+\end{snippet}
+
+\end{document}

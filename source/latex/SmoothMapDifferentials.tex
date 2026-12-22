@@ -1,0 +1,89 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini}
+\begin{document}
+\id{smooth-map-differentials}
+\genpage
+
+\section{Differentials of smooth maps}
+
+\begin{snippetdefinition}{smooth-map-differential}{Differential at a point}
+    For a smooth map \(F\colon X\fromto Y\) and \(q=F(p)\), the
+    \emph{differential} at \(p\) is the map
+    \[
+        (\mathrm dF)_p\colon T_{X,p}\fromto T_{Y,q},\qquad
+        \bigl((\mathrm dF)_p\delta\bigr)([h])=\delta([h\circ F])
+    \]
+    for every \([h]\in C^\infty_{Y,q}\).
+\end{snippetdefinition}
+
+\begin{snippetproposition}{differential-well-defined}{Linearity of the differential}
+    For a smooth map \(F\colon X\fromto Y\), the differential at \(p\)
+    is a well-defined linear map of tangent spaces.
+\end{snippetproposition}
+
+\begin{snippetproof}{differential-well-defined-proof}{differential-well-defined}{Composing representatives}
+    Write \(q=F(p)\). If \(h_1=h_2\) on a neighbourhood \(W\) of \(q\),
+    their composites agree on \(F^{-1}(W)\), a neighbourhood of \(p\).
+    Thus composition depends only on the germ.
+    For \(\eta=(\mathrm dF)_p\delta\), linearity follows from
+    \((ah+bk)\circ F=a(h\circ F)+b(k\circ F)\). Moreover,
+    \begin{align*}
+        \eta([h][k])&=\delta([(hk)\circ F])\\
+        &=\delta([h\circ F][k\circ F])\\
+        &=\delta([h\circ F])k(q)+h(q)\delta([k\circ F])\\
+        &=\eta([h])k(q)+h(q)\eta([k]).
+    \end{align*}
+    Hence \(\eta\in T_{Y,q}\). Evaluating on any \([h]\) also gives
+    \[
+        (\mathrm dF)_p(a\delta_1+b\delta_2)
+        =a(\mathrm dF)_p\delta_1+b(\mathrm dF)_p\delta_2.
+    \]
+\end{snippetproof}
+
+\begin{snippetproposition}{manifold-differential-chain-rule}{Chain rule}
+    For smooth maps \(F\colon X\fromto Y\), \(G\colon Y\fromto Z\),
+    \[
+        (\mathrm d(G\circ F))_p=(\mathrm dG)_{F(p)}\circ(\mathrm dF)_p,
+        \qquad (\mathrm d\operatorname{id}_X)_p=\operatorname{id}_{T_{X,p}}.
+    \]
+    If \(F\) is a diffeomorphism, \((\mathrm dF)_p\) is invertible with
+    inverse \((\mathrm d(F^{-1}))_{F(p)}\).
+\end{snippetproposition}
+
+\begin{snippetproof}{manifold-differential-chain-rule-proof}{manifold-differential-chain-rule}{Evaluating on a germ}
+    Both sides of the composition formula send \(\delta\), evaluated on
+    \([h]\) at \(G(F(p))\), to \(\delta([h\circ G\circ F])\).
+    Composition with the identity fixes all germs. Apply the formula to
+    \(F^{-1}\circ F\) and \(F\circ F^{-1}\) to obtain the inverse.
+\end{snippetproof}
+
+\begin{snippetproposition}{euclidean-differential-jacobian}{Recovery of the classical differential}
+    For a smooth map \(F\colon U\fromto V\) between open subsets of
+    \(\realnumbers^n\) and \(\realnumbers^m\), the matrix of
+    \((\mathrm dF)_p\) in the coordinate bases is the classical Jacobian
+    \(JF(p)\). Thus \((\mathrm dF)_p(\partial_v|_p)=\partial_{JF(p)v}|_{F(p)}\).
+\end{snippetproposition}
+
+\begin{snippetproof}{euclidean-differential-jacobian-proof}{euclidean-differential-jacobian}{Computing each column}
+    Put \(q=F(p)\) and \(F=(F_1,\ldots,F_m)\).
+    For a smooth germ \([h]\) at \(q\), the Euclidean chain rule gives
+    \begin{align*}
+        \bigl((\mathrm dF)_p(\partial_{x_i}|_p)\bigr)([h])
+        &=\partial_{x_i}|_p([h\circ F])\\
+        &=\sum_{k=1}^m\frac{\partial F_k}{\partial x_i}(p)
+            \frac{\partial h}{\partial y_k}(q).
+    \end{align*}
+    Since this holds for all germs, the image of the \(i\)-th basis vector is
+    \(\sum_k(\partial_i F_k)(p)\,\partial_{y_k}|_q\).
+    Its coefficients give column \(i\) of
+    \[
+        JF(p)=\begin{pmatrix}
+            \partial_1 F_1(p)&\cdots&\partial_n F_1(p)\\
+            \vdots&\ddots&\vdots\\
+            \partial_1 F_m(p)&\cdots&\partial_n F_m(p)
+        \end{pmatrix}.
+    \]
+    Linearity gives the formula for any \(v\).
+\end{snippetproof}
+
+\end{document}

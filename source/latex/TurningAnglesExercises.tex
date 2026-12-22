@@ -29,4 +29,82 @@
     \]
 \end{snippetsolution}
 
+\begin{snippetexercise}{bicycle-direction-ex}{Which wheel made which track?}
+    Given two bicycle tracks and the wheelbase \(d\), how can one identify
+    the rear track and the direction of forward travel, assuming no sideways slip?
+\end{snippetexercise}
+
+\begin{snippetsolution}{bicycle-direction-ex-sol}{Testing tangent offsets}
+    At a regular point of a candidate rear track \(\sigma\), the front contact
+    must be at \(\sigma+dT\) for the forward unit tangent \(T\).
+    Try both orientations and both assignments. Check that the resulting
+    points trace the other track in order. The answer need not be unique.
+    For concentric circular tracks of radii \(r,\sqrt{r^2+d^2}\), either
+    direction along the smaller circle produces the larger one.
+\end{snippetsolution}
+
+\begin{snippetexercise}{bicycle-area-ex}{Area between bicycle tracks}
+    The rear wheel follows a positively oriented simple closed convex
+    \(\continuityclass^2\) curve once, without sideways slip.
+    The wheelbase is \(d>0\). Assuming the front track bounds the outer
+    region and is traversed once, prove that the area between the tracks is
+    \(\pi d^2\). The arrows show the tangent offsets from the rear track.
+    \begin{center}
+\begin{tikzpicture}[scale=0.75]
+            \fill[purple!15, even odd rule]
+            plot[domain=0:360, samples=100, smooth, variable=\t]
+                ({4*cos(\t) - 2*(4*sin(\t))/sqrt(16*sin(\t)*sin(\t) + 9*cos(\t)*cos(\t))},
+                {3*sin(\t) + 2*(3*cos(\t))/sqrt(16*sin(\t)*sin(\t) + 9*cos(\t)*cos(\t))}) -- cycle
+            plot[domain=0:360, samples=100, smooth, variable=\t]
+                ({4*cos(\t)}, {3*sin(\t)}) -- cycle;
+
+            \draw[thick, blue] plot[domain=0:360, samples=100, smooth, variable=\t] ({4*cos(\t)}, {3*sin(\t)}) -- cycle;
+
+            \draw[thick, red] plot[domain=0:360, samples=100, smooth, variable=\t]
+                ({4*cos(\t) - 2*(4*sin(\t))/sqrt(16*sin(\t)*sin(\t) + 9*cos(\t)*cos(\t))},
+                {3*sin(\t) + 2*(3*cos(\t))/sqrt(16*sin(\t)*sin(\t) + 9*cos(\t)*cos(\t))}) -- cycle;
+
+            \foreach \t in {0, 24, 48, 72, 96, 120, 144, 168, 192, 216, 240, 264, 288, 312, 336} {
+                \draw[->, thick, black!80]
+                    ({4*cos(\t)}, {3*sin(\t)}) --
+                    ({4*cos(\t) - 2*(4*sin(\t))/sqrt(16*sin(\t)*sin(\t) + 9*cos(\t)*cos(\t))},
+                    {3*sin(\t) + 2*(3*cos(\t))/sqrt(16*sin(\t)*sin(\t) + 9*cos(\t)*cos(\t))});
+                \fill[black] ({4*cos(\t)}, {3*sin(\t)}) circle (1.5pt);
+                \fill[black] ({4*cos(\t) - 2*(4*sin(\t))/sqrt(16*sin(\t)*sin(\t) + 9*cos(\t)*cos(\t))},
+                    {3*sin(\t) + 2*(3*cos(\t))/sqrt(16*sin(\t)*sin(\t) + 9*cos(\t)*cos(\t))}) circle (1.5pt);
+            }
+            \end{tikzpicture}
+    \end{center}
+\end{snippetexercise}
+
+\begin{snippetsolution}{bicycle-area-ex-sol}{Green's formula and total turning}
+    Parametrize the rear track by arc length \(s\in[0,L]\).
+    Then \(T=\dot\sigma\), \(\sigma_a=\sigma+dT\) and
+    \(\dot\sigma_a=T+d\dot T\). Green's formula gives
+    \[
+        A=\frac12\int_{\sigma_a}(x\,dy-y\,dx)-\frac12\int_\sigma(x\,dy-y\,dx).
+    \]
+    Since \(x\dot y-y\dot x=\det(\gamma,\dot\gamma)\) for \(\gamma=(x,y)\),
+    bilinearity and \(\det(T,T)=0\) give
+
+    \begin{align*}
+        2A&=\int_0^L\bigl[\det(\sigma_a,\dot\sigma_a)-\det(\sigma,T)\bigr]\,ds,\\
+        \det(\sigma_a,\dot\sigma_a)
+        &=\det(\sigma+dT,T+d\dot T)\\
+        &=\det(\sigma,T)+d\det(\sigma,\dot T)+d^2\det(T,\dot T).
+    \end{align*}
+    The linear term integrates to zero because
+    \[
+        \int_0^L\det(\sigma,\dot T)\,ds
+        =[\det(\sigma,T)]_0^L=0
+    \]
+    by closure of both position and tangent. Writing \(T=(\cos\theta,\sin\theta)\)
+    gives \(\dot T=\dot\theta(-\sin\theta,\cos\theta)\).
+    Thus \(\det(T,\dot T)=\dot\theta\), also the integrand in the real
+    winding formula for the unit tangent. Hopf's theorem yields
+    \[
+        2A=d^2\int_0^L\dot\theta\,ds=2\pi d^2,\qquad A=\pi d^2.
+    \]
+\end{snippetsolution}
+
 \end{document}

@@ -1,0 +1,171 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd,arrows.meta}
+\begin{document}
+\id{induced-metrics}
+\genpage
+
+\section{Induced metrics and the first fundamental form}
+
+\begin{snippetdefinition}{immersion-induced-metric}{Metric induced by an immersion}
+    For an immersion \(F\colon X\fromto(Y,h)\) into a Riemannian manifold,
+    the \emph{induced metric} is the pullback
+    \[
+        (F^*h)_x(v,w)=h_{F(x)}((\mathrm dF)_x v,(\mathrm dF)_x w).
+    \]
+    Smoothness follows in coordinates, and injectivity of the differential
+    gives positive definiteness. For an embedded submanifold with inclusion
+    \(F\), this restricts \(h_x\) to \(T_{X,x}\subseteq T_{Y,x}\).
+\end{snippetdefinition}
+
+\begin{snippetdefinition}{first-fundamental-form-definition}{First fundamental form}
+    The induced metric of an immersed submanifold is its
+    \emph{first fundamental form}. Its quadratic expression at \(x\) is
+    \(I_x(v)=g_x(v,v)\), which determines the pairing through
+    \[
+        2g_x(v,w)=I_x(v+w)-I_x(v)-I_x(w).
+    \]
+    For a Euclidean parametrization \(\sigma\), the matrix in the
+    parameter coordinates is the Gram matrix
+    \[
+        g_\sigma=(\langle\partial_i\sigma,\partial_j\sigma\rangle)_{ij}
+        =(J\sigma)^{\mathsf T}J\sigma.
+    \]
+\end{snippetdefinition}
+
+\begin{snippetproposition}{metric-matrix-transition}{Changing coordinates}
+    For two parametrizations \(\sigma,\tau\) of a Riemannian manifold
+    let \(F=\tau^{-1}\circ\sigma\) on the overlap. Then
+    \[
+        g_\sigma(z)=JF(z)^{\mathsf T}g_\tau(F(z))JF(z).
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{metric-matrix-transition-proof}{metric-matrix-transition}{Changing both arguments}
+    Differentiate \(\sigma=\tau\circ F\) to get
+    \[
+        \partial_i\sigma(z)=\sum_\alpha
+        \partial_iF^\alpha(z)\,\partial_\alpha\tau(F(z)).
+    \]
+    Substitute this expression in both slots. Bilinearity gives
+    \[
+        (g_\sigma)_{ij}(z)=\sum_{\alpha,\beta}
+        \partial_i F^\alpha(z)(g_\tau)_{\alpha\beta}(F(z))\partial_j F^\beta(z),
+    \]
+    the \(ij\)-entry of the stated matrix. The geometric pairing is unchanged.
+\end{snippetproof}
+
+\begin{snippetexample}{embedded-curve-induced-metric}{An embedded curve}
+    For a smooth embedding \(\varphi\colon(a,b)\fromto\realnumbers^m\)
+    with image \(X\), the tangent line is
+    \(T_{X,\varphi(t)}=\operatorname{span}(\varphi'(t))\).
+\[
+    \begin{tikzpicture}[scale=0.9]
+        \draw[->] (-0.2,0) -- (4.4,0) node[right] {\(\realnumbers^m\)};
+        \draw[thick] (0.4,0.4) .. controls (1.3,1.4) and (2.5,-0.3) .. (3.7,1.1);
+        \draw[->, dashed] (1.9,0.55) -- (3.0,0.95) node[right] {\(T_{X,\varphi(t)}\)};
+        \fill (1.9,0.55) circle (1.5pt) node[below] {\(\varphi(t)\)};
+        \node at (2.2,-0.45) {\(X=\operatorname{Im}(\varphi)\)};
+    \end{tikzpicture}
+\]
+
+    The induced metric has single coefficient
+    \(g_{\varphi(t)}(\varphi'(t),\varphi'(t))=\|\varphi'(t)\|^2\).
+    In arc length \(s\), we have \(\mathrm ds/\mathrm dt=\|\varphi'(t)\|>0\),
+    hence \(g(\partial_s,\partial_s)=1\). Every embedded regular curve
+    is locally isometric to an interval. A circle cannot be globally
+    diffeomorphic to an open interval, since it is compact.
+\end{snippetexample}
+
+\begin{snippetexample}{affine-plane-induced-metric}{An affine plane}
+    Let \(S=p_0+\operatorname{span}(u_1,u_2)\subseteq\realnumbers^3\)
+    with \(u_1,u_2\) orthonormal. At every \(x\in S\) these vectors span
+    \(T_{S,x}\) and their Gram matrix is the identity.
+\[
+    \begin{tikzpicture}[scale=0.85]
+        \draw (0,0) -- (3.5,0.5) -- (4.8,2) -- (1.3,1.5) -- cycle;
+        \fill (2,0.8) circle (1.5pt) node[below] {\(p_0\)};
+        \draw[->] (2,0.8) -- (3.1,1.0) node[right] {\(u_1\)};
+        \draw[->] (2,0.8) -- (2.4,1.6) node[above] {\(u_2\)};
+        \node at (4.4,0.5) {\(S\)};
+    \end{tikzpicture}
+\]
+
+    Thus \(p_0+\lambda_1u_1+\lambda_2u_2\mapsto(\lambda_1,\lambda_2)\)
+    is a global isometry onto the Euclidean plane.
+\end{snippetexample}
+
+\begin{snippetexample}{round-sphere-induced-metric}{The round sphere}
+    At \(p\in S^2\subseteq\realnumbers^3\), the round metric is the dot
+    product restricted to \(T_{S^2,p}=p^\perp\). Use longitude
+    \(0<\theta<2\pi\) and colatitude \(0<\varphi<\pi\).
+\[
+\begin{tikzpicture}[scale=1.05, line cap=round, line join=round, >=stealth]
+    \def\R{2.0}
+    \def\e{0.48}
+
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (1.08,1.12);
+    \coordinate (Q) at (1.46,-0.33);
+    \coordinate (Xdir) at (-2.15,-1.05);
+
+    \draw[thick] (O) circle[radius=\R];
+
+    \draw[dashed]
+        (-\R,0) arc[start angle=180, end angle=360, x radius=\R, y radius=\e];
+    \draw[thick]
+        (\R,0) arc[start angle=0, end angle=180, x radius=\R, y radius=\e];
+
+    \draw[->] (O) -- (0,2.55) node[above] {\(z\)};
+    \draw[->] (O) -- (2.75,0) node[right] {\(y\)};
+    \draw[->] (O) -- (Xdir) node[left] {\(x\)};
+
+    \draw[green!60!black, thick]
+        plot[smooth] coordinates{
+            (0,2.00)
+            (0.35,1.92)
+            (0.75,1.62)
+            (P)
+            (1.34,0.42)
+            (Q)
+            (1.15,-1.02)
+            (0.58,-1.82)
+        };
+
+    \draw[thick] (O) -- (P);
+
+    \draw[dashed] (Q) -- (P);
+
+    \draw[red, thick] (O) -- (Q);
+
+    \fill (P) circle[radius=1.8pt];
+    \node[anchor=west, xshift=4pt, yshift=2pt] at (P)
+        {\(P=\sigma(\theta,\varphi)\)};
+
+    \draw[red, thick, ->]
+        (-154:0.62) arc[start angle=-154, end angle=-13, radius=0.62];
+    \node[red] at (0.10,-0.78) {\(\theta\)};
+
+    \draw[green!60!black, thick, ->]
+        (90:0.78) arc[start angle=90, end angle=46, radius=0.78];
+    \node[green!60!black] at (0.42,0.97) {\(\varphi\)};
+\end{tikzpicture}
+\]
+
+    The parametrization and its derivatives are
+    \begin{align*}
+        \sigma(\theta,\varphi)&=(\sin\varphi\cos\theta,\sin\varphi\sin\theta,\cos\varphi),\\
+        \sigma_\theta&=(-\sin\varphi\sin\theta,\sin\varphi\cos\theta,0),\\
+        \sigma_\varphi&=(\cos\varphi\cos\theta,\cos\varphi\sin\theta,-\sin\varphi).
+    \end{align*}
+    The mixed terms cancel in \(\langle\sigma_\theta,\sigma_\varphi\rangle\).
+    The squared norms are \(\sin^2\varphi\) and \(\cos^2\varphi+\sin^2\varphi=1\).
+    Thus
+    \[
+        g_\sigma=\begin{pmatrix}\sin^2\varphi&0\\0&1\end{pmatrix}.
+    \]
+    At the poles the longitude vector vanishes, so these parameters fail
+    to be a chart there. The metric itself remains positive definite.
+\end{snippetexample}
+
+\end{document}

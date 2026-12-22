@@ -1,0 +1,105 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd}
+\begin{document}
+\id{submanifold-tangent-spaces}
+\genpage
+
+\section{Tangent spaces of submanifolds}
+
+\begin{snippet}{submanifold-tangent-inclusion}
+    For an embedded submanifold \(Z\subseteq X\), write \(\iota\colon Z\hookrightarrow X\)
+    for the inclusion. In adapted coordinates it sends \(u\) to \((u,0)\),
+    so its differential is injective. We identify \(T_{Z,x}\) with its image
+    in \(T_{X,x}\) through \((\mathrm d\iota)_x\).
+\end{snippet}
+
+\begin{snippetlemma}{tangent-vectors-as-velocities}{Realizing tangent vectors by curves}
+    Every \(v\in T_{Z,x}\) occurs as the velocity \((\mathrm d\sigma)_0(1)\)
+    of a smooth \curve \(\sigma\) in \(Z\) through \(x\).
+\end{snippetlemma}
+
+\begin{snippetproof}{tangent-vectors-as-velocities-proof}{tangent-vectors-as-velocities}{A line in a chart}
+    Choose a chart \(\varphi\) with \(\varphi(u)=x\). Its differential
+    is an isomorphism, so \(v=(\mathrm d\varphi)_u(a)\) for some \(a\).
+    For sufficiently small \(|t|\), put \(\sigma(t)=\varphi(u+ta)\).
+    The chain rule gives the desired velocity, including the case \(a=0\).
+\end{snippetproof}
+
+\begin{snippetproposition}{submanifold-tangent-kernel-image}{Equations and parametrizations}
+    The two constructions of embedded submanifolds give two descriptions
+    of their tangent spaces.
+    \begin{enumerate}
+        \item If \(q\) is a regular value of a smooth map \(f\colon X\fromto Y\)
+        and \(Z=f^{-1}(\{q\})\), then \(T_{Z,x}=\ker(\mathrm df)_x\) for \(x\in Z\).
+        \item If \(h\colon S\fromto X\) is an embedding and \(Z=h(S)\),
+        then \(T_{Z,h(s)}=\operatorname{Im}((\mathrm dh)_s)\) for \(s\in S\).
+    \end{enumerate}
+\end{snippetproposition}
+
+\begin{snippetproof}{submanifold-tangent-kernel-image-proof}{submanifold-tangent-kernel-image}{Differentiating the defining maps}
+    Take \(v\in T_{Z,x}\) in the first case and choose a curve in \(Z\)
+    with \(\sigma(0)=x\) and \(\sigma'(0)=v\). Since \(f(\sigma(t))=q\),
+    \[
+        0=(\mathrm d(f\circ\sigma))_0(1)
+        =(\mathrm df)_x((\mathrm d\sigma)_0(1))=(\mathrm df)_x(v).
+    \]
+    Thus \(T_{Z,x}\subseteq\ker(\mathrm df)_x\). Surjectivity, rank-nullity
+    and the regular level theorem give
+    \[
+        \dim\ker(\mathrm df)_x=\dim X-\dim Y=\dim Z=\dim T_{Z,x},
+    \]
+    proving equality. In the second case factor \(h=\iota\circ\widetilde h\),
+    where \(\widetilde h\colon S\fromto Z\) is a diffeomorphism.
+    Its differential maps onto \(T_{Z,h(s)}\), and the differential of
+    the inclusion identifies this space with the asserted image.
+\end{snippetproof}
+
+\begin{snippetcorollary}{tangent-linearized-constraints}{Linearizing several constraints}
+    Suppose \(f=(f_1,\ldots,f_r)\colon X\fromto\realnumbers^r\) is smooth
+    with regular value zero. For \(x\in Z=f^{-1}(\{0\})\),
+    \[
+        T_{Z,x}=\bigcap_{i=1}^r\ker(\mathrm df_i)_x.
+    \]
+\end{snippetcorollary}
+
+\begin{snippetproof}{tangent-linearized-constraints-proof}{tangent-linearized-constraints}{Coordinate projections}
+    Identify \(T_{\realnumbers^r,0}\) with \(\realnumbers^r\).
+    Composing \(f\) with coordinate projection \(i\) gives \(f_i\),
+    so \((\mathrm df)_x(v)=((\mathrm df_i)_x(v))_{i=1}^r\).
+    Its vanishing is equivalent to all the scalar equations.
+\end{snippetproof}
+
+\begin{snippetexample}{hypersurface-tangent-gradient}{A hypersurface and its normal}
+    Let \(Z=\{f=0\}\subseteq\realnumbers^{n+1}\) with \(f\) smooth and
+    \(\nabla f(x)\ne0\) along \(Z\). Write \(v=\sum_j v_j\partial_j|_x\).
+    Pairing coordinate vectors with their \dualbasis gives
+    \begin{align*}
+        (\mathrm df)_x(v)
+        &=\sum_{i,j}\partial_i f(x)v_j\,(\mathrm dx_i)_x(\partial_j|_x)\\
+        &=\sum_{i,j}\partial_i f(x)v_j\delta_{ij}
+        =\sum_i\partial_i f(x)v_i=\langle\nabla f(x),v\rangle.
+    \end{align*}
+    Hence \(T_{Z,x}=\nabla f(x)^\perp\). For \(n\) equations
+    \(f_1=\cdots=f_n=0\) with independent gradients in \(\realnumbers^{n+1}\),
+    the tangent line solves the system
+    \[
+        \langle\nabla f_1(x),v\rangle=\cdots=\langle\nabla f_n(x),v\rangle=0.
+    \]
+\end{snippetexample}
+
+\begin{snippetexample}{sphere-tangent-normalized-curve}{The sphere from equations and curves}
+    For \(S^n=\{x\suchthat\langle x,x\rangle=1\}\) the gradient is \(2x\),
+    so \(T_{S^n,v}=v^\perp\). Directly, a smooth curve through \(v\)
+    satisfies \(\langle\gamma(t),\gamma(t)\rangle=1\), giving
+    \(2\langle\gamma'(0),v\rangle=0\).
+    Conversely for \(w\perp v\) take
+    \[
+        \gamma(t)=\frac{v+tw}{\|v+tw\|}
+        =\frac{v+tw}{\sqrt{1+t^2\|w\|^2}}.
+    \]
+    The denominator has derivative zero at the origin, so
+    \(\gamma(0)=v\) and \(\gamma'(0)=w\).
+\end{snippetexample}
+
+\end{document}

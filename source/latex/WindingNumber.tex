@@ -5,7 +5,7 @@
 \usepackage{stellar}
 \usepackage{definitions}
 \usepackage{bettelini}
-\usepackage{tikz}
+\usepackage{tikz,tikz-cd}
 
 \usetikzlibrary{decorations.markings}
 
@@ -41,6 +41,7 @@
 \end{snippettheorem}
 
 \begin{snippetdefinition}{degree-winding-number-definition}{Degree / Winding number}
+    Use the covering \(e(u)=e^{2\pi i u}\), with \(u\) measured in turns.
     Let \(\alpha \colon [0,1] \fromto S^1\) be a loop based at \(1\).
     Let \(\tilde{\alpha}\) be the unique lift with \(\tilde{\alpha}(0) = 0\).
     The \emph{degree} (or \emph{winding number}) of \(\alpha\) is
@@ -63,7 +64,90 @@
     Thus \(\tilde{\alpha}(1) = \tilde{F}(1, 0) = \tilde{F}(1, 1) = \tilde{\beta}(1)\).
 \end{snippetproof}
 
+\section{Angles in radians}
+
+\begin{snippetdefinition}{circle-angle-lift}{Continuous argument}
+    For a continuous map \(\sigma\colon X\fromto S^1\) on a \topologicalspace,
+    a \emph{continuous argument} is a continuous lift
+    \(\theta\colon X\fromto\realnumbers\) through \(p(u)=(\cos u,\sin u)\).
+\begin{center}
+        \begin{tikzcd}
+            X \arrow[rd, "\sigma"'] \arrow[r, "\theta"] & \realnumbers \arrow[d, "p"] \\
+            & S^1
+        \end{tikzcd}
+    \end{center}
+    Thus \(p\circ\theta=\sigma\). In radians the lift is \(2\pi\) times
+    the lift measured in turns with the corresponding initial value.
+\end{snippetdefinition}
+
+\begin{snippettheorem}{circle-angle-lifting}{Choosing an initial angle}
+    Let \(D\) be simply connected and locally path connected, for instance
+    an interval, a square or a triangle. Given a continuous map
+    \(\sigma\colon D\fromto S^1\), \(x_0\in D\) and \(p(\theta_0)=\sigma(x_0)\),
+    there is a unique continuous argument with \(\theta(x_0)=\theta_0\).
+    Any two arguments differ by a constant in \(2\pi\integers\).
+\end{snippettheorem}
+
+\begin{snippetproof}{circle-angle-lifting-proof}{circle-angle-lifting}{Lifting along paths}
+    Join \(x_0\) to \(x\) by a path and lift its image under \(\sigma\)
+    starting at \(\theta_0\). Take its endpoint as \(\theta(x)\).
+    Any two such paths are homotopic relative to their endpoints.
+    Lifting the homotopy gives a continuous family of endpoints in the
+    discrete fibre over \(\sigma(x)\), so they agree.
+    On a path connected neighbourhood mapping into a short open arc,
+    continue the path within that neighbourhood. The lift there is the
+    local inverse branch through \(\theta(x)\), proving continuity.
+    Two arguments differ by a continuous map into \(2\pi\integers\),
+    constant by connectedness.
+\end{snippetproof}
+
+\begin{snippet}{circle-argument-degree}
+    For a loop on \([a,b]\), closure gives \(\theta(b)-\theta(a)=2\pi k\).
+    Under the usual isomorphism \(\pi_1(S^1)\cong\integers\) its class
+    corresponds to \(k\). Changing the initial lift leaves this difference unchanged.
+\end{snippet}
+
 \section{Planar curves}
+
+\begin{snippetdefinition}{plane-winding-number}{Winding number about a point}
+    Let \(\sigma\colon[a,b]\fromto\realnumbers^2\) be a continuous closed \curve
+    and \(P\notin\operatorname{Im}\sigma\). The \emph{winding number} is
+    \[
+        i(\sigma,P)=\frac{\theta(b)-\theta(a)}{2\pi},\qquad
+        p(\theta(t))=\overline\sigma(t)=\frac{\sigma(t)-P}{\|\sigma(t)-P\|},
+    \]
+    where \(\theta\) is a continuous argument of the direction from \(P\).
+\end{snippetdefinition}
+
+\begin{snippetproposition}{plane-winding-invariance}{Moving the curve or the point}
+    The index \(i(\sigma,P)\) is invariant under homotopies of closed curves
+    avoiding \(P\). For fixed \(\sigma\) it is constant on each connected
+    component of the complement of its image.
+\end{snippetproposition}
+
+\begin{snippetproof}{plane-winding-invariance-proof}{plane-winding-invariance}{Radial projection}
+    The punctured plane deformation retracts onto \(P+S^1\) by
+    \[
+        r(x)=P+\frac{x-P}{\|x-P\|},\qquad H(x,u)=(1-u)x+u r(x).
+    \]
+    Each segment stays on a ray from \(P\). After translating by \(-P\),
+    the induced isomorphism on fundamental groups sends \([\sigma]\) to
+    \([\overline\sigma]\), whose degree is the index.
+    Even when the base point moves, lifting the normalized homotopy on
+    the parameter rectangle makes \((\theta(u,b)-\theta(u,a))/(2\pi)\)
+    continuous and integer-valued, hence constant.
+    For a moving point \(P(u)\) apply this argument to \(\sigma(t)-P(u)\)
+    about zero. Each component of an open subset of the plane is path connected.
+\end{snippetproof}
+
+\begin{snippet}{plane-winding-examples-guide}
+    If the projected directions miss a point of the circle, one argument
+    branch suffices and the index is zero. The converse fails for a circle
+    traversed once in each direction. In the first drawing the two lobes
+    contribute opposite signs. In the second they add in the inner region.
+    In the third, a point in the central gap can escape to infinity without
+    crossing the curve.
+\end{snippet}
 
 \begin{snippetexample}{winding-numbers-planar-curves-example1}{Winding numbers for planar curves}
     \begin{center}
@@ -72,32 +156,39 @@
             >=stealth,
             ->-/.style={decoration={markings, mark=at position #1 with {\arrow{>}}},postaction={decorate}}
         ]
-            \draw[thick, ->-=.125, ->-=.375, ->-=.625, ->-=.875] 
-                (0,0) .. controls (1,2) and (3,2) .. (3,0) .. controls (3,-2) and (1,-2) .. (0,0) 
+            \draw[thick, ->-=.125, ->-=.375, ->-=.625, ->-=.875]
+                (0,0) .. controls (1,2) and (3,2) .. (3,0) .. controls (3,-2) and (1,-2) .. (0,0)
                 .. controls (-1,2) and (-3,2) .. (-3,0) .. controls (-3,-2) and (-1,-2) .. (0,0);
             \node at (1.5,0) {$i=-1$};
             \node at (-1.5,0) {$i=+1$};
             \node at (0,-2.5) {$i=0$};
 
-            \draw[thick, ->-=.125, ->-=.375, ->-=.625, ->-=.875] 
-                (7,0) .. controls (6,-3) and (11,-3) .. (11,0) .. controls (11,3) and (6,3) .. (7,0) 
+            \draw[thick, ->-=.125, ->-=.375, ->-=.625, ->-=.875]
+                (7,0) .. controls (6,-3) and (11,-3) .. (11,0) .. controls (11,3) and (6,3) .. (7,0)
                 .. controls (7.5,-1.5) and (9,-1.5) .. (9,0) .. controls (9,1.5) and (7.5,1.5) .. (7,0);
             \node at (8,0) {$i=2$};
             \node at (10,0) {$i=1$};
             \node at (8.5,-3.5) {$i=0$};
 
-            \draw[thick, ->-=.125, ->-=.375, ->-=.7, ->-=.875] 
-                ([shift={(17,0)}]19.47:3) 
+            \draw[thick, ->-=.125, ->-=.375, ->-=.7, ->-=.875]
+                ([shift={(17,0)}]19.47:3)
                 arc[start angle=19.47, end angle=340.53, radius=3]
                 arc[start angle=-19.47, end angle=160.53, radius=0.75]
                 arc[start angle=340.53, end angle=19.47, radius=1.5]
                 arc[start angle=199.47, end angle=379.47, radius=0.75];
-                
-            \node at (14.75,0) {$i=1$};   
-            \node at (17,0) {$i=0$}; 
+
+            \node at (14.75,0) {$i=1$};
+            \node at (17,0) {$i=0$};
             \node at (17,-3.5) {$i=0$};
         \end{tikzpicture}
     \end{center}
 \end{snippetexample}
+
+\begin{snippettheorem}{jordan-curve-index}{Jordan curve theorem in terms of the index}
+    For a simple closed plane curve traversed once, the complement has exactly
+    two connected components. The unbounded exterior has index zero.
+    The bounded interior has index \(+1\) for counterclockwise traversal
+    and \(-1\) for clockwise traversal.
+\end{snippettheorem}
 
 \end{document}

@@ -1,0 +1,114 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,graphicx}
+\usetikzlibrary{cd,arrows.meta}
+\begin{document}
+\id{upper-half-plane-isometries}
+\genpage
+
+\section{Real Möbius transformations}
+
+\begin{snippetproposition}{psl-half-plane-action}{Isometries of the upper half-plane}
+    The group
+    \(\operatorname{PSL}(2,\realnumbers)=
+    \operatorname{SL}(2,\realnumbers)/\set{\pm I}\)
+    acts faithfully by orientation-preserving isometries of
+    \(H=\set{z\in\complexnumbers\mid\Im z>0}\) with metric
+    \(g_H=|dz|^2/(\Im z)^2\). The action is
+    \[
+        T_A(z)=\frac{az+b}{cz+d},\qquad
+        A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\quad ad-bc=1.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{psl-half-plane-action-proof}{psl-half-plane-action}{Height and infinitesimal length}
+    If \(c\ne0\), the pole \(-d/c\) is real. Otherwise \(d\ne0\).
+    Thus \(w=T_A(z)\) is defined throughout \(H\). Since all coefficients
+    are real,
+    \begin{align*}
+        w-\bar w
+        &=\frac{(az+b)(c\bar z+d)-(a\bar z+b)(cz+d)}{|cz+d|^2}\\
+        &=\frac{(ad-bc)(z-\bar z)}{|cz+d|^2}.
+    \end{align*}
+    Consequently \(\Im w=\Im z/|cz+d|^2>0\).
+    The same argument applies to \(A^{-1}\), so \(T_A\) is a
+    diffeomorphism onto \(H\). Its complex derivative is
+    \[
+        T_A'(z)=\frac{a(cz+d)-c(az+b)}{(cz+d)^2}
+        =\frac{1}{(cz+d)^2}.
+    \]
+    This nonzero complex multiplication preserves orientation. It scales
+    lengths by precisely the factor by which the height changes, giving
+    \[
+        T_A^*g_H
+        =\frac{|dz|^2/|cz+d|^4}{(\Im z)^2/|cz+d|^4}=g_H.
+    \]
+    Matrix multiplication gives \(T_{AB}=T_A\circ T_B\).
+    If \(T_A(z)=z\) throughout \(H\), then
+    \(cz^2+(d-a)z-b=0\) identically. Thus \(A=aI\) and \(a^2=1\).
+    Conversely \(T_I=T_{-I}\) is the identity, proving faithfulness
+    after taking the quotient.
+\end{snippetproof}
+
+\begin{snippetexample}{half-plane-reflection}{An orientation-reversing isometry}
+    Reflection in the imaginary axis, \(z\mapsto-\bar z\), preserves
+    height and Euclidean lengths. It therefore preserves \(g_H\).
+    Its real Jacobian determinant is \(-1\), so it lies outside the
+    action of \(\operatorname{PSL}(2,\realnumbers)\).
+\end{snippetexample}
+
+\section{Transitivity}
+
+\begin{snippetlemma}{half-plane-semicircle-axis}{Straightening a semicircle}
+    For \(a\in\realnumbers\) and \(R>0\), the transformation
+    \[
+        h(z)=\frac{z-a-R}{z-a+R}
+    \]
+    belongs to \(\operatorname{PSL}(2,\realnumbers)\) and maps the upper
+    semicircle \(|z-a|=R\) onto the positive imaginary axis.
+\end{snippetlemma}
+
+\begin{snippetproof}{half-plane-semicircle-axis-proof}{half-plane-semicircle-axis}{A half-angle identity}
+    The matrix
+    \(\begin{pmatrix}1&-a-R\\1&R-a\end{pmatrix}\)
+    has determinant \(2R\). Dividing it by \(\sqrt{2R}\) gives determinant
+    one without changing the transformation. Writing \(z=a+Re^{it}\),
+    \(0<t<\pi\), gives
+    \[
+        h(z)=\frac{e^{it}-1}{e^{it}+1}
+        =\frac{e^{it/2}-e^{-it/2}}{e^{it/2}+e^{-it/2}}
+        =i\tan(t/2).
+    \]
+    The tangent runs through all positive real values.
+\end{snippetproof}
+
+\begin{snippetproposition}{psl-half-plane-transitivity}{Transitivity on the upper half-plane}
+    For any \(z_1,z_2\in H\) there exists
+    \(T\in\operatorname{PSL}(2,\realnumbers)\) with \(T(z_1)=z_2\).
+\end{snippetproposition}
+
+\begin{snippetproof}{psl-half-plane-transitivity-proof}{psl-half-plane-transitivity}{Moving both points to the same axis}
+    On the imaginary axis a dilation \(D_k(z)=kz\), \(k>0\), suffices.
+    It is represented by
+    \[
+        \begin{pmatrix}\sqrt{k}&0\\0&1/\sqrt{k}\end{pmatrix}
+        \in\operatorname{SL}(2,\realnumbers).
+    \]
+    Write \(z_j=x_j+iy_j\). If \(x_1=x_2\), the translation
+    \(h(z)=z-x_1\) sends both points to the imaginary axis.
+    Otherwise seek a real center \(a\) equidistant from them.
+    Expanding \((x_1-a)^2+y_1^2=(x_2-a)^2+y_2^2\) gives
+    \[
+        a=\frac{x_2^2+y_2^2-x_1^2-y_1^2}{2(x_2-x_1)}.
+    \]
+    With \(R=|z_1-a|\), the preceding semicircle transformation \(h\)
+    sends both points to the positive imaginary axis.
+
+    In either case write \(h(z_j)=ia_j\), \(a_j>0\).
+    Choosing \(k=a_2/a_1\) gives \(D_k(ia_1)=ia_2\), so
+    \[
+        T=h^{-1}\circ D_{a_2/a_1}\circ h
+    \]
+    belongs to the group and sends \(z_1\) to \(z_2\).
+\end{snippetproof}
+
+\end{document}

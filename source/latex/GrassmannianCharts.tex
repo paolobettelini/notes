@@ -1,0 +1,113 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini}
+\begin{document}
+\id{grassmannian-charts}
+\genpage
+
+\section{Charts on Grassmannians}
+
+\begin{snippetproposition}{grassmannian-minor-cover}{The open cover by nonzero minors}
+    Let \(K=\realnumbers,\complexnumbers\) and \(1\le r\le n\).
+    For \(I=\{i_1<\cdots<i_r\}\subseteq\{1,\ldots,n\}\), let \(A_I\)
+    consist of the indicated rows of a frame \(A\), in increasing order.
+    The sets \(U_I=\{[A]\suchthat\det A_I\ne0\}\) form a finite open cover
+    of \(G_K(r,n)\). Each point of \(U_I\) has a unique representative
+    with the identity in rows \(I\).
+\end{snippetproposition}
+
+\begin{snippetproof}{grassmannian-minor-cover-proof}{grassmannian-minor-cover}{Normalizing the selected rows}
+    Since \((AG)_I=A_IG\), changing the frame multiplies the minor by
+    \(\det G\ne0\). Its nonvanishing defines an open set upstairs, hence
+    \(U_I\) is open by the quotient topology. Full rank supplies at least
+    one such minor. To normalize, solve \(A_IG=I_r\).
+    The only solution is \(G=A_I^{-1}\), giving \(AA_I^{-1}\).
+\end{snippetproof}
+
+\begin{snippetdefinition}{grassmannian-graph-chart}{Graph charts}
+    Write \(I^c=\{h_1<\cdots<h_{n-r}\}\). For \(N\in K^{(n-r)\times r}\),
+    let \(E_I(N)\) have the rows of \(I_r\) in positions \(i_1,\ldots,i_r\)
+    and the rows of \(N\) in positions \(h_1,\ldots,h_{n-r}\), in order.
+    Define
+    \[
+        \varphi_I\colon K^{(n-r)\times r}\fromto U_I,\qquad
+        N\longmapsto [E_I(N)].
+    \]
+    Grouping the coordinates in the order \(I,I^c\) gives the block matrix
+    \(\binom{I_r}{N}\). Its column space is the graph
+    \(\{(u,Nu)\suchthat u\in K^r\}\).
+\end{snippetdefinition}
+
+\begin{snippettheorem}{grassmannian-smooth-atlas}{The smooth structure of the Grassmannian}
+    The graph charts form a smooth atlas on \(G_K(r,n)\).
+    The real dimension is \(r(n-r)\) for \(K=\realnumbers\)
+    and \(2r(n-r)\) for \(K=\complexnumbers\).
+    On the overlap where \(\det(E_I(N)_J)\ne0\) the coordinate change is
+
+    \[
+        (\varphi_J^{-1}\circ\varphi_I)(N)
+        =\bigl(E_I(N)\,(E_I(N)_J)^{-1}\bigr)_{J^c}.
+    \]
+\end{snippettheorem}
+
+\begin{snippetproof}{grassmannian-smooth-atlas-proof}{grassmannian-smooth-atlas}{Normalizing a second minor}
+    Each chart is continuous as the composition of row insertion and the quotient map.
+    By uniqueness of the normalized representative,
+    \[
+        \varphi_I^{-1}([A])=(AA_I^{-1})_{I^c}.
+    \]
+    This formula is continuous in \(A\) on \(\pi^{-1}(U_I)\).
+    The quotient map restricted over the open set \(U_I\) is still a quotient
+    map, proving continuity of the inverse.
+
+    To switch to \(J\), take \(A=E_I(N)\), extract its rows \(J\),
+    multiply on the right by \(A_J^{-1}\), then read off the remaining rows.
+    By the cofactor formula the resulting entries are rational functions of
+    the entries of \(N\) with nonvanishing denominator on the overlap.
+    They are smooth, even holomorphic for complex matrices.
+    The projector model supplies the Hausdorff and second-countability conditions.
+    Counting the \((n-r)r\) free entries gives the dimensions.
+    The zero subspace is covered separately by the unique zero-dimensional chart.
+\end{snippetproof}
+
+\begin{snippetexample}{grassmannian-two-planes-four-space}{Changing charts on the planes in four-space}
+    The six charts on \(G_{\realnumbers}(2,4)\) are indexed by
+    \(12,13,14,23,24,34\). Each point is the span of the two columns of
+    a rank-two matrix. In \(U_{1,2}\) take
+    \[
+        N=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
+        A=E_{\{1,2\}}(N)=\begin{pmatrix}1&0\\0&1\\a&b\\c&d\end{pmatrix}.
+    \]
+    The plane is spanned by \((1,0,a,c)\) and \((0,1,b,d)\).
+    For \(J=\{2,4\}\), the selected minor equals \(-c\), so we can switch
+    charts \ifandonlyif \(c\ne0\). Then
+    \[
+        A_J=\begin{pmatrix}0&1\\c&d\end{pmatrix},\qquad
+        A_J^{-1}=\frac1{-c}\begin{pmatrix}d&-1\\-c&0\end{pmatrix}
+        =\begin{pmatrix}-d/c&1/c\\1&0\end{pmatrix}.
+    \]
+    Multiplication gives
+    \[
+        AA_J^{-1}
+        =\begin{pmatrix}
+            -d/c&1/c\\1&0\\a(-d/c)+b&a/c\\c(-d/c)+d&c/c
+        \end{pmatrix}
+        =\begin{pmatrix}
+            -d/c&1/c\\1&0\\b-ad/c&a/c\\0&1
+        \end{pmatrix}.
+    \]
+    Rows two and four now form the identity. Reading rows one and three yields
+    \[
+        (\varphi_{2,4}^{-1}\circ\varphi_{1,2})(N)
+        =\begin{pmatrix}-d/c&1/c\\b-ad/c&a/c\end{pmatrix}.
+    \]
+\end{snippetexample}
+
+\begin{snippet}{grassmannian-algebraic-view}
+    Grassmannians also admit a projective algebraic description.
+    The maximal minors \((\det A_I)_I\) give homogeneous coordinates
+    because a basis change scales them all by \(\det G\).
+    In a chart, replacing one identity row by a free row recovers each entry
+    up to sign as a ratio of minors. These are the Plücker coordinates.
+\end{snippet}
+
+\end{document}

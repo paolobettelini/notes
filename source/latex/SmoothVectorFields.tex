@@ -1,0 +1,97 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\begin{document}
+\id{smooth-vector-fields}
+\genpage
+
+\section{Vector fields and the Lie bracket}
+
+\begin{snippetdefinition}{smooth-vector-field-definition}{Smooth vector field}
+    A \emph{smooth vector field} on \(X\) assigns \(\xi_x\in T_{X,x}\)
+    to each \(x\in X\). In every chart \(\varphi\colon\Omega\fromto U\)
+    its coefficients \(A_i\colon\Omega\fromto\realnumbers\) must be smooth in
+
+    \[
+        \xi_{\varphi(u)}=\sum_{i=1}^n A_i(u)\,\partial_i^\varphi|_{\varphi(u)}.
+    \]
+\end{snippetdefinition}
+
+\begin{snippet}{vector-field-coordinate-comparison}
+    Each arrow is based at a different point. Its components in a chart
+    let us compare vectors belonging to different tangent spaces.
+    \begin{center}
+\begin{tikzpicture}[thick]
+  \draw (2,0) arc (0:90:2);
+  \draw[->, blue] (0.5,0.5) -- +(0.3,0.2);
+  \draw[->, blue] (1.2,0.8) -- +(-0.2,0.4);
+  \draw[->, blue] (0.8,1.5) -- +(0.1,-0.3);
+  \draw[->, blue] (1.5,1.0) -- +(-0.2,0.2);
+  \draw[->, blue] (0.2,1.2) -- +(0.4,0.1);
+  \draw[->, blue] (0.6,1.7) -- +(0.2,-0.2);
+  \draw[->, blue] (1.0,0.3) -- +(0.3,0.3);
+\end{tikzpicture}
+\end{center}
+    In another chart \(\Phi\), the coefficient column at
+    \(v=\Phi^{-1}(\varphi(u))\) is \(J(\Phi^{-1}\circ\varphi)(u)A(u)\).
+    The transition and its Jacobian are smooth, so testing a covering atlas suffices.
+\end{snippet}
+
+\begin{snippetdefinition}{vector-field-action}{Action on functions}
+    For a smooth vector field \(\xi\) and a smooth \function
+    \(f\colon X\fromto\realnumbers\), define
+    \[
+        \xi(f)(x)=\xi_x([f]_x),
+    \]
+    where \([f]_x\) denotes the germ of \(f\) at \(x\).
+\end{snippetdefinition}
+
+\begin{snippetproposition}{vector-field-local-action}{A first-order differential operator}
+    In a chart with coefficients \(A_i\), a smooth vector field acts by
+    \[
+        \xi(f)(\varphi(u))=\sum_i A_i(u)\frac{\partial(f\circ\varphi)}{\partial u_i}(u).
+    \]
+    In particular \(\xi(f)\) is smooth and \(\xi(fg)=g\xi(f)+f\xi(g)\).
+\end{snippetproposition}
+
+\begin{snippetproof}{vector-field-local-action-proof}{vector-field-local-action}{Evaluating the coordinate basis}
+    Apply the coordinate expansion to \([f]_{\varphi(u)}\).
+    Each coordinate vector differentiates \(f\circ\varphi\) in its own variable.
+    All terms are smooth. The Leibniz rule follows pointwise from the derivation property.
+\end{snippetproof}
+
+\begin{snippetdefinition}{vector-field-lie-bracket}{Lie bracket}
+    The \emph{Lie bracket} of smooth vector fields \(\xi,\eta\) acts on
+    smooth functions by the commutator
+    \[
+        [\xi,\eta](f)=\xi(\eta(f))-\eta(\xi(f)).
+    \]
+\end{snippetdefinition}
+
+\begin{snippetproposition}{lie-bracket-coordinate-formula}{Cancellation of second derivatives}
+    The Lie bracket is a smooth vector field. In local coordinates write
+    \(\partial_i=\partial_i^\varphi\), \(\xi=\sum_i A_i\partial_i\) and
+    \(\eta=\sum_i B_i\partial_i\). Then
+
+    \[
+        [\xi,\eta]=\sum_{j=1}^n\left(\sum_{i=1}^n
+        (A_i\partial_i B_j-B_i\partial_i A_j)\right)\partial_j.
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{lie-bracket-coordinate-formula-proof}{lie-bracket-coordinate-formula}{Expanding one pair of terms}
+    By real bilinearity, consider a single pair of summands.
+    The product rule and equality of mixed partials give
+
+    \begin{align*}
+        [a\partial_i,b\partial_j](f)
+        &=a\partial_i(b\partial_j f)-b\partial_j(a\partial_i f)\\
+        &=a(\partial_i b)\partial_j f-b(\partial_j a)\partial_i f\\
+        &\quad+ab(\partial_i\partial_j f-\partial_j\partial_i f)\\
+        &=a(\partial_i b)\partial_j f-b(\partial_j a)\partial_i f.
+    \end{align*}
+    Summing over all pairs and collecting the coefficients of each \(\partial_j\)
+    gives the formula. These local fields agree on overlaps because the
+    commutator acts intrinsically on smooth germs.
+\end{snippetproof}
+
+\end{document}

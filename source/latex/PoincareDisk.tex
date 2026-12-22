@@ -1,0 +1,317 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,graphicx}
+\usetikzlibrary{cd,arrows.meta}
+\begin{document}
+\id{poincare-disk}
+\genpage
+
+\section{The Poincaré disk}
+
+\begin{snippetdefinition}{poincare-disk-definition}{Poincaré disk}
+    The \emph{Poincaré disk} is the model of the hyperbolic plane given by
+    the Riemannian manifold without boundary
+    \[
+        D=\set{z\in\complexnumbers\mid |z|<1},\qquad
+        g_D=\frac{4|dz|^2}{(1-|z|^2)^2}.
+    \]
+    Here \(z=x+iy\) and \(|dz|^2=dx^2+dy^2\).
+\end{snippetdefinition}
+
+\begin{snippet}{poincare-disk-length}
+    In real coordinates the metric has matrix
+    \[
+        [g_D]=\lambda^2\begin{pmatrix}1&0\\0&1\end{pmatrix},
+        \qquad \lambda=\frac{2}{1-x^2-y^2}.
+    \]
+    Both tangent vectors in the angle formula acquire the same length
+    factor \(\lambda\), so the factor \(\lambda^2\) cancels from the quotient.
+    Hyperbolic angles therefore agree with Euclidean angles.
+    For a piecewise smooth curve \(\gamma(t)=x(t)+iy(t)\) we obtain
+    \[
+        \|\dot\gamma\|_{g_D}=\frac{2|\dot\gamma|}{1-|\gamma|^2},
+        \qquad L_{g_D}(\gamma)=\integral[a][b][
+        \frac{2\sqrt{\dot x^2+\dot y^2}}{1-x^2-y^2}][t].
+    \]
+\end{snippet}
+
+\begin{snippetexample}{poincare-disk-radial-length}{Approaching the unit circle}
+    Along a radius the length from the origin to Euclidean radius \(r\) is
+    \[
+        \int_0^r\frac{2\,\mathrm du}{1-u^2}
+        =\log\frac{1+r}{1-r}\longrightarrow+\infty
+        \qquad(r\to1^-).
+    \]
+    This is also the distance. Along any competing path from the origin,
+    \(u=|\gamma|\) satisfies \(|\dot u|\le |\dot\gamma|\) almost everywhere.
+    Integrating \(2\dot u/(1-u^2)\) thus gives the same lower bound.
+    Inverting the length formula gives the unit-speed diameter
+    \(s\mapsto e^{i\theta}\tanh(s/2)\), with signed distance \(s\) from the origin.
+\end{snippetexample}
+
+\begin{snippettheorem}{poincare-disk-geodesics}{Geodesics of the Poincaré disk}
+    The nonconstant maximal geodesics of \((D,g_D)\) are precisely the open
+    diameters and the portions in \(D\) of Euclidean circles orthogonal to
+    \(\partial D\), traversed at constant hyperbolic speed.
+\end{snippettheorem}
+
+\begin{snippetproof}{poincare-disk-geodesics-proof}{poincare-disk-geodesics}{Moving a point to the origin}
+    For \(a\in D\), put \(F_a(z)=(z-a)/(1-\bar a z)\). Direct calculation gives
+    \[
+        1-|F_a(z)|^2=\frac{(1-|a|^2)(1-|z|^2)}{|1-\bar a z|^2},
+        \qquad |F_a'(z)|=\frac{1-|a|^2}{|1-\bar a z|^2}.
+    \]
+    Thus \(F_a\) preserves the metric, has inverse \(F_{-a}\) and sends \(a\) to zero.
+    Reflection in any diameter is also an isometry. A geodesic starting at
+    zero tangent to that diameter is fixed by the reflection by uniqueness
+    of the initial value problem. Its constant speed gives the radial
+    parametrization above up to an affine change of parameter, defined
+    for all real times.
+
+    Möbius transformations take generalized circles (circles or lines)
+    to generalized circles. Here the map is conformal even at the unit
+    circle and preserves it, so it preserves orthogonality there.
+    Applying \(F_a^{-1}\) to diameters gives the claimed curves through \(a\).
+    Conversely, moving a point of any such curve to zero gives a diameter.
+    Indeed, an orthogonal circle of center \(c\) and radius \(R\) satisfies
+    \(|c|^2=1+R^2\), so it cannot contain zero.
+\end{snippetproof}
+
+\begin{snippet}{poincare-disk-geodesics-diagram}
+    Orthogonality at the blue circle is Euclidean. The circle itself
+    lies outside the Riemannian manifold.
+\[
+\begin{tikzpicture}[scale=1.05, line cap=round, line join=round]
+    \def\R{3}
+
+    \colorlet{bordodisco}{blue!70!black}
+    \colorlet{geod}{red!80!black}
+
+    % Raggi dei cerchi ortogonali al bordo
+    \pgfmathsetmacro{\rLeft}{sqrt((-4.20)^2 + (0.55)^2 - \R^2)}
+    \pgfmathsetmacro{\rRightBig}{sqrt((4.75)^2 + (0.20)^2 - \R^2)}
+    \pgfmathsetmacro{\rBottom}{sqrt((4.20)^2 - \R^2)}
+    \pgfmathsetmacro{\rRightSmall}{sqrt((3.25)^2 + (0.55)^2 - \R^2)}
+
+    % Bordo del disco di Poincare'
+    \draw[bordodisco, thick] (0,0) circle[radius=\R];
+
+    % Geodetiche che sono diametri
+    \draw[geod] (0,-\R) -- (0,\R);
+    \draw[geod] ({\R*cos(210)},{\R*sin(210)}) -- ({\R*cos(30)},{\R*sin(30)});
+
+    % Geodetiche che sono archi di cerchi ortogonali al bordo
+    \begin{scope}
+        \clip (0,0) circle[radius=\R];
+
+        % piccolo arco a sinistra
+        \draw[geod] (-4.20,0.55) circle[radius=\rLeft];
+
+        % grande arco a destra
+        \draw[geod] (4.75,0.20) circle[radius=\rRightBig];
+
+        % arco in basso
+        \draw[geod] (0,-4.20) circle[radius=\rBottom];
+
+        % piccolo arco a destra
+        \draw[geod] (3.25,0.55) circle[radius=\rRightSmall];
+    \end{scope}
+
+    \pgfmathsetmacro{\deltaAngle}{acos(\R/4.2)}
+    \foreach \side in {-1,1}{
+        \pgfmathsetmacro{\thetaAngle}{-90+\side*\deltaAngle}
+        \begin{scope}[shift={(\thetaAngle:\R)},rotate=\thetaAngle]
+            \draw[geod] (-0.18,0) -- (-0.18,{-0.18*\side}) -- (0,{-0.18*\side});
+        \end{scope}
+    }
+\end{tikzpicture}
+\]
+\end{snippet}
+
+\section{Hyperbolic triangles}
+
+\begin{snippetdefinition}{hyperbolic-triangle-definition}{Hyperbolic triangle}
+    Three noncollinear points of the hyperbolic plane joined pairwise by
+    geodesic segments form a \emph{hyperbolic triangle}.
+\end{snippetdefinition}
+
+\begin{snippetproposition}{hyperbolic-triangle-angle-sum}{Angle sum}
+    The interior angles of a hyperbolic triangle satisfy
+    \(0<\alpha+\beta+\gamma<\pi\).
+\end{snippetproposition}
+
+\begin{snippetproof}{hyperbolic-triangle-angle-sum-proof}{hyperbolic-triangle-angle-sum}{Comparing an arc with its chord}
+    Move one vertex to zero by a disk isometry and call the others \(A,B\).
+    Two sides are now straight. The circle supporting the third has
+    center \(c\) and radius \(R\) with \(|c|^2=1+R^2\).
+    Its tangent at \(A\) separates zero from the circle's interior since
+    \[
+        2\langle A-c,-A\rangle=1-|A|^2>0.
+    \]
+    Hence the tangent ray from \(A\) along the arc towards \(B\) lies
+    strictly between the rays towards zero and towards \(B\)
+    (the arc stays in the sector between the two radii).
+    The same holds at \(B\). Replacing the arc by its chord therefore
+    increases both angles and leaves the angle at zero unchanged.
+    The resulting Euclidean triangle has angle sum \(\pi\).
+\end{snippetproof}
+
+\begin{snippetexample}{poincare-disk-ideal-triangles}{Limiting triangles}
+    Shrink a fixed configuration of three distinct points on the unit
+    circle towards zero by a common factor \(r\). As \(r\to0\), each side
+    becomes nearly straight on the scale of the triangle, so the sum
+    tends to \(\pi\). As \(r\to1\), the two sides at each vertex approach
+    the same inward normal direction. All three angles tend to zero.
+    The two drawings show these limiting \emph{ideal triangles}.
+\[
+\begin{tikzpicture}[scale=0.9, line cap=round, line join=round]
+
+    \colorlet{bordodisco}{blue!70!black}
+    \colorlet{geod}{red!80!black}
+    \colorlet{tratteggio}{blue!45}
+
+    %==================================================
+    % TRIANGOLO CON UN LATO DRITTO
+    %==================================================
+    \begin{scope}[shift={(0,0)}]
+        \def\R{2.4}
+
+        \node at (0,2.9) {One diameter};
+
+        % Vertici ideali
+        \coordinate (A) at (-\R,0);
+        \coordinate (B) at ( \R,0);
+        \coordinate (C) at (0,-\R);
+
+        % Bordo del disco
+        \draw[bordodisco, thick] (0,0) circle[radius=\R];
+
+        % Tratteggio interno, ritagliato nel triangolo
+        \begin{scope}
+            \clip
+                (A) -- (B)
+                arc[start angle=90, end angle=180, radius=\R]
+                arc[start angle=0, end angle=90, radius=\R]
+                -- cycle;
+
+            \foreach \x in {-2.2,-1.9,-1.6,-1.3,-1.0,-0.7,-0.4,-0.1,0.2,0.5,0.8,1.1,1.4} {
+                \draw[tratteggio, thin] (\x,0.15) -- ({\x+0.85},-2.35);
+            }
+        \end{scope}
+
+        % Lati geodetici
+        \draw[geod, thick] (A) -- (B);
+
+        \draw[geod, thick]
+            (A) arc[start angle=90, end angle=0, radius=\R];
+
+        \draw[geod, thick]
+            (B) arc[start angle=90, end angle=180, radius=\R];
+
+        % Bordo del disco sopra tutto
+        \draw[bordodisco, thick] (0,0) circle[radius=\R];
+    \end{scope}
+
+
+    %==================================================
+    % TRIANGOLO CON TRE LATI CURVI
+    %==================================================
+    \begin{scope}[shift={(6.4,0)}]
+        \def\R{2.4}
+        \def\rho{4.15692194}
+
+        \node at (0,2.9) {Three curved sides};
+
+        % Vertici ideali
+        \coordinate (A) at (90:\R);
+        \coordinate (B) at (210:\R);
+        \coordinate (C) at (330:\R);
+
+        % Bordo del disco
+        \draw[bordodisco, thick] (0,0) circle[radius=\R];
+
+        % Tratteggio interno, ritagliato nel triangolo
+        \begin{scope}
+            \clip
+                (A)
+                arc[start angle=0, end angle=-60, radius=\rho]
+                arc[start angle=120, end angle=60, radius=\rho]
+                arc[start angle=240, end angle=180, radius=\rho]
+                -- cycle;
+
+            \foreach \y in {-1.15,-0.9,-0.65,-0.4,-0.15,0.1,0.35,0.6,0.85,1.1,1.35} {
+                \draw[tratteggio, thin] (-1.55,\y) -- (1.55,{\y-0.35});
+            }
+        \end{scope}
+
+        % Lati geodetici curvi
+        \draw[geod, thick]
+            (A) arc[start angle=0, end angle=-60, radius=\rho];
+
+        \draw[geod, thick]
+            (B) arc[start angle=120, end angle=60, radius=\rho];
+
+        \draw[geod, thick]
+            (C) arc[start angle=240, end angle=180, radius=\rho];
+
+        % Bordo del disco sopra tutto
+        \draw[bordodisco, thick] (0,0) circle[radius=\R];
+    \end{scope}
+
+\end{tikzpicture}
+\]
+\end{snippetexample}
+
+\begin{snippet}{triangle-angle-sum-comparison}
+    For ordinary nondegenerate triangles with the usual choice of interior,
+    the angle sum distinguishes the three geometries.
+    \[
+        \begin{array}{c|c}
+            \text{Geometry}&\alpha+\beta+\gamma\\\hline
+            \text{Spherical}&>\pi\\
+            \text{Euclidean}&=\pi\\
+            \text{Hyperbolic}&<\pi
+        \end{array}
+    \]
+\end{snippet}
+
+\begin{snippetproposition}{hyperbolic-triangle-angle-range}{Realizing every angle sum}
+    Every \(S\in(0,\pi)\) is the angle sum of an equilateral hyperbolic triangle.
+\end{snippetproposition}
+
+\begin{snippetproof}{hyperbolic-triangle-angle-range-proof}{hyperbolic-triangle-angle-range}{A symmetric family in the disk}
+    For \(0<r<1\) take the vertices
+    \[
+        p_1=r,\qquad p_2=re^{2\pi i/3},\qquad p_3=re^{4\pi i/3}.
+    \]
+    Rotation through \(2\pi/3\) preserves \(g_D\) and permutes the vertices,
+    so all three sides have equal length and all three angles equal
+    \(\alpha(r)\).
+
+    A circle of center \(C\) and radius \(\rho\) orthogonal to the unit
+    circle satisfies \(|C|^2=1+\rho^2\). For any vertex \(p\) on it,
+    expanding \(|p-C|^2=\rho^2\) yields
+    \(2\Re(p\bar C)=1+r^2\). At \(p_1\) this fixes
+    \(\Re C=A=(1+r^2)/(2r)\). Substitution of \(p_2\) and \(p_3\)
+    respectively gives the two centers
+    \[
+        C_+=A(1+i\sqrt3),\qquad C_-=A(1-i\sqrt3).
+    \]
+    The radii at \(p_1\) are \((r-A)\mp i\sqrt3 A\).
+    Rotate them in opposite directions by a right angle to obtain
+    tangents pointing towards the other vertices,
+    \[
+        v_\pm=(-\sqrt3 A,\ \pm(A-r)).
+    \]
+    By conformality the Euclidean angle between these vectors is the
+    interior angle. Hence
+    \[
+        \cos\alpha(r)=\frac{3A^2-(r-A)^2}{3A^2+(r-A)^2}
+        =\frac{1+4r^2+r^4}{2(1+r^2+r^4)}.
+    \]
+    The cosine tends to \(1/2\) as \(r\to0^+\) and to \(1\) as
+    \(r\to1^-\). Thus the continuous sum \(3\alpha(r)\) tends to
+    \(\pi\) and \(0\), respectively. The intermediate value theorem
+    gives every prescribed sum in between.
+\end{snippetproof}
+
+\end{document}

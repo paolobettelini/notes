@@ -1,0 +1,175 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz,graphicx}
+\usetikzlibrary{cd,arrows.meta}
+\begin{document}
+\id{upper-half-plane-geodesics}
+\genpage
+
+\section{Vertical segments and distance}
+
+\begin{snippetproposition}{half-plane-vertical-distance}{Distance along a vertical line}
+    In the upper half-plane with metric \(g_H=|dz|^2/(\Im z)^2\),
+    let \(P=x_0+i\alpha\) and \(Q=x_0+i\beta\), with \(0<\alpha<\beta\).
+    The vertical segment minimizes length and
+    \[
+        d_H(P,Q)=\log\frac{\beta}{\alpha}.
+    \]
+    The curve \(s\mapsto x_0+ie^s\) is a unit-speed geodesic on \(\realnumbers\).
+\end{snippetproposition}
+
+\begin{snippetproof}{half-plane-vertical-distance-proof}{half-plane-vertical-distance}{Logarithmic height}
+    Using height as parameter, the vertical segment has length
+    \(\integral[\alpha][\beta][1/t][t]=\log(\beta/\alpha)\).
+    For any piecewise smooth path \(\eta=x+iy\) from \(P\) to \(Q\),
+    \begin{align*}
+        L_{g_H}(\eta)
+        &=\int_a^b\frac{\sqrt{\dot x^2+\dot y^2}}{y}\,\mathrm dt
+        \geq\int_a^b\frac{|\dot y|}{y}\,\mathrm dt\\
+        &\geq|\log y(b)-\log y(a)|=\log(\beta/\alpha).
+    \end{align*}
+    Equality requires constant \(x\) and nondecreasing height.
+    Setting \(t=e^s\) makes the Euclidean speed equal to the height,
+    hence the hyperbolic speed is one. Every restriction to a compact
+    interval minimizes length, proving the geodesic claim.
+\end{snippetproof}
+
+\begin{snippetexample}{half-plane-oblique-segment}{The cost of horizontal motion}
+    Compare the vertical segment with a straight segment between the same
+    two heights, displaced horizontally by \(\delta\).
+    \[
+\begin{tikzpicture}[scale=1.0]
+\draw[->] (-0.4,0) -- (3.2,0) node[right] {\(\Re\)};
+\draw[->] (0,-0.2) -- (0,2.8) node[above] {\(\Im\)};
+\coordinate (P) at (0,0.7);
+\coordinate (Q) at (0,2.2);
+\coordinate (R) at (2.2,2.2);
+\draw[very thick] (P) -- (Q);
+\draw[dashed] (Q) -- (R);
+\draw[thick] (P) -- (R);
+\fill (P) circle (1.2pt) node[left] {\(\alpha i\)};
+\fill (Q) circle (1.2pt) node[left] {\(\beta i\)};
+\fill (R) circle (1.2pt) node[right] {\(\delta+\beta i\)};
+\end{tikzpicture}
+    \]
+    For \(\alpha\le t\le\beta\), write
+    \[
+        \sigma(t)=\frac{\delta(t-\alpha)}{\beta-\alpha}+it,\qquad
+        |\sigma'(t)|=\sqrt{1+\left(\frac{\delta}{\beta-\alpha}\right)^2}.
+    \]
+    Since \(\Im\sigma(t)=t\), we obtain
+    \[
+        L_{g_H}(\sigma)=
+        \sqrt{1+\left(\frac{\delta}{\beta-\alpha}\right)^2}
+        \log\frac{\beta}{\alpha}\geq\log\frac{\beta}{\alpha}.
+    \]
+    This also gives a polygonal proof of the distance bound. For successive
+    vertex heights \(y_0,\ldots,y_n\), summing over the edges gives
+    \[
+        L_{g_H}\geq\sum_{j=0}^{n-1}|\log y_{j+1}-\log y_j|
+        \geq|\log y_n-\log y_0|.
+    \]
+    Horizontal edges contribute zero to the lower bound. For a piecewise
+    \(C^1\) path on a compact interval, take inscribed polygons including
+    every breakpoint. As the mesh tends to zero, the chord velocities
+    converge uniformly away from the vertices on each smooth piece,
+    since they are averages of the uniformly continuous velocity.
+    Heights converge uniformly and stay bounded away from zero, so the
+    hyperbolic lengths converge as well.
+\end{snippetexample}
+
+\section{Classification and symmetry}
+
+\begin{snippettheorem}{half-plane-geodesic-classification}{Geodesics of the upper half-plane}
+    The maximal nonconstant geodesics in \(H\) are the vertical half-lines
+    and the upper semicircles centered on the real axis, traversed at
+    constant hyperbolic speed. All are defined for every real time.
+\end{snippettheorem}
+
+\begin{snippetproof}{half-plane-geodesic-classification-proof}{half-plane-geodesic-classification}{Straightening a semicircle and matching initial data}
+    Vertical lines admit the unit-speed parametrization \(x_0+ie^s\).
+    For \(a\in\realnumbers\), \(R>0\), the isometry
+    \[
+        h(z)=\frac{z-a-R}{z-a+R},\qquad
+        h(a+Re^{it})=i\tan(t/2),\quad 0<t<\pi,
+    \]
+    takes the entire upper semicircle to the positive imaginary axis.
+    Thus \(h^{-1}(ie^s)\) parametrizes it at unit speed for all real \(s\).
+
+    Given \(p=x+iy\) and nonzero initial velocity \(v=u+iw\), a vertical
+    line works exactly when \(u=0\). Otherwise the radius must satisfy
+    \[
+        (x-a)u+yw=0,\qquad a=x+\frac{yw}{u},\qquad R=|p-a|.
+    \]
+    This determines a unique semicircle. Shift the unit-speed parameter
+    to start at \(p\), choose its orientation and rescale it by \(|v|/y\).
+    Uniqueness for the geodesic equation now gives the entire maximal
+    solution. Zero initial velocity gives a constant curve.
+\end{snippetproof}
+
+\begin{snippet}{half-plane-geodesic-picture}
+    Each curve meets the real axis at right angles in the Euclidean picture.
+    \[
+    \resizebox{0.95\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,line cap=round,line join=round]
+    \fill[orange!18] (-0.3,-0.05) rectangle (7.6,2.95);
+
+    \draw[thick,->] (0,0) -- (7.8,0) node[below right] {\(\Re\)};
+
+    \draw[thick,->] (2.25,0) -- (2.25,2.5) node[above] {\(\Im\)};
+    \draw[thick,->] (3.55,0) -- (3.55,2.65) node[above right] {\(H\)};
+
+    \draw[thick] (0.55,0) arc[start angle=180,end angle=0,radius=0.45];
+    \draw[thick] (4.45,0) arc[start angle=180,end angle=0,radius=1.25];
+
+    \draw[thick] (4.45,0) -- (4.45,0.18) -- (4.63,0.18) -- (4.63,0);
+
+    \draw[thick] (6.95,0) -- (6.95,0.18) -- (6.77,0.18) -- (6.77,0);
+
+    \node[anchor=west] at (8.6,1.75)
+        {\(g_H=\dfrac{|dz|^2}{(\Im z)^2}\)};
+\end{tikzpicture}
+    }
+    \]
+\end{snippet}
+
+\begin{snippetproposition}{half-plane-geodesic-transitivity}{Transitivity on geodesics}
+    The group \(\operatorname{PSL}(2,\realnumbers)\) acts transitively on
+    the images of nonconstant maximal geodesics of \(H\).
+\end{snippetproposition}
+
+\begin{snippetproof}{half-plane-geodesic-transitivity-proof}{half-plane-geodesic-transitivity}{Translation and inversion}
+    Here is another way to straighten a semicircle. Translate one endpoint
+    to zero, giving \(|z-c|^2=c^2\) for a nonzero real \(c\).
+    The map \(w=-1/z\) has matrix
+    \(\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\)
+    of determinant one. Substitution gives
+    \begin{align*}
+        |z-c|^2=c^2
+        &\iff z\bar z-cz-c\bar z=0\\
+        &\iff \frac1{|w|^2}+\frac c w+\frac c{\bar w}=0\\
+        &\iff 1+c(w+\bar w)=0\\
+        &\iff \Re w=-\frac1{2c}.
+    \end{align*}
+    A real translation takes this vertical line to the imaginary axis.
+    For a vertical geodesic the translation alone suffices.
+    If \(h_1,h_2\) take the two given geodesics to the axis, then
+    \(h_2^{-1}\circ h_1\) takes the first onto the second.
+\end{snippetproof}
+
+\section{Returning to the disk}
+
+\includesnpt{poincare-disk-geodesics}
+
+\begin{snippetproof}{disk-geodesics-cayley-proof}{poincare-disk-geodesics}{An alternative proof via the upper half-plane}
+    The isometry \(\varphi(z)=i(1-z)/(1+z)\) carries geodesics between
+    the two models. As a Möbius transformation it preserves generalized
+    circles and sends the unit circle to \(\realnumbers\cup\set{\infty}\),
+    with \(-1\) mapping to infinity. Wherever the value is finite,
+    \(d\varphi_z(v)=\varphi'(z)v\) is a rotation followed by a positive
+    dilation. At the pole use the coordinate \(1/\varphi\) instead.
+    Thus orthogonality is preserved even there. Pulling back the vertical
+    lines and semicircles gives precisely the diameters and orthogonal
+    circular arcs in the disk.
+\end{snippetproof}
+
+\end{document}

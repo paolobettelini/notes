@@ -1,0 +1,103 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd}
+\begin{document}
+\id{lie-bracket-identities}
+\genpage
+
+\section{Lie bracket identities}
+
+\begin{snippetproposition}{vector-field-bracket-leibniz}{Two product rules}
+    For smooth vector fields \(X,Y\) and smooth functions \(f,g\),
+    \begin{align*}
+        [X,Y](fg)&=[X,Y](f)g+f[X,Y](g),\\
+        [Y,X]&=-[X,Y],\\
+        [X,fY]&=X(f)Y+f[X,Y].
+    \end{align*}
+\end{snippetproposition}
+
+\begin{snippetproof}{vector-field-bracket-leibniz-proof}{vector-field-bracket-leibniz}{Cancellation of mixed terms}
+    Apply each derivation twice in the indicated order.
+    \begin{align*}
+        X(Y(fg))&=X(Y(f))g+Y(f)X(g)\\
+            &\quad+X(f)Y(g)+fX(Y(g)),\\
+        Y(X(fg))&=Y(X(f))g+X(f)Y(g)\\
+            &\quad+Y(f)X(g)+fY(X(g)).
+    \end{align*}
+    Subtraction cancels both mixed terms. Thus the commutator is a derivation,
+    giving another way to see why it defines a vector field.
+    Interchanging the two operators changes the sign. Finally,
+    \begin{align*}
+        [X,fY](g)&=X(fY(g))-fY(X(g))\\
+        &=X(f)Y(g)+f[X,Y](g).
+    \end{align*}
+    Since \(g\) was arbitrary, the last equality holds as an identity of operators.
+\end{snippetproof}
+
+\begin{snippetproposition}{vector-field-bracket-jacobi}{Jacobi identity}
+    For smooth vector fields \(X,Y,Z\),
+    \[
+        [X,[Y,Z]]=[[X,Y],Z]+[Y,[X,Z]].
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{vector-field-bracket-jacobi-proof}{vector-field-bracket-jacobi}{Composition of derivations}
+    Write \(XYZ\) for the operator sending \(f\) to \(X(Y(Z(f)))\).
+    Expanding the right side gives
+    \begin{align*}
+        [[X,Y],Z]&=XYZ-YXZ-ZXY+ZYX,\\
+        [Y,[X,Z]]&=YXZ-YZX-XZY+ZXY.
+    \end{align*}
+    Adding leaves \(X(YZ-ZY)-(YZ-ZY)X\), as claimed.
+    By antisymmetry this also reads
+    \[
+        [X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0.
+    \]
+\end{snippetproof}
+
+\begin{snippetproposition}{rotation-field-bracket}{Infinitesimal rotations}
+    Associate to \(v\in\realnumbers^3\) the field \(\psi(v)(p)=p\times v\).
+    This linear map is injective and
+    \[
+        [\psi(v),\psi(w)]=\psi(v\times w).
+    \]
+\end{snippetproposition}
+
+\begin{snippetproof}{rotation-field-bracket-proof}{rotation-field-bracket}{Computing on the coordinate axes}
+    At \(p=(x,y,z)\) the field is
+    \[
+        (yv_3-zv_2)\partial_x+(zv_1-xv_3)\partial_y
+        +(xv_2-yv_1)\partial_z.
+    \]
+    Its coefficients are linear in \(v\) and can vanish identically only if
+    \(v_1=v_2=v_3=0\). Put \(X_i=\psi(e_i)\). Then
+    \begin{align*}
+        X_1&=z\partial_y-y\partial_z,\\
+        X_2&=-z\partial_x+x\partial_z,\\
+        X_3&=y\partial_x-x\partial_y.
+    \end{align*}
+    Apply the commutator to the coordinate functions.
+    \[
+        [X_1,X_2](x)=X_1(-z)=y,\qquad
+        [X_1,X_2](y)=-X_2(z)=-x,
+    \]
+    and \([X_1,X_2](z)=X_1(x)+X_2(y)=0\).
+    Hence \([X_1,X_2]=X_3\). Cyclic permutation gives
+    \([X_2,X_3]=X_1\) and \([X_3,X_1]=X_2\).
+    Antisymmetry and bilinearity now give the formula for every pair.
+    Choosing \(v\times p\) instead would introduce a minus sign.
+\end{snippetproof}
+
+\includesnpt{cross-product-jacobi}
+
+\begin{snippetproof}{cross-product-via-rotation-fields-proof}{cross-product-jacobi}{Transport through the rotation fields}
+    Write \(U=\psi(u),V=\psi(v),W=\psi(w)\). Then
+    \begin{align*}
+        \psi(u\times(v\times w))&=[U,[V,W]]\\
+        &=[[U,V],W]+[V,[U,W]]\\
+        &=\psi((u\times v)\times w)+\psi(v\times(u\times w)).
+    \end{align*}
+    Apply linearity and injectivity of \(\psi\).
+\end{snippetproof}
+
+\end{document}

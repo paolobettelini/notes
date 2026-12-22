@@ -1,0 +1,113 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd,arrows.meta}
+\begin{document}
+\id{riemannian-metrics}
+\genpage
+
+\section{Riemannian metrics}
+
+\begin{snippetdefinition}{riemannian-metric-definition}{Riemannian metric}
+    A \emph{Riemannian metric} on a smooth manifold \(X\) assigns an
+    \innerproduct \(g_x\colon T_{X,x}\times T_{X,x}\fromto\realnumbers\)
+    to each point \(x\), smoothly in \(x\). For every parametrization
+    \(\varphi\colon\Omega\fromto U\) and \(x=\varphi(z)\), set
+    \[
+        \partial_i^\varphi|_x=(\mathrm d\varphi)_z e_i,\qquad
+        (g_\varphi)_{ij}(z)=g_x(\partial_i^\varphi|_x,\partial_j^\varphi|_x).
+    \]
+    Smoothness means that these coefficients are smooth functions on \(\Omega\).
+    The pair \((X,g)\) is a \emph{Riemannian manifold}.
+\end{snippetdefinition}
+
+\begin{snippetdefinition}{pseudo-riemannian-metric-definition}{Pseudo-Riemannian metric}
+    A \emph{pseudo-Riemannian metric} is a smooth field of symmetric
+    nondegenerate bilinear forms on the tangent spaces. Nondegeneracy means
+    that \(g_x(v,w)=0\) for every \(w\) implies \(v=0\).
+    Positive definiteness gives the Riemannian case. An indefinite metric
+    can admit nonzero \(v\) with \(g_x(v,v)=0\).
+\end{snippetdefinition}
+
+\begin{snippetexercise}{euclidean-metric-check}{Euclidean space}
+    Identify each tangent space of \(\realnumbers^n\) with \(\realnumbers^n\).
+    Verify that \(g_x(v,w)=\sum_{i=1}^n v_iw_i\) is a Riemannian metric.
+\end{snippetexercise}
+
+\begin{snippetsolution}{euclidean-metric-check-sol}{The coordinate matrix}
+    In Cartesian coordinates the matrix is the constant identity.
+    The pairing is symmetric and \(g_x(v,v)=\sum_i v_i^2>0\) for \(v\ne0\).
+    In any other chart the coordinate vectors depend smoothly on the parameters,
+    so their pairwise dot products are smooth too.
+\end{snippetsolution}
+
+\begin{snippetexercise}{minkowski-metric-check}{Minkowski space}
+    In the coordinate order \((t,x,y,z)\), classify the metric
+    \[
+        g_M(v,w)=v^{\mathsf T}\operatorname{diag}(-1,1,1,1)w
+        =-v_tw_t+v_xw_x+v_yw_y+v_zw_z.
+    \]
+    Describe the vectors of squared length zero.
+\end{snippetexercise}
+
+\begin{snippetsolution}{minkowski-metric-check-sol}{The light cone}
+    The constant symmetric matrix has determinant \(-1\), hence is
+    nondegenerate. Its values on the time and space axes have opposite signs,
+    so the metric is pseudo-Riemannian and indefinite. Its light cone is
+    \[
+        -v_t^2+v_x^2+v_y^2+v_z^2=0.
+    \]
+    For instance \((1,1,0,0)\) is null but pairs to \(-1\) with the time
+    basis vector. In the slice \(v_y=v_z=0\), the lines \(v_x=\pm v_t\)
+    separate timelike vectors of negative square from spacelike vectors
+    of positive square.
+\begin{center}
+\begin{tikzpicture}[scale=1.2,>=Stealth]
+    \fill[yellow!35] (-2.0,-0.62)--(0,0)--(-2.0,0.62)--cycle;
+    \fill[yellow!35] (2.0,-0.62)--(0,0)--(2.0,0.62)--cycle;
+    \fill[cyan!18] (-0.62,1.55)--(0,0)--(0.62,1.55)--cycle;
+    \fill[cyan!18] (-0.62,-1.55)--(0,0)--(0.62,-1.55)--cycle;
+
+    \draw[->,thick] (-2.25,0)--(2.35,0) node[right] {\(v_t\)};
+    \draw[->,thick] (0,-1.7)--(0,1.8) node[above] {\(v_x\)};
+    \draw[thick] (-1.55,-1.25)--(1.55,1.25);
+    \draw[thick] (-1.55,1.25)--(1.55,-1.25);
+
+    \node[above left] at (-1.05,1.18) {spacelike};
+    \node[above right] at (1.02,0.58) {timelike};
+    \node[left] at (-1.25,0.16) {timelike};
+\end{tikzpicture}
+\end{center}
+\end{snippetsolution}
+
+\begin{snippetdefinition}{chart-induced-riemannian-metric}{Metric from a chart}
+    A parametrization \(\varphi\colon\Omega\fromto U\) defines a metric
+    \(g^\varphi\) on \(U\) by declaring its coordinate frame orthonormal.
+    Equivalently, transport the Euclidean metric by the coordinate map
+    \(\varphi^{-1}\). For \(v=\sum_i\lambda_i\partial_i^\varphi\) and
+    \(w=\sum_i\mu_i\partial_i^\varphi\),
+    \[
+        g^\varphi_x(v,w)=\sum_i\lambda_i\mu_i,\qquad
+        g^\varphi_x(v,v)=\sum_i\lambda_i^2.
+    \]
+    The latter is positive for \(v\ne0\). This choice depends on the chart.
+\end{snippetdefinition}
+
+\begin{snippettheorem}{riemannian-metric-existence}{Existence of Riemannian metrics}
+    Every smooth manifold admits a Riemannian metric.
+\end{snippettheorem}
+
+\begin{snippetproof}{riemannian-metric-existence-proof}{riemannian-metric-existence}{Averaging local inner products}
+    Take a smooth partition of unity \((\lambda_i)\) subordinate to chart
+    images \(U_i\). On \(U_i\) use the chart metric \(g^{\varphi_i}\).
+    Extend each \(\lambda_i g^{\varphi_i}\) by zero outside \(U_i\).
+    The extension is smooth because the support of the weight lies in \(U_i\).
+    The locally finite sum \(g=\sum_i\lambda_i g^{\varphi_i}\) is smooth
+    and symmetric. For \(0\ne v\in T_{X,x}\),
+    \[
+        g_x(v,v)=\sum_{i:x\in U_i}\lambda_i(x)g^{\varphi_i}_x(v,v)>0,
+    \]
+    since every summand is nonnegative and some weight is positive.
+    Different choices generally yield different metrics.
+\end{snippetproof}
+
+\end{document}

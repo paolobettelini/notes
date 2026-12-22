@@ -1,0 +1,120 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini}
+\begin{document}
+\id{tangent-spaces}
+\genpage
+
+\section{Tangent spaces and derivations}
+
+\begin{snippetdefinition}{point-derivation-definition}{Derivation at a point}
+    For a smooth manifold \(X\) and \(p\in X\), a \emph{derivation at \(p\)}
+    is an \(\realnumbers\)-linear map \(\delta\colon C^\infty_{X,p}\fromto\realnumbers\)
+    satisfying the Leibniz rule
+    \[
+        \delta([f][g])=\delta([f])g(p)+f(p)\delta([g]).
+    \]
+\end{snippetdefinition}
+
+\begin{snippetdefinition}{tangent-space-definition}{Tangent space}
+    The \emph{tangent space} of \(X\) at \(p\) is the real \vectorspace
+    \[
+        T_{X,p}=\{\delta\colon C^\infty_{X,p}\fromto\realnumbers
+        \suchthat \delta\text{ is a derivation at }p\}.
+    \]
+    Its elements are the \emph{tangent vectors} at \(p\).
+\end{snippetdefinition}
+
+\begin{snippet}{tangent-vector-interpretation}
+    A tangent vector acts on each smooth observable \(f\) by measuring
+    its instantaneous rate of change in a given direction. Passing to the
+    germ records exactly the local information available to this operator.
+    The definition works without choosing an ambient Euclidean space.
+\end{snippet}
+
+\begin{snippetproposition}{point-derivation-properties}{Linear combinations and constants}
+    Derivations at \(p\) are closed under real linear combinations.
+    Each derivation annihilates constant germs and products of two germs
+    vanishing at \(p\).
+\end{snippetproposition}
+
+\begin{snippetproof}{point-derivation-properties-proof}{point-derivation-properties}{Applying the product rule}
+    For \(\eta=a\delta+b\varepsilon\), linearity is immediate.
+    Adding the two weighted Leibniz identities gives
+    \(\eta([fg])=\eta([f])g(p)+f(p)\eta([g])\).
+    In particular,
+    \[
+        \delta([1])=\delta([1][1])=2\delta([1]),\qquad
+        \delta([c])=c\,\delta([1])=0.
+    \]
+    If \(f(p)=g(p)=0\), both terms of the Leibniz rule vanish.
+\end{snippetproof}
+
+\section{Open subsets of Euclidean space}
+
+\begin{snippetlemma}{smooth-hadamard-lemma}{Hadamard's lemma}
+    Let \(U\subseteq\realnumbers^n\) be open and star-shaped about \(p\).
+    For every smooth \function \(f\colon U\fromto\realnumbers\) there exist
+    smooth functions \(g_i\) on \(U\) such that
+    \[
+        f(x)=f(p)+\sum_{i=1}^n(x_i-p_i)g_i(x),\qquad
+        g_i(p)=\frac{\partial f}{\partial x_i}(p).
+    \]
+\end{snippetlemma}
+
+\begin{snippetproof}{smooth-hadamard-lemma-proof}{smooth-hadamard-lemma}{Integrating along a segment}
+    Star-shapedness keeps \(p+t(x-p)\) in \(U\) for \(0\le t\le1\).
+    By the fundamental theorem of calculus and the chain rule,
+    \begin{align*}
+        f(x)-f(p)&=\int_0^1\frac{d}{dt}f(p+t(x-p))\,dt\\
+        &=\sum_{i=1}^n(x_i-p_i)\int_0^1
+            \frac{\partial f}{\partial x_i}(p+t(x-p))\,dt.
+    \end{align*}
+    Take the last integral as \(g_i(x)\). All derivatives in \(x\) may be
+    taken under the integral since the integrand is smooth and the parameter
+    interval compact. At \(x=p\) the integrand is constant in \(t\).
+    At the origin this gives \(f(x)=f(0)+\sum_i x_i g_i(x)\) with
+    \(g_i(x)=\int_0^1(\partial_i f)(tx)\,dt\).
+\end{snippetproof}
+
+\begin{snippetproposition}{euclidean-tangent-basis}{Coordinate derivations}
+    Let \(X\subseteq\realnumbers^n\) be open and \(p\in X\). The operators
+    \[
+        \partial_i|_p([f])=\frac{\partial f}{\partial x_i}(p),
+        \qquad 1\le i\le n,
+    \]
+    form a \basis of \(T_{X,p}\). The map
+    \(v\mapsto\partial_v|_p=\sum_i v_i\partial_i|_p\)
+    identifies \(\realnumbers^n\) canonically with \(T_{X,p}\).
+\end{snippetproposition}
+
+\begin{snippetproof}{euclidean-tangent-basis-proof}{euclidean-tangent-basis}{Testing a derivation on coordinates}
+    Representatives agreeing near \(p\) have the same partial derivatives there.
+    Linearity and the ordinary product rule make each operator a derivation.
+    For the coordinate functions \(x_j\),
+    \[
+        \partial_i|_p([x_j])=\delta_{ij},\qquad
+        \left(\sum_i a_i\partial_i|_p\right)([x_j])=a_j.
+    \]
+    Thus the operators are \linearlyindependent.
+
+    Given \(\delta\in T_{X,p}\), set \(a_i=\delta([x_i])\).
+    Restrict a representative of \([f]\) to an open ball about \(p\)
+    and apply Hadamard's lemma. By the Leibniz rule,
+    \begin{align*}
+        \delta([f])&=\delta([f(p)])+\sum_i\delta([g_i][x_i-p_i])\\
+        &=\sum_i\bigl((p_i-p_i)\delta([g_i])+g_i(p)\delta([x_i-p_i])\bigr)\\
+        &=\sum_i a_i g_i(p)=\sum_i a_i\frac{\partial f}{\partial x_i}(p).
+    \end{align*}
+    Hence \(\delta=\sum_i a_i\partial_i|_p\), proving spanning and the isomorphism.
+\end{snippetproof}
+
+\begin{snippet}{tangent-vector-directional-derivative}
+    The chain rule along the line \(t\mapsto p+tv\) gives the geometric
+    meaning of this identification
+    \[
+        \partial_v|_p([f])=\sum_i v_i\frac{\partial f}{\partial x_i}(p)
+        =\left.\frac{d}{dt}f(p+tv)\right|_{t=0}.
+    \]
+\end{snippet}
+
+\end{document}

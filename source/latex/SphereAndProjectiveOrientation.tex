@@ -1,0 +1,112 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd}
+\begin{document}
+\id{sphere-and-projective-orientation}
+\genpage
+
+\section{Orientation of spheres and real projective spaces}
+
+\begin{snippetproposition}{mobius-loop-orientation}{The central loop of the Möbius strip}
+    Neither the Möbius strip nor its interior is orientable.
+    Consequently \(\mathbb P^2(\realnumbers)\) is nonorientable.
+\end{snippetproposition}
+
+\begin{snippetproof}{mobius-loop-orientation-proof}{mobius-loop-orientation}{Following a frame through the identification}
+    In the rectangle \([0,1]\times[-1,1]\) identify \((0,u)\sim(1,-u)\).
+    Along the central loop \(\gamma(t)=[(t,0)]\) follow the coordinate frame
+    \(B(t)=(\partial_t,\partial_u)\). The blue arrows indicate the gluing.
+    The dashed red arrow shows the returning transverse vector at the starting point.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+    \draw (0,-1) rectangle (6,1);
+    \draw[->,thick,blue] (0,-1)--(0,1);
+    \draw[->,thick,blue] (6,1)--(6,-1);
+    \draw[dashed] (0,0)--(6,0);
+    \foreach \a in {0.3,2.7,5.1}{
+        \draw[->,thick] (\a,0)--++(.65,0);
+        \draw[->,thick,red] (\a,0)--++(0,.7);
+    }
+    \draw[->,thick,dashed,red] (.3,0)--(.3,-.7);
+    \node[below] at (0,-1) {$t=0$};
+    \node[below] at (6,-1) {$t=1$};
+\end{tikzpicture}
+\end{center}
+
+    In coordinates near the seam the gluing is \((t,u)\mapsto(t-1,-u)\).
+    Thus, expressed at \(\gamma(0)\),
+    \[
+        B(1)=(\partial_t,-\partial_u)
+            =B(0)\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+    \]
+    The determinant is negative. The entire loop lies in the interior,
+    so even the interior fails the moving frame test.
+    In the disk model of the projective plane, identify antipodal points
+    on the boundary. The collar \(1/2<\|x\|\le1\) becomes an open Möbius strip.
+    Indeed, following the boundary through half a turn closes the central loop
+    and interchanges the two sides of the collar in the quotient.
+    An orientation would restrict to this open subset, a contradiction.
+\end{snippetproof}
+
+\begin{snippetproposition}{sphere-orthogonal-orientation}{Antipodal map and equatorial reflection}
+    Orient \(S^n\), \(n\ge1\), by appending \(x\) to a tangent frame at \(x\).
+    The maps
+    \[
+        A(x)=-x,\qquad R(x)=(x_1,\ldots,x_n,-x_{n+1})
+    \]
+    have degrees \((-1)^{n+1}\) and \(-1\), respectively.
+    Thus \(A\) preserves orientation \ifandonlyif \(n\) is odd,
+    while \(R\) always reverses orientation.
+\end{snippetproposition}
+
+\begin{snippetproof}{sphere-orthogonal-orientation-proof}{sphere-orthogonal-orientation}{Tracking the normal as well as the tangent frame}
+    For \(F(x)=\|x\|^2-1\), the gradient \(2x\) gives the stated convention.
+    An orthogonal map \(Q\) sends \(x^\perp\) to \((Qx)^\perp\).
+    The differential of its restriction acts by \(v\mapsto Qv\), so
+    \[
+        \det(Qv_1,\ldots,Qv_n,Qx)
+        =\det Q\cdot\det(v_1,\ldots,v_n,x).
+    \]
+    For \(A\) the image frame is \((-v_1,\ldots,-v_n,-x)\).
+    The last minus sign comes from comparing at the antipodal point.
+    For \(R\) only the last row of the ambient matrix changes sign.
+    Each map is a diffeomorphism, so a regular value has one preimage
+    and its local sign gives the degree.
+\end{snippetproof}
+
+\begin{snippettheorem}{real-projective-space-orientability}{Orientability of real projective space}
+    For \(n\ge1\), \(\mathbb P^n(\realnumbers)\) is orientable \ifandonlyif
+    \(n\) is odd. The zero-dimensional space is a point and is orientable.
+\end{snippettheorem}
+
+\begin{snippetproof}{real-projective-space-orientability-proof}{real-projective-space-orientability}{Descending an orientation through the double cover}
+    The covering \(p\colon S^n\fromto\mathbb P^n(\realnumbers)\),
+    \(p(x)=[x]\), satisfies \(p\circ A=p\). Hence
+    \[
+        (\mathrm dp)_{-x}\circ(\mathrm dA)_x=(\mathrm dp)_x.
+    \]
+    If the base is oriented, pull the orientation back through the isomorphisms
+    \((\mathrm dp)_x\). The identity forces \(A\) to preserve this orientation.
+    Since \(S^n\) is connected, changing its orientation reverses both the source
+    and target signs, leaving the sign of \(A\) unchanged. Thus \(n\) is odd.
+
+    Conversely, for odd \(n\), declare a frame \(B\) at \([x]\) positive when
+    \((\mathrm dp)_x^{-1}B\) is positive at \(x\). Its other lift is
+    \[
+        (\mathrm dp)_{-x}^{-1}B=(\mathrm dA)_x(\mathrm dp)_x^{-1}B,
+    \]
+    which has the same sign. On each evenly covered neighborhood a local
+    inverse of \(p\) supplies the lift smoothly, giving an orientation.
+\end{snippetproof}
+
+\begin{snippettheorem}{smale-sphere-eversion}{Sphere eversion}
+    There is a smooth family of immersions
+    \(\sigma_t\colon S^2\fromto\realnumbers^3\), \(0\le t\le1\), with
+    \(\sigma_0(x)=x\) and \(\sigma_1(x)=-x\).
+    Throughout this regular homotopy \((\mathrm d\sigma_t)_x\) is injective.
+    Self-intersections are allowed. The initial and final parametrizations
+    of the same sphere induce opposite orientations.
+\end{snippettheorem}
+
+\end{document}

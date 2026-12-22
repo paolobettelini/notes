@@ -1,0 +1,128 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd}
+\begin{document}
+\id{smooth-bump-functions}
+\genpage
+
+\section{Smooth bump functions}
+
+\begin{snippetlemma}{smooth-cube-bump}{A smooth cutoff on a cube}
+    There is a smooth \(\tau\colon\realnumbers^n\fromto[0,1]\) equal to one
+    on \([-1,1]^n\) with \(\operatorname{supp}\tau\subseteq[-2,2]^n\).
+\end{snippetlemma}
+
+\begin{snippetproof}{smooth-cube-bump-proof}{smooth-cube-bump}{From a flat function to a plateau}
+    Start with
+    \[
+        f(t)=\begin{cases}e^{-1/t}&t>0,\\0&t\le0.\end{cases}
+    \]
+    For \(t>0\), induction gives \(f^{(k)}(t)=P_k(1/t)e^{-1/t}\)
+    with \(P_0=1\) and \(P_{k+1}(s)=s^2(P_k(s)-P_k'(s))\).
+    Even after division by \(t\) this expression tends to zero at \(0^+\),
+    since the exponential dominates every polynomial. Thus all derivatives
+    at zero exist and vanish.
+    \begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+            \draw[->] (-0.8,0) -- (3.2,0);
+            \draw[->] (0,-0.1) -- (0,1.15);
+            \draw (-0.03,0) -- (0.03,0) node[below=4pt] {$0$};
+            \draw (1,-0.03) -- (1,0.03) node[below=4pt] {$1$};
+            \draw[dashed,thin] (0,1) -- (3,1);
+            \draw[thick] (-0.75,0) -- (0,0);
+            \draw[thick] plot[smooth] coordinates {
+                (0,0)
+                (0.12,0.01)
+                (0.25,0.04)
+                (0.45,0.12)
+                (0.7,0.24)
+                (1,0.37)
+                (1.4,0.52)
+                (1.9,0.66)
+                (2.5,0.77)
+                (3,0.83)
+            };
+            \node at (2.55,0.5) {$f$};
+        \end{tikzpicture}
+    \end{center}
+    At least one of \(t,1-t\) is positive, so the smooth function
+    \[
+        g(t)=\frac{f(t)}{f(t)+f(1-t)}
+    \]
+    lies in \([0,1]\). It vanishes for \(t\le0\) and equals one for \(t\ge1\).
+    \begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+            \draw[->] (-0.8,0) -- (2.4,0);
+            \draw[->] (0,-0.1) -- (0,1.15);
+            \draw (-0.03,0) -- (0.03,0) node[below=4pt] {$0$};
+            \draw (1,-0.03) -- (1,0.03) node[below=4pt] {$1$};
+            \draw[dashed,thin] (0,1) -- (2.2,1);
+            \draw[dashed,thin] (1,0) -- (1,1);
+            \draw[thick] (-0.75,0) -- (0,0);
+            \draw[thick] plot[smooth] coordinates {
+                (0,0)
+                (0.1,0.01)
+                (0.2,0.04)
+                (0.35,0.14)
+                (0.5,0.35)
+                (0.65,0.68)
+                (0.8,0.9)
+                (0.92,0.98)
+                (1,1)
+            };
+            \draw[thick] (1,1) -- (2.2,1);
+            \node at (1.75,0.78) {$g$};
+        \end{tikzpicture}
+    \end{center}
+    Multiply two oppositely directed steps to obtain
+    \(\sigma(t)=g(t+2)g(2-t)\). Both factors equal one for \(|t|\le1\),
+    and one factor vanishes whenever \(|t|\ge2\).
+    \begin{center}
+\begin{tikzpicture}[x=0.95cm,y=1cm,line cap=round,line join=round]
+            \draw[->] (-2.6,0) -- (2.6,0);
+            \draw[->] (0,-0.1) -- (0,1.15);
+            \draw (-2,-0.03) -- (-2,0.03) node[below=4pt] {$-2$};
+            \draw (-1,-0.03) -- (-1,0.03) node[below=4pt] {$-1$};
+            \draw (1,-0.03) -- (1,0.03) node[below=4pt] {$1$};
+            \draw (2,-0.03) -- (2,0.03) node[below=4pt] {$2$};
+            \draw[dashed,thin] (-2.2,1) -- (2.2,1);
+            \draw[dashed,thin] (-1,0) -- (-1,1);
+            \draw[dashed,thin] (1,0) -- (1,1);
+            \draw[thick] (-2.5,0) -- (-2,0);
+            \draw[thick] plot[smooth] coordinates {
+                (-2,0)
+                (-1.9,0.02)
+                (-1.75,0.1)
+                (-1.55,0.32)
+                (-1.35,0.68)
+                (-1.18,0.92)
+                (-1.05,0.99)
+                (-1,1)
+            };
+            \draw[thick] (-1,1) -- (1,1);
+            \draw[thick] plot[smooth] coordinates {
+                (1,1)
+                (1.05,0.99)
+                (1.18,0.92)
+                (1.35,0.68)
+                (1.55,0.32)
+                (1.75,0.1)
+                (1.9,0.02)
+                (2,0)
+            };
+            \draw[thick] (2,0) -- (2.5,0);
+            \node at (.250,0.78) {$\sigma$};
+        \end{tikzpicture}
+    \end{center}
+    Finally take \(\tau(x)=\prod_{a=1}^n\sigma(x_a)\).
+    All factors equal one on the inner cube. Outside the outer cube
+    at least one coordinate forces the product to vanish.
+\end{snippetproof}
+
+\begin{snippet}{translated-cube-bump}
+    If \(Q=c+[-r,r]^n\) with \(r>0\), then
+    \(\tau_Q(z)=\tau((z-c)/r)\) equals one on \(Q\) and has support
+    in the concentric cube \(\widetilde Q=c+[-2r,2r]^n\).
+\end{snippet}
+
+\end{document}

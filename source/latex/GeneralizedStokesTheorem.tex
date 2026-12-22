@@ -1,25 +1,75 @@
 \documentclass[preview]{standalone}
-
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{stellar}
-\usepackage{definitions}
-\usepackage{bettelini}
-
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\usetikzlibrary{cd}
 \begin{document}
-
 \id{generalized-stokes-theorem}
 \genpage
 
 \section{Generalized Stokes' theorem}
 
 \begin{snippettheorem}{generalized-stokes-theorem}{Generalized Stokes' theorem}
-    Let \(\Omega\) be an oriented \(n\)-dimensional manifold with boundary,
-    and let \(\omega\) be a differential \((n-1)\)-form that is compactly supported and has continuous derivatives on \(\Omega\).
-    Then:
+    Let \(X\) be an oriented smooth \(n\)-manifold with boundary, \(n\ge1\),
+    and let \(\iota\colon\partial X\hookrightarrow X\) denote inclusion.
+    For every compactly supported \(\mathcal C^1\) form \(\omega\) of degree
+    \(n-1\), with the outward-first orientation on the boundary,
     \[
-        \int_\Omega d\omega = \int_{\boundary[][\Omega]} \omega.
+        \int_X\mathrm d\omega=\int_{\partial X}\iota^*\omega.
     \]
 \end{snippettheorem}
+
+\begin{snippetproof}{generalized-stokes-theorem-proof}{generalized-stokes-theorem}{Reduction to the half-space}
+    Choose a smooth partition of unity subordinate to coordinate charts.
+    Use positive charts whenever possible. In dimension one a reversed
+    endpoint chart multiplies both integrals by the same sign.
+    The decomposition \(\omega=\sum_i\lambda_i\omega\) has only finitely
+    many nonzero terms. By linearity it suffices to prove the formula
+    for each \(\eta=\lambda_i\omega\). For its chart \(\varphi\colon\Omega\fromto U\),
+    \[
+        \int_X\mathrm d\eta=\int_{\Omega}\varphi^*(\mathrm d\eta)
+        =\int_{\Omega}\mathrm d(\varphi^*\eta).
+    \]
+    Restriction to the boundary commutes with pullback by the chart.
+    Since the pulled-back form has compact support inside \(\Omega\),
+    extend it by zero to the full model space, either \(\realnumbers^n\)
+    or \(\mathbb H^n\). In the latter case the extension is within the
+    half-space, so values on its boundary may be nonzero.
+
+    Write the resulting form as a sum of terms
+    \[
+        \omega_k=f_k\,\mathrm dx_1\wedge\cdots\wedge
+        \widehat{\mathrm dx_k}\wedge\cdots\wedge\mathrm dx_n.
+    \]
+    The hat denotes omission. Only the derivative in the missing direction
+    survives, and moving that differential into position gives
+    \[
+        \mathrm d\omega_k=(-1)^{k-1}\partial_k f_k\,
+        \mathrm dx_1\wedge\cdots\wedge\mathrm dx_n.
+    \]
+    On \(\realnumbers^n\), integrate first along the \(k\)-th coordinate.
+    For fixed remaining coordinates, compact support gives
+    \[
+        \int_{-\infty}^{+\infty}\partial_k f_k\,\mathrm dx_k
+        =f_k\big|_{x_k=+\infty}-f_k\big|_{x_k=-\infty}=0.
+    \]
+    Fubini gives zero for the full integral, matching the empty boundary.
+
+    On \(\mathbb H^n\), if \(k<n\) the \(x_k\)-line is still complete,
+    so the same calculation gives zero. The boundary pullback also vanishes
+    because \(\omega_k\) contains \(\mathrm dx_n\) and \(x_n\) is constant there.
+
+    Finally let \(k=n\), \(x'=(x_1,\ldots,x_{n-1})\). Fubini now gives
+    \begin{align*}
+        \int_{\mathbb H^n}\mathrm d\omega_n
+        &=(-1)^{n-1}\int_{\realnumbers^{n-1}}
+        \left(\int_0^\infty\partial_n f_n(x',t)\,\mathrm dt\right)\mathrm dx'\\
+        &=(-1)^{n-1}\int_{\realnumbers^{n-1}}
+            \big(0-f_n(x',0)\big)\,\mathrm dx'\\
+        &=(-1)^n\int_{\realnumbers^{n-1}}f_n(x',0)\,\mathrm dx'.
+    \end{align*}
+    The induced orientation on \(x_n=0\) differs from the standard coordinate
+    orientation by exactly \((-1)^n\). The last expression is therefore
+    the integral of the restricted form over the oriented boundary.
+    Summing the coordinate terms and the localized forms proves the theorem.
+\end{snippetproof}
 
 \end{document}

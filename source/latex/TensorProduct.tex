@@ -18,24 +18,24 @@
 \begin{snippetdefinition}{tensor-product-definition}{Tensor product}
     Let \(V_1, \cdots, V_n\) be \vectorspace[vector spaces]
     over a \field \(\mathbb F\). Then, their \emph{tensor product}
-    is defined as a \vectorspace over \(\mathbb F\) 
+    is defined as a \vectorspace over \(\mathbb F\)
     \[
-        \mathbb F\text{-}\bigotimes_{i=1}^n V_i
+        \bigotimes_{i=1}^n V_i
     \]
     such that there exists an \(n\)-linear canonical map
     \[
-        \varphi \colon \prod_{i=1}^n V_i \fromto \mathbb F\text{-}\bigotimes_{i=1}^n V_i
+        \varphi \colon \prod_{i=1}^n V_i \fromto \bigotimes_{i=1}^n V_i
     \]
     and such that for every other \vectorspace \(W\) over \(\mathbb F\)
-    and \(n\)-linear application \[
+    and \(n\)-linear map \[
         h \colon \prod_{i=1}^n V_i \fromto W
     \]
-    there exists a unique linear application \(\tilde h\) such that the following diagram commutes:
+    there exists a unique linear map \(\tilde h\) such that the following diagram commutes.
     \begin{center}
         % https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZABgBpiBdUkANwEMAbAVxiRAB120AnaAfWBYAvAEYAvgD0wAAgBqfLCDGl0mXPkIoR5KrUYs2nAEZYA5hDwBbeAOHipchUpUgM2PASLaRu+s1aIIADqSrowUKbwRKAAZryWSGQgOBBI2nr+huz03GgAForKsfFp1ClIAEzUDFhgASBQdHB54SDUfgaBnHgMsNJ5zsUQCYhJ5YhVIAx0RjAMAApqHpog3GZ5OG0ZnSADYhRiQA
         \begin{tikzcd}
         \prod_{i=1}^n V_i \arrow[r, "\varphi"] \arrow[rd, "h"'] & \bigotimes_{i=1}^n V_i \arrow[d, "\tilde h", dashed] \\
-                                                                & W                                                   
+                                                                & W
         \end{tikzcd}
     \end{center}
     The elements of \(\bigotimes_{i=1}^n V_i\) are called \emph{tensors}.
@@ -46,18 +46,57 @@
     \]
 \end{snippetdefinition}
 
+
 \begin{snippet}{tensor-product-intuition}
-    The tensor product is conceptually the largest
-    and most general vector space designed to linearize multilinearity.
-    Its core purpose is to act as a bridge that transforms \(n\)-linear maps 
-    into standard linear maps. By ``packaging'' the interactions between 
-    vectors from different spaces into a single object, the tensor product 
-    ensures that any multilinear relationship is captured within a purely 
-    linear framework. It is considered the ``largest'' such space because it is 
-    constructed without imposing any additional algebraic constraints or 
-    relations beyond those strictly required by the laws of multilinearity 
-    (such as distributivity and scalar displacement).
-    In general, tensors have the form of a finite sum of pure tensors
+    Start with the free vector space on tuples and quotient by the relations
+    expressing linearity in each slot. For fixed surrounding factors,
+    \[
+        u\otimes(av+bw)\otimes t
+        =a(u\otimes v\otimes t)+b(u\otimes w\otimes t).
+    \]
+    Every multilinear map extends linearly to the free space and kills these
+    relations, so it descends uniquely. Every tensor is a finite sum of pure tensors.
 \end{snippet}
+
+\begin{snippetexample}{tensor-rank-two-example}{A sum that is not pure}
+    Let \(u,v\) be independent in \(V\). Contract the first slot of
+    \(u\otimes v-v\otimes u\) against \(\ell\in V^*\).
+    The resulting map \(\ell\mapsto\ell(u)v-\ell(v)u\) has image
+    \(\operatorname{span}(u,v)\), since the two values may be prescribed independently.
+    A pure tensor \(a\otimes b\) gives image contained in the line spanned by \(b\).
+    Thus the difference is not pure.
+\end{snippetexample}
+
+\begin{snippetproposition}{tensor-power-basis}{Basis of a tensor power}
+    If \(e_1,\ldots,e_n\) is a \basis of \(V\) over \(\mathbb F\),
+    the words \(e_{i_1}\otimes\cdots\otimes e_{i_k}\) form a basis of
+    \(V^{\otimes k}\), of dimension \(n^k\). The empty word is \(1\)
+    in \(V^{\otimes0}=\mathbb F\).
+\end{snippetproposition}
+
+\begin{snippetproof}{tensor-power-basis-proof}{tensor-power-basis}{Extracting coefficients}
+    Expand every factor in the basis to obtain spanning. For each word \(I\),
+    the multilinear map
+    \[
+        (v_1,\ldots,v_k)\longmapsto e^{i_1}(v_1)\cdots e^{i_k}(v_k)
+    \]
+    built from the dual basis induces a functional taking value one on that
+    word and zero on every other word. This proves independence and shows
+    that the natural pairing identifies \((V^*)^{\otimes k}\) with
+    \((V^{\otimes k})^*\) in finite dimension.
+\end{snippetproof}
+
+\begin{snippetdefinition}{tensor-algebra-definition}{Tensor algebra}
+    The \emph{tensor algebra} is the graded algebra
+    \[
+        T(V)=\bigoplus_{k\ge0}V^{\otimes k}
+        =\mathbb F\oplus V\oplus(V\otimes V)\oplus\cdots
+    \]
+    with multiplication by concatenation and unit the empty word.
+    In a basis \(x_1,\ldots,x_n\) this is the free associative algebra
+    \(\mathbb F\langle x_1,\ldots,x_n\rangle\). Its degree \(k\) part
+    consists of homogeneous noncommutative polynomials of degree \(k\).
+    For example \(x_1x_2\) and \(x_2x_1\) are distinct basis words.
+\end{snippetdefinition}
 
 \end{document}

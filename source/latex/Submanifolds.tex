@@ -1,0 +1,172 @@
+\documentclass[preview]{standalone}
+\usepackage{amsmath,amssymb,stellar,definitions,bettelini,tikz}
+\begin{document}
+\id{submanifolds}
+\genpage
+
+\section{Submanifolds and regular values}
+
+\begin{snippetdefinition}{embedded-submanifold-definition}{Embedded submanifold}
+    A subset \(X\) of a smooth \(N\)-manifold \(Y\), with the subspace topology,
+    is an \emph{embedded submanifold} of dimension \(n\) if every \(p\in X\)
+    lies in a chart \(\Phi\colon\Omega\fromto V\subseteq Y\) such that
+    \[
+        \Phi^{-1}(X\cap V)=\Omega\cap(\realnumbers^n\times\{0\}).
+    \]
+    Such a chart is called \emph{adapted} to \(X\).
+\end{snippetdefinition}
+
+\begin{snippet}{submanifold-adapted-coordinates}
+    Restricting \(\Phi\) to \(u\mapsto\Phi(u,0)\) gives a chart on \(X\).
+    The transitions insert zeros, apply the ambient transition and project
+    onto the first \(n\) coordinates, so they are smooth. Hausdorffness
+    and second countability pass to the subspace.
+\end{snippet}
+
+\begin{snippetdefinition}{regular-value-definition}{Regular value}
+    A point \(Q\in Y\) is a \emph{regular value} of a smooth map
+    \(F\colon X\fromto Y\) if \((\mathrm dF)_P\colon T_{X,P}\fromto T_{Y,Q}\)
+    is surjective for every \(P\in F^{-1}(\{Q\})\).
+    This includes points outside the image.
+\end{snippetdefinition}
+
+\begin{snippettheorem}{regular-level-submanifold}{Regular level sets}
+    If \(Q\) is a regular value of a smooth map \(F\colon X\fromto Y\)
+    and \(Z=F^{-1}(\{Q\})\) is nonempty, then \(Z\) is an embedded
+    submanifold of \(X\) of dimension \(\dim X-\dim Y\).
+\end{snippettheorem}
+
+\begin{snippet}{regular-level-picture}
+    The red fibre consists of the points sent to \(Q\). In this local picture
+    the green segments indicate a transverse direction along which \(F\) varies.
+    \begin{center}
+\begin{tikzpicture}
+  \draw[thick] (-3,0) -- (3,0) node[right] {$Y$};
+  \filldraw (0,0) circle (2pt) node[below=2pt] {$Q$};
+
+  \draw[thick] (-2.5, 2.1)
+    .. controls (-1, 1.9) and (1, 2.2) .. (2.5, 2.0)
+    .. controls (2.6, 3.5) and (2.2, 4.0) .. (2.4, 5.1)
+    .. controls (1, 5.3) and (-1, 4.8) .. (-2.4, 4.9)
+    .. controls (-2.7, 4.0) and (-2.2, 3.0) .. cycle;
+  \node at (-1.8, 4.5) {$X$};
+
+  \draw[red, very thick] (0,2.05) -- (0,5.0);
+  \node[red, above] at (0,5.1) {$Z = F^{-1}(\{Q\})$};
+
+  \foreach \y in {2.4, 2.8, 3.2, 3.6, 4.0, 4.4, 4.8} {
+    \draw[green!70!black, thick] (-0.25, \y) -- (0.25, \y);
+  }
+
+  \draw[->, >=stealth, thick] (0, 1.8) -- (0, 0.4) node[midway, right] {$F$};
+\end{tikzpicture}
+\end{center}
+\end{snippet}
+
+\begin{snippetproof}{regular-level-submanifold-proof}{regular-level-submanifold}{Solving for the dependent coordinates}
+    Fix \(P\in Z\). Choose charts centred at \(P,Q\) and write the coordinate
+    expression as \(H\) on an open neighbourhood of zero in \(\realnumbers^{n+m}\),
+    with values in \(\realnumbers^m\), where \(m=\dim Y\).
+    Then \(H(0)=0\) and \(DH(0)\) has rank \(m\).
+    Permute the variables into \(u\in\realnumbers^n,\ v\in\realnumbers^m\)
+    so that the last \(m\) columns form an invertible matrix.
+    The implicit function theorem gives a smooth \(g\) with
+    \[
+        H(u,v)=0\quad\Longleftrightarrow\quad v=g(u)
+    \]
+    near the origin. The change of coordinates \((u,v)\mapsto(u,v-g(u))\)
+    has inverse \((u,w)\mapsto(u,w+g(u))\) and sends the graph to \(w=0\).
+    This gives adapted coordinates with \(n\) free variables.
+\end{snippetproof}
+
+\begin{snippetcorollary}{regular-zero-hypersurface}{Hypersurfaces}
+    Let \(F\colon\Omega\fromto\realnumbers\) be smooth on an open
+    \(\Omega\subseteq\realnumbers^{n+1}\). If \(\nabla F(x)\ne0\) at every zero,
+    the nonempty zero set \(Z(F)=V(F)=\{F=0\}\) is a hypersurface of dimension \(n\).
+\end{snippetcorollary}
+
+\begin{snippetproof}{regular-zero-hypersurface-proof}{regular-zero-hypersurface}{A single equation}
+    The Jacobian is the row
+    \(JF(x)=(\partial_1F(x),\ldots,\partial_{n+1}F(x))\).
+    Since \((\mathrm dF)_x(v)=\langle\nabla F(x),v\rangle\), this linear map
+    is surjective \ifandonlyif the gradient is nonzero. Apply the regular level theorem.
+\end{snippetproof}
+
+\begin{snippetexample}{sphere-regular-level}{The unit sphere}
+    For \(F(x)=\sum_{i=1}^{n+1}x_i^2-1\), the gradient \(2x\) never vanishes
+    on \(S^n=F^{-1}(\{0\})\). Solving for any nonzero coordinate gives
+    \(x_i=\pm\sqrt{1-\sum_{j\ne i}x_j^2}\), recovering the hemispherical charts.
+\end{snippetexample}
+
+\begin{snippettheorem}{submanifold-chart-test}{Recognizing a chart in the ambient space}
+    Let \(X\subseteq Y\) be an embedded \(n\)-submanifold and
+    \(\Omega\subseteq\realnumbers^n\) open. Suppose \(\varphi\colon\Omega\fromto Y\)
+    is smooth and injective, has image in \(X\), and has injective differential
+    everywhere. Then \(\varphi(\Omega)\) is open in \(X\) and \(\varphi\)
+    is a diffeomorphism onto it.
+\end{snippettheorem}
+
+\begin{snippetproof}{submanifold-chart-test-proof}{submanifold-chart-test}{Using the dimension of the target}
+    In adapted coordinates near \(\varphi(z)\) the map has the form
+    \(u\mapsto(h(u),0)\). Its rank is \(n\), so \(Dh(z)\) is invertible.
+    The inverse function theorem gives an open image in \(X\) and a smooth
+    local inverse. These images cover \(\varphi(\Omega)\), and injectivity
+    makes the local inverses agree on overlaps.
+    \begin{center}
+    \begin{tikzpicture}
+    \def\yWobblyPath{
+        (2.5, 3.1)
+        .. controls (3, 2.9) and (5, 3.2) .. (6.5, 3.0)
+        .. controls (6.6, 4.5) and (6.2, 5.0) .. (6.4, 6.1)
+        .. controls (5, 6.3) and (3, 5.8) .. (1.6, 5.9)
+        .. controls (1.3, 5.0) and (1.8, 4.0) .. cycle
+    }
+
+    \draw[thick] \yWobblyPath;
+    \node at (1.8, 5.6) {$Y$};
+
+    \draw[red, very thick] (2.0, 4.5) .. controls (3.5, 4.8) and (5.5, 4.2) .. (6.0, 4.5) node[above right] {$X$};
+
+    \filldraw (4.0, 4.5) circle (1.5pt) node[below=6pt] {$\varphi(z)$};
+
+    \draw[blue, very thick, line cap=butt] (3.6, 4.55) .. controls (3.8, 4.7) and (4.2, 4.3) .. (4.4, 4.5);
+    \node[blue, above] at (4.0, 4.8) {\small $\operatorname{Im}(\varphi)$};
+
+    \begin{scope}[shift={(0,-3)}]
+        \draw[thick] (-2,1) -- (2,1) node[below right] {$\Omega \subseteq \mathbb{R}^n$};
+        \node[above] at (0, 1.2) {$\Omega$};
+
+        \filldraw (0,1) circle (1.5pt) node[below=2pt] {$z$};
+
+        \draw[blue, line width=3pt, line cap=butt] (-0.3,1) -- (0.3,1);
+    \end{scope}
+
+    \draw[->, >=stealth, thick] (0, -1.3) -- (0, 2.3) node[midway, left] {$\varphi$};
+
+    \coordinate (startLeft) at (-0.3, -2);
+    \coordinate (startRight) at (0.3, -2);
+
+    \coordinate (endLeft) at (3.6, 4.5);
+    \coordinate (endRight) at (4.4, 4.5);
+
+    \draw[->, blue, opacity=0.3, dashed] (startLeft) .. controls (0.5, 1) and (2.5, 3) .. (endLeft);
+    \draw[->, blue, opacity=0.3, dashed] (startRight) .. controls (1.5, 1) and (3.5, 3) .. (endRight);
+    \end{tikzpicture}
+\end{center}
+\end{snippetproof}
+
+\begin{snippetexample}{sphere-spherical-chart}{Spherical coordinates}
+    Consider
+
+    \[
+        \sigma(\theta,\phi)=(\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi),
+        \qquad 0<\theta<2\pi,\quad 0<\phi<\pi.
+    \]
+    The image lies on \(S^2\). The height determines \(\phi\), then the
+    horizontal direction determines \(\theta\) uniquely in the chosen interval.
+    The partial derivatives are orthogonal with lengths \(\sin\phi\) and \(1\).
+    Thus the map is a chart covering the sphere except for the closed
+    half-meridian \(y=0,\ x\ge0\), including both poles.
+\end{snippetexample}
+
+\end{document}
